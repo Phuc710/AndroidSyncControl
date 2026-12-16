@@ -1,0 +1,28 @@
+{
+  "saved_at": "2026-11-29T12:58:17+0700",
+  "login_response": {
+    "bff_meta": null,
+    "error": 0,
+    "error_msg": null,
+    "data": {
+      "userid": 17174974500,
+      "ivs_flow_no": null,
+      "ivs_token": null
+    }
+  },
+  "cookies": {
+    "SPC_SEC_SI": "v1-SXBvQWx1ZUlGQUsxblBRT4FQiv5DCJg7D0uNFFZjLWVzB9YAAqPQwTErYAYCjeyx6tO3MXI8xyU8fvWOXJble0wiiccqMoYGcdP0P0ZzeeI=",
+    "SPC_F": "tYq2eXfoxiF0oIF6k014gQ56NxJhaMJE",
+    "REC_T_ID": "d52e7cf9-ebb9-11f1-a973-42419bef9160",
+    "SPC_R_T_ID": "7F5808ZjsUoFEY0epLpNXmNomm0hTOY1TjYi7EVY+K5tUc/F6FQTrIShdPJDmx/oCIApf3Rt2e0W28hrNQY06XOTI7B/0Gm3NtyTKdFBpL0F5SD+peaXAwOk4yh6Ey3x/F6A8KYayh1Tjl9JO2QZogUhQF4na5rUMpBbYgCDXPI=",
+    "SPC_R_T_IV": "eEw4cE1NZWtKMm8xUFRuOA==",
+    "SPC_T_ID": "7F5808ZjsUoFEY0epLpNXmNomm0hTOY1TjYi7EVY+K5tUc/F6FQTrIShdPJDmx/oCIApf3Rt2e0W28hrNQY06XOTI7B/0Gm3NtyTKdFBpL0F5SD+peaXAwOk4yh6Ey3x/F6A8KYayh1Tjl9JO2QZogUhQF4na5rUMpBbYgCDXPI=",
+    "SPC_T_IV": "eEw4cE1NZWtKMm8xUFRuOA==",
+    "SPC_SI": "Y6/EagAAAABsQ212U3FWUO4y1wMAAAAAbVdmMmN1eDg=",
+    "csrftoken": "ea331a87550dd1a1f55d2a2b8acb3b75",
+    "SPC_CLIENTID": "dFlxMmVYZm94aUYwhlmvtdrbgettcomv",
+    "SPC_ST": "EnwUtszk7pz9QtndbEXRi2o8DVdy8u0QEsXb3tR0duTSs5FnOwB54mxdIxyIwONicPwYzT9g0H44COzd+Z7BZM2jxiR3v6Ylm7ynisaeiGY/P/3CZQiaHdSoJfj8CxW8i5SzK50pAvVj+qpBj/F80j5edEwgyTQzR44pgDiIg0kLMDXofqB/WlewvIC4VGKdg3NRijTR3pSBfgImnkuhRg==.AIm86C3j18W5hQk+hf8GYtIGHQqyg92pkho+rhFepP80",
+    "SPC_U": "17174974500"
+  },
+  "cookie_header": "SPC_SEC_SI=v1-SXBvQWx1ZUlGQUsxblBRT4FQiv5DCJg7D0uNFFZjLWVzB9YAAqPQwTErYAYCjeyx6tO3MXI8xyU8fvWOXJble0wiiccqMoYGcdP0P0ZzeeI=; SPC_F=tYq2eXfoxiF0oIF6k014gQ56NxJhaMJE; REC_T_ID=d52e7cf9-ebb9-11f1-a973-42419bef9160; SPC_R_T_ID=7F5808ZjsUoFEY0epLpNXmNomm0hTOY1TjYi7EVY+K5tUc/F6FQTrIShdPJDmx/oCIApf3Rt2e0W28hrNQY06XOTI7B/0Gm3NtyTKdFBpL0F5SD+peaXAwOk4yh6Ey3x/F6A8KYayh1Tjl9JO2QZogUhQF4na5rUMpBbYgCDXPI=; SPC_R_T_IV=eEw4cE1NZWtKMm8xUFRuOA==; SPC_T_ID=7F5808ZjsUoFEY0epLpNXmNomm0hTOY1TjYi7EVY+K5tUc/F6FQTrIShdPJDmx/oCIApf3Rt2e0W28hrNQY06XOTI7B/0Gm3NtyTKdFBpL0F5SD+peaXAwOk4yh6Ey3x/F6A8KYayh1Tjl9JO2QZogUhQF4na5rUMpBbYgCDXPI=; SPC_T_IV=eEw4cE1NZWtKMm8xUFRuOA==; SPC_SI=Y6/EagAAAABsQ212U3FWUO4y1wMAAAAAbVdmMmN1eDg=; csrftoken=ea331a87550dd1a1f55d2a2b8acb3b75; SPC_CLIENTID=dFlxMmVYZm94aUYwhlmvtdrbgettcomv; SPC_ST=EnwUtszk7pz9QtndbEXRi2o8DVdy8u0QEsXb3tR0duTSs5FnOwB54mxdIxyIwONicPwYzT9g0H44COzd+Z7BZM2jxiR3v6Ylm7ynisaeiGY/P/3CZQiaHdSoJfj8CxW8i5SzK50pAvVj+qpBj/F80j5edEwgyTQzR44pgDiIg0kLMDXofqB/WlewvIC4VGKdg3NRijTR3pSBfgImnkuhRg==.AIm86C3j18W5hQk+hf8GYtIGHQqyg92pkho+rhFepP80; SPC_U=17174974500"
+}

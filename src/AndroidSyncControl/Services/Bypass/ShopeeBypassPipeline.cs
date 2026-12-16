@@ -67,6 +67,10 @@ namespace AndroidSyncControl.Services.Bypass
             "/sdcard/Shopee",
             "/sdcard/.system_id",
             "/sdcard/Android/.system_setting",
+            "/sdcard/.appsflyer",
+            "/sdcard/DCIM/.shopee",
+            "/data/local/tmp/*shopee*",
+            "/data/dalvik-cache/profiles/com.shopee.vn"
         };
 
         public static string GenerateRandomHex(int byteCount = 8)
@@ -78,6 +82,38 @@ namespace AndroidSyncControl.Services.Bypass
             foreach (var b in bytes)
                 sb.Append(b.ToString("x2"));
             return sb.ToString();
+        }
+
+        /// <summary>
+        /// Generates a mathematically valid 15-digit IMEI following the Luhn Algorithm (Modulo 10).
+        /// </summary>
+        public static string GenerateValidImei(string tacPrefix = "35324908")
+        {
+            int[] digits = new int[15];
+            for (int i = 0; i < 8 && i < tacPrefix.Length; i++)
+                digits[i] = tacPrefix[i] - '0';
+
+            using (var rng = RandomNumberGenerator.Create())
+            {
+                byte[] buffer = new byte[6];
+                rng.GetBytes(buffer);
+                for (int i = 8; i < 14; i++)
+                    digits[i] = buffer[i - 8] % 10;
+            }
+
+            int sum = 0;
+            for (int i = 0; i < 14; i++)
+            {
+                int d = digits[i];
+                if (i % 2 == 1)
+                {
+                    d *= 2;
+                    if (d > 9) d = (d % 10) + 1;
+                }
+                sum += d;
+            }
+            digits[14] = (10 - (sum % 10)) % 10;
+            return string.Concat(digits.Select(d => d.ToString()));
         }
 
         // ── MAIN ENTRY POINT ──────────────────────────────────────────────────
@@ -109,6 +145,11 @@ namespace AndroidSyncControl.Services.Bypass
                 statusCallback?.Invoke("[2b/8] Đổi vị trí GPS và locale tiếng Việt...");
                 await SpoofGeoAndLocaleAsync(deviceId, env);
             }
+            ct.ThrowIfCancellationRequested();
+
+            // Phase 2c: Hardware Deep Spoofing (MAC/Serial) - Root Only
+            statusCallback?.Invoke("[2c/8] Spoofing Hardware MAC & Serial (Root-only)...");
+            await SpoofHardwareMacAndSerialAsync(deviceId, env);
             ct.ThrowIfCancellationRequested();
 
             // Phase 3: Reset GAID + GSF cross-app tracking IDs
@@ -276,6 +317,32 @@ namespace AndroidSyncControl.Services.Bypass
             if (!string.Equals(currentId, newId, StringComparison.OrdinalIgnoreCase) && env.IsRooted)
                 await AdbExecutor.RunAdbAsync(
                     deviceId, "shell su -c 'settings put secure android_id " + newId + "'", 2000);
+        }
+
+        // ── PHASE 2c: HARDWARE MAC & SERIAL SPOOFING (ROOT ONLY) ────────────
+        private async Task SpoofHardwareMacAndSerialAsync(string deviceId, DeviceEnvironment env)
+        {
+            if (!env.IsRooted) return;
+            try
+            {
+                // Generate random MAC (Unicast, Locally Administered)
+                string mac = $"02:{GenerateRandomHex(1)}:{GenerateRandomHex(1)}:{GenerateRandomHex(1)}:{GenerateRandomHex(1)}:{GenerateRandomHex(1)}".ToLower();
+                
+                // Down interface, change mac, up interface
+                await AdbExecutor.RunAdbAsync(deviceId, "shell su -c 'ip link set wlan0 down' 2>/dev/null", 2000);
+                await AdbExecutor.RunAdbAsync(deviceId, $"shell su -c 'ip link set wlan0 address {mac}' 2>/dev/null", 2000);
+                await AdbExecutor.RunAdbAsync(deviceId, "shell su -c 'ip link set wlan0 up' 2>/dev/null", 2000);
+                
+                // Spoof serialno properties in current boot session
+                string newSerial = GenerateRandomHex(8).ToUpper();
+                await AdbExecutor.RunAdbAsync(deviceId, $"shell su -c 'setprop ro.serialno {newSerial}' 2>/dev/null", 2000);
+                await AdbExecutor.RunAdbAsync(deviceId, $"shell su -c 'setprop ro.boot.serialno {newSerial}' 2>/dev/null", 2000);
+                
+                // Deep clear Google Services Framework ID from DB
+                await AdbExecutor.RunAdbAsync(deviceId, 
+                    "shell su -c 'sqlite3 /data/data/com.google.android.gsf/databases/gservices.db \"DELETE FROM main WHERE name=\\'android_id\\';\"' 2>/dev/null", 3000);
+            }
+            catch { /* best-effort */ }
         }
 
         // ── PHASE 4: ACCOUNTMANAGER TOKEN EVICTION ────────────────────────────

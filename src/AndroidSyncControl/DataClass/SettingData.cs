@@ -26,5 +26,14 @@ namespace AndroidSyncControl.DataClass
 
         /// <summary>Manifest URL for checking updates. Defaults to GitHub releases raw manifest.</summary>
         public string UpdateManifestUrl { get; set; } = Infrastructure.AppPaths.DefaultManifestUrl;
+
+        /// <summary>Base port for local proxy gateway (default 9000, e.g. 9000..9100)</summary>
+        public int GatewayBasePort { get; set; } = 9000;
+
+        /// <summary>Device polling interval in milliseconds (default 3000ms)</summary>
+        public int DevicePollIntervalMs { get; set; } = 3000;
+
+        /// <summary>Proxy periodic health check interval in minutes (default 5 min)</summary>
+        public int ProxyCheckIntervalMinutes { get; set; } = 5;
     }
 }

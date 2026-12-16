@@ -3,8 +3,8 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:wf="clr-namespace:System.Windows.Forms;assembly=System.Windows.Forms"
         xmlns:ctrl="clr-namespace:AndroidSyncControl.UI.Controls"
+        xmlns:scrcpy="clr-namespace:TqkLibrary.Scrcpy.Wpf;assembly=TqkLibrary.Scrcpy.Wpf"
         mc:Ignorable="d"
         Title="AndroidSyncControl" 
         Icon="pack://application:,,,/AndroidSyncControl;component/Resources/appicon.ico"
@@ -19,6 +19,44 @@
         RenderOptions.BitmapScalingMode="NearestNeighbor"
         StateChanged="Window_StateChanged">
 
+    <Window.Resources>
+        <Style x:Key="ConnectActionBtn" TargetType="Button">
+            <Setter Property="Background" Value="#2563EB"/>
+            <Setter Property="Foreground" Value="#FFFFFF"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="12.5"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="MinWidth" Value="164"/>
+            <Setter Property="Padding" Value="18,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bdr" Background="{TemplateBinding Background}"
+                                CornerRadius="8" Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#1D4ED8"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#1E40AF"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter TargetName="bdr" Property="Opacity" Value="0.55"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
     <!-- Clean Unified Workspace: Live Phone Screen (Left) + Attached Sidebar (Right) -->
     <Grid x:Name="mainGrid" Background="#FFFFFF">
         <Grid.ColumnDefinitions>
@@ -28,12 +66,22 @@
             <ColumnDefinition Width="185"/>
         </Grid.ColumnDefinitions>
 
-        <!-- Left Area: Live Phone Screen Canvas (Embedded) OR Minimal White Connection Screen -->
+        <!-- Left Area: Live Phone Screen Canvas (Native TqkLibrary.Scrcpy.Wpf D3D11 Control) OR Minimal White Connection Screen -->
         <Grid Grid.Column="0" Background="#0F172A">
-            <!-- 1. Live Scrcpy Screen Canvas (Visible when connected) -->
-            <WindowsFormsHost x:Name="wfHost" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Visibility="Collapsed">
-                <wf:Panel x:Name="scrcpyPanel" BackColor="Black"/>
-            </WindowsFormsHost>
+            <!-- 1. Native WPF DirectX Scrcpy Control (Zero Win32 SetParent / DPI / Airspace bugs) -->
+            <Border x:Name="scrcpyHostContainer"
+                    Background="#0F172A"
+                    HorizontalAlignment="Stretch"
+                    VerticalAlignment="Stretch"
+                    ClipToBounds="True"
+                    Visibility="Collapsed">
+                <scrcpy:ScrcpyControl x:Name="scrcpyView"
+                                      HorizontalAlignment="Stretch"
+                                      VerticalAlignment="Stretch"
+                                      IsControl="True"
+                                      IsMouseHandler="True"
+                                      IsKeyHandler="True"/>
+            </Border>
 
             <!-- 2. Clean Minimal White Connection Screen (Pixel-Perfect from Reference) -->
             <Grid x:Name="overlayPanel" Visibility="Visible" Background="#FFFFFF">
@@ -75,8 +123,8 @@
                                FontSize="12.5" Foreground="#64748B" TextWrapping="Wrap" LineHeight="18"
                                HorizontalAlignment="Center" TextAlignment="Center" Margin="0,0,0,18"/>
 
-                    <!-- Unified Minimal Status Pill -->
-                    <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="12,5" HorizontalAlignment="Center">
+                    <!-- Unified Minimal Status Pill (shown ONLY while actively connecting/initializing) -->
+                    <Border x:Name="statusPill" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="14" Padding="12,5" HorizontalAlignment="Center">
                         <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
                             <!-- Hairline Circular Spinner Arc -->
                             <Grid x:Name="progressBarStatus" Width="13" Height="13" Margin="0,0,7,0" VerticalAlignment="Center">
@@ -119,6 +167,26 @@
                                        FontSize="12" FontWeight="Medium" Foreground="#475569" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Border>
+
+                    <!-- Primary Connect / Reconnect Button (shown ONLY when disconnected / searching / error) -->
+                    <Button x:Name="btnConnectNow"
+                            Style="{StaticResource ConnectActionBtn}"
+                            Visibility="Collapsed"
+                            Margin="0,4,0,0"
+                            HorizontalAlignment="Center"
+                            Click="BtnConnectNow_Click">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock x:Name="txtConnectBtnIcon"
+                                       Text="&#xE839;"
+                                       FontFamily="Segoe MDL2 Assets"
+                                       FontSize="13"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,8,0"/>
+                            <TextBlock x:Name="txtConnectBtnLabel"
+                                       Text="{DynamicResource Str.Connect.BtnConnect}"
+                                       VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
             </Grid>
         </Grid>

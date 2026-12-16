@@ -1,0 +1,48 @@
+{
+  "chipset_gpu_defaults": {
+    "Snapdragon": {
+      "egl_variant": "adreno",
+      "vulkan_variant": "adreno",
+      "vulkan_vendor_id": 20803,
+      "vulkan_vendor_hex": "0x5143",
+      "vulkan_device_type": 1,
+      "glsl_version": "OpenGL ES GLSL ES 3.20",
+      "angle_gl_version": "OpenGL ES 3.1 V@0676.33"
+    },
+    "MediaTek": {
+      "egl_variant": "mali",
+      "vulkan_variant": "mali",
+      "vulkan_vendor_id": 5045,
+      "vulkan_vendor_hex": "0x13B5",
+      "vulkan_device_type": 1,
+      "glsl_version": "OpenGL ES GLSL ES 3.20",
+      "angle_gl_version": "OpenGL ES 3.1 v1.r44p0"
+    },
+    "Exynos": {
+      "egl_variant": "samsung",
+      "vulkan_variant": "samsung",
+      "vulkan_vendor_id": 5197,
+      "vulkan_vendor_hex": "0x144D",
+      "vulkan_device_type": 1,
+      "glsl_version": "OpenGL ES GLSL ES 3.20",
+      "angle_gl_version": "OpenGL ES 3.1 ANGLE"
+    }
+  },
+  "renderer_device_ids": {
+    "Adreno (TM) 740": 117506048,
+    "Adreno (TM) 730": 117440512,
+    "Adreno (TM) 725": 117374976,
+    "Adreno (TM) 610": 101711872,
+    "Mali-G715-Immortalis MC11": 286408704,
+    "Mali-G610 MC6": 285212672,
+    "Mali-G57 MC2": 152043520,
+    "ANGLE (Samsung Xclipse 940) on Vulkan 1.3": 302120960,
+    "ANGLE (Samsung Xclipse 530) on Vulkan 1.3": 301989888
+  },
+  "runtime_config_device_path": "/data/local/tmp/antidetect_gpu.json",
+  "default_angle_packages": [
+    "com.shopee.vn",
+    "com.cpuid.cpu_z"
+  ]
+}
+

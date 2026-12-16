@@ -26,6 +26,9 @@
     <sys:String x:Key="Str.Connect.AdbUnavailable">Không thể mở ADB</sys:String>
     <sys:String x:Key="Str.Connect.AdbError">Lỗi ADB</sys:String>
     <sys:String x:Key="Str.Connect.NoDevice">Chưa kết nối thiết bị</sys:String>
+    <sys:String x:Key="Str.Connect.BtnConnect">Kết nối ngay</sys:String>
+    <sys:String x:Key="Str.Connect.BtnRetry">Thử kết nối lại</sys:String>
+    <sys:String x:Key="Str.Connect.BtnConnecting">Đang kết nối...</sys:String>
 
     <!-- ================= Sidebar Sections ================= -->
     <sys:String x:Key="Str.Sec.Device">THIẾT BỊ</sys:String>

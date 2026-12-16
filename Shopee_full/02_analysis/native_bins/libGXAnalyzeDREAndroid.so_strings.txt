@@ -1,0 +1,13 @@
+/buildbot/src/android/ndk-release-r21/external/libcxx/../../external/libunwind_llvm/src/Registers.hpp
+Unknown ARM float register
+_Unwind_Resume
+_Unwind_Resume() can't return
+allocator<T>::allocate(size_t n) 'n' exceeds maximum supported size
+getFloatRegister
+getRegister
+getResultNative
+setFloatRegister
+setRegister
+unknown register
+unsupported arm register
+unsupported register class

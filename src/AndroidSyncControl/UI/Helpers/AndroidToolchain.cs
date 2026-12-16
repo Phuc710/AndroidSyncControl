@@ -49,11 +49,8 @@ namespace AndroidSyncControl.UI.Helpers
             string runtimeFlat = Path.Combine(AppPaths.RuntimeDir, "adb.exe");
             if (File.Exists(runtimeFlat)) return Path.GetFullPath(runtimeFlat);
 
-            // 2. Base directory layout
-            string appDirAdb = Path.Combine(AppPaths.AppDir, "adb.exe");
-            if (File.Exists(appDirAdb)) return Path.GetFullPath(appDirAdb);
-
-            // 3. Dev repo structure: walk up to find tools/android/adb/adb.exe
+            // 2. Dev repo canonical toolchain (KR-01): walk up to find tools/android/adb/adb.exe
+            // Checked BEFORE AppDir so stale binaries copied into bin/ never cause ADB version mismatch.
             var dir = new DirectoryInfo(AppPaths.AppDir);
             while (dir != null)
             {
@@ -62,6 +59,10 @@ namespace AndroidSyncControl.UI.Helpers
 
                 dir = dir.Parent;
             }
+
+            // 3. Fallback: Base directory layout
+            string appDirAdb = Path.Combine(AppPaths.AppDir, "adb.exe");
+            if (File.Exists(appDirAdb)) return Path.GetFullPath(appDirAdb);
 
             return "adb.exe";
         }
@@ -75,11 +76,7 @@ namespace AndroidSyncControl.UI.Helpers
             string runtimeFlat = Path.Combine(AppPaths.RuntimeDir, "scrcpy.exe");
             if (File.Exists(runtimeFlat)) return Path.GetFullPath(runtimeFlat);
 
-            // 2. Base directory layout
-            string appDirScrcpy = Path.Combine(AppPaths.AppDir, "scrcpy.exe");
-            if (File.Exists(appDirScrcpy)) return Path.GetFullPath(appDirScrcpy);
-
-            // 3. Dev repo structure: walk up to find tools/android/scrcpy/scrcpy.exe
+            // 2. Dev repo canonical toolchain (KR-01): walk up to find tools/android/scrcpy/scrcpy.exe
             var dir = new DirectoryInfo(AppPaths.AppDir);
             while (dir != null)
             {
@@ -88,6 +85,10 @@ namespace AndroidSyncControl.UI.Helpers
 
                 dir = dir.Parent;
             }
+
+            // 3. Fallback: Base directory layout
+            string appDirScrcpy = Path.Combine(AppPaths.AppDir, "scrcpy.exe");
+            if (File.Exists(appDirScrcpy)) return Path.GetFullPath(appDirScrcpy);
 
             return "scrcpy.exe";
         }

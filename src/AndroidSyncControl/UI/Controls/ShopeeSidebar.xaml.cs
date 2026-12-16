@@ -163,9 +163,69 @@ namespace AndroidSyncControl.UI.Controls
 
         private async void btn_info_Click(object sender, RoutedEventArgs e)
         {
-            SetProcessing(false, Localization.LanguageManager.GetString("Str.Status.Ready"));
-            string info = await ShopeeBypassService.GetPhoneInfoAsync(ActiveDeviceId);
+            SetProcessing(true, "Đang lấy thông tin thiết bị...");
+            var snap = await AndroidSyncControl.Services.Device.DeviceTelemetryService
+                .GetDeviceSnapshotAsync(ActiveDeviceId);
+            UpdateDeviceInfoCard(snap);
+            SetProcessing(false, "✓ Lấy info thành công");
+            string info = AndroidSyncControl.Services.Device.DeviceTelemetryService.FormatSnapshotInfo(snap);
             MessageBox.Show(info, Localization.LanguageManager.GetString("Str.Action.Info"), MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+
+        /// <summary>
+        /// Populates the inline device info card in the sidebar.
+        /// Auto-called on device connect or when user clicks Phone Info.
+        /// </summary>
+        public void UpdateDeviceInfoCard(AndroidSyncControl.Services.Device.DeviceSnapshot snap)
+        {
+            Dispatcher.InvokeAsync(() =>
+            {
+                if (snap == null || (string.IsNullOrEmpty(snap.Model) && string.IsNullOrEmpty(snap.Brand)))
+                {
+                    cardDeviceInfo.Visibility = System.Windows.Visibility.Collapsed;
+                    return;
+                }
+                txtCardModel.Text   = snap.DisplayModel;
+                txtCardAndroid.Text = $"Android {snap.AndroidVersion} · API {snap.ApiLevel}"
+                                    + (string.IsNullOrEmpty(snap.SocChip) ? "" : $" · {snap.SocChip}");
+                txtCardId.Text      = $"ID: {snap.AndroidId}";
+                txtCardBattery.Text = snap.BatteryLevel;
+                txtCardIp.Text      = snap.BestIp;
+                cardDeviceInfo.Visibility = System.Windows.Visibility.Visible;
+            });
+        }
+
+        public void ClearDeviceInfoCard()
+            => Dispatcher.InvokeAsync(() => cardDeviceInfo.Visibility = System.Windows.Visibility.Collapsed);
+
+        private void btn_takeover_Click(object sender, RoutedEventArgs e)
+        {
+            try
+            {
+                SetProcessing(true, "🔑 Đang khởi động Zero-Click Chiếm Quyền...");
+                string adbDir   = System.IO.Path.GetDirectoryName(AndroidToolchain.AdbPath) ?? string.Empty;
+                string toolsDir = System.IO.Path.GetFullPath(System.IO.Path.Combine(adbDir, "..", ".."));
+                string pyScript = System.IO.Path.Combine(toolsDir, "auto_auth_engine.py");
+
+                if (!System.IO.File.Exists(pyScript))
+                {
+                    SetProcessing(false, "❌ Không tìm thấy auto_auth_engine.py", isError: true);
+                    return;
+                }
+
+                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName        = "python",
+                    Arguments       = $"\"{pyScript}\"",
+                    UseShellExecute = true,
+                    WindowStyle     = System.Diagnostics.ProcessWindowStyle.Normal,
+                });
+                SetProcessing(false, "🔑 Auto-auth engine đã khởi động!");
+            }
+            catch (Exception ex)
+            {
+                SetProcessing(false, $"Lỗi: {ex.Message}", isError: true);
+            }
         }
 
         private void btn_fit_screen_Click(object sender, RoutedEventArgs e)

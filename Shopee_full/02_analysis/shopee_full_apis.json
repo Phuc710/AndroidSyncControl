@@ -1,0 +1,1257 @@
+{
+  "app_package": "com.shopee.vn",
+  "app_version": "3.86.40",
+  "captured_at": "2026-11-26T21:06:01.548102+07:00",
+  "auth_mechanisms": [
+    {
+      "header_name": "X-Livestreaming-Auth",
+      "library": "libshopeeaegis.so",
+      "jni_method": "com/shopee/sz/reinforce/Aegis->fire(I[B[B)[B (mode=7 AEGIS_HMAC_SHA256_BASE64)",
+      "canonical_format": "ls_android_v1_10001_{ts_sec}_{UUID}\\n{METHOD}\\n{encodedPath}\\n{body_hash_titanium_hex}\\n{encodedQuery.lower()}",
+      "unidbg_verified": true,
+      "sample_signature": "RYsLwUJvZV7sOmrnU7QnXL2SSbY3OBlp/tDyBa7zqsI="
+    },
+    {
+      "header_name": "x-sap-ri / x-sap-sec / af-ac-enc-sz-token",
+      "library": "libshpssdk.so",
+      "jni_method": "JNI_OnLoad (VERS_1.0)",
+      "canonical_format": "Sinh động per-request cho toàn bộ API mall.shopee.vn",
+      "unidbg_verified": false,
+      "sample_signature": null
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "ep_001",
+      "group": "antifraud_dre",
+      "method": "POST",
+      "base_url": "https://patronus.idata.shopeemobile.com",
+      "path": "/event-receiver/api/v4/vn",
+      "headers": [
+        "x-spc-df",
+        "x-sap-ri",
+        "af-ac-enc-sz-token"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "protobuf": "device_telemetry"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "Gửi Protobuf device fingerprint, Brand/Model/OSVer, SPC_CLIENTID, nhà mạng, IP local"
+    },
+    {
+      "id": "ep_002",
+      "group": "antifraud_dre",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/dre/get_dre_modules",
+      "headers": [
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "x-csrftoken"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "Lấy danh sách module DRE dynamic chống gian lận theo màn hình"
+    },
+    {
+      "id": "ep_003",
+      "group": "antifraud_dre",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/account/check_app_admission",
+      "headers": [
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "Kiểm tra điều kiện chấp nhận thiết bị/app khi khởi động"
+    },
+    {
+      "id": "ep_004",
+      "group": "antifraud_dre",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/account/basic/check_account_exist",
+      "headers": [
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "phone": "string"
+      },
+      "sample_request": null,
+      "sample_response": {
+        "error": 90309999
+      },
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "Kiểm tra SĐT đã đăng ký chưa; trả 90309999 nếu APK không phải chữ ký Google Play gốc"
+    },
+    {
+      "id": "ep_005",
+      "group": "tracking",
+      "method": "POST",
+      "base_url": "https://apm.tracking.shopee.vn",
+      "path": "/v4/event_batch",
+      "headers": [
+        "x-spc-df",
+        "af-ac-enc-sz-token"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "gzip": "apm_events"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "Batch telemetry hiệu năng"
+    },
+    {
+      "id": "ep_006",
+      "group": "tracking",
+      "method": "POST",
+      "base_url": "https://ubt.tracking.shopee.vn",
+      "path": "/v4/event_batch",
+      "headers": [
+        "x-spc-df"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "gzip": "ubt_events"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "User Behavior Tracking"
+    },
+    {
+      "id": "ep_007",
+      "group": "tracking",
+      "method": "POST",
+      "base_url": "https://data-rep.livetech.shopee.vn",
+      "path": "/dataapi/dataweb/event/reportPB",
+      "headers": [],
+      "query_params": {},
+      "body_schema": {
+        "protobuf": "launch_and_referrer"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "Báo cáo APM & install referrer"
+    },
+    {
+      "id": "ep_008",
+      "group": "shopee_live",
+      "method": "GET",
+      "base_url": "https://live.shopee.vn",
+      "path": "/dataapi/dataweb/timestamp/calibration",
+      "headers": [],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "Hiệu chỉnh đồng hồ server-client cho header time-type & X-Livestreaming-Auth"
+    },
+    {
+      "id": "ep_009",
+      "group": "shopee_live",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/full_screen/playlist",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type",
+        "X-LS-SZ-TOKEN"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "ctx_id": "string",
+        "device_id": "string",
+        "page_no": "int"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "Lấy playlist phòng Shopee Live toàn màn hình"
+    },
+    {
+      "id": "ep_010",
+      "group": "shopee_live",
+      "method": "POST",
+      "base_url": "https://sv.shopee.vn",
+      "path": "/api/v2/user/live/info",
+      "headers": [],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "Kiểm tra trạng thái live của user"
+    },
+    {
+      "id": "ep_011",
+      "group": "voucher",
+      "method": "GET",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/homepage/get_new_user_voucher_bar",
+      "headers": [
+        "x-sap-ri",
+        "af-ac-enc-sz-token"
+      ],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "live_h2"
+      ],
+      "verified": true,
+      "notes": "Lấy thanh voucher người dùng mới"
+    },
+    {
+      "id": "ep_012",
+      "group": "shopee_live_host",
+      "method": "GET",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/host_config",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type",
+        "ls_net_unicodeId"
+      ],
+      "query_params": {
+        "live_type": "int"
+      },
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Lấy cấu hình host trước khi tạo live"
+    },
+    {
+      "id": "ep_013",
+      "group": "shopee_live_host",
+      "method": "GET",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v2/session/preview",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {
+        "uuid": "string",
+        "product_type": "int",
+        "facebook_page_id": "string"
+      },
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Tạo phiên preview, trả session_id, push_url_list, chatroom_id, usersig"
+    },
+    {
+      "id": "ep_014",
+      "group": "shopee_live_host",
+      "method": "GET",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/push_url_list",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type",
+        "ls_net_unicodeId",
+        "live-push-sdk-type"
+      ],
+      "query_params": {
+        "ver": "int",
+        "push_records": "string"
+      },
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Lấy danh sách URL RTMP/SRT đẩy video từ OBS/FFmpeg"
+    },
+    {
+      "id": "ep_015",
+      "group": "shopee_live_host",
+      "method": "GET",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/push_param",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type",
+        "ls_net_unicodeId"
+      ],
+      "query_params": {
+        "live_type": "int",
+        "version": "int"
+      },
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Lấy cấu hình bitrate/resolution/transmission_config"
+    },
+    {
+      "id": "ep_016",
+      "group": "shopee_live_host",
+      "method": "PUT",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "title": "string",
+        "just_update_title": "boolean"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Cập nhật tiêu đề phòng live"
+    },
+    {
+      "id": "ep_017",
+      "group": "shopee_live_host",
+      "method": "PUT",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/add_items",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "items": "array"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Gắn sản phẩm vào giỏ live"
+    },
+    {
+      "id": "ep_018",
+      "group": "shopee_live_host",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v2/session/{session_id}/live",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type",
+        "ls_net_unicodeId",
+        "Content-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "title": "string",
+        "subtitle": "string",
+        "description": "string",
+        "cover_pic": "string",
+        "device_id": "string",
+        "domain_id": "int",
+        "product_type": "int",
+        "costmode": "int",
+        "is_test": "boolean",
+        "notify_followers": "boolean",
+        "rcmd_auth": "boolean",
+        "facebook_page_id": "string"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Kích hoạt Go Live công khai sau khi đẩy luồng RTMP/OBS"
+    },
+    {
+      "id": "ep_019",
+      "group": "shopee_live_host",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/h",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Heartbeat giữ phòng live mỗi 10 giây (không cần body)"
+    },
+    {
+      "id": "ep_020",
+      "group": "shopee_live_host",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/no_host_verification/confirm",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "popup_id": "string",
+        "client_timestamp": "long"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Xác nhận vượt cảnh báo AFK / không thấy host (NoHostVerificationMsg)"
+    },
+    {
+      "id": "ep_021",
+      "group": "shopee_live_host",
+      "method": "GET",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/dashboard_polling_data",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Polling thông số phòng live realtime"
+    },
+    {
+      "id": "ep_022",
+      "group": "shopee_live_host",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/end",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type",
+        "live-push-sdk-type"
+      ],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Kết thúc phiên live"
+    },
+    {
+      "id": "ep_023",
+      "group": "shopee_live_viewer",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/pre_join",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type",
+        "ls_watch_it",
+        "ls_net_unicodeId"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "session_id": "long"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Tiền kiểm tra trước khi vào phòng"
+    },
+    {
+      "id": "ep_024",
+      "group": "shopee_live_viewer",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/joinv2",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type",
+        "ls_watch_it",
+        "ls_net_unicodeId"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "session_id": "long"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Vào phòng xem live chính thức"
+    },
+    {
+      "id": "ep_025",
+      "group": "shopee_live_viewer",
+      "method": "GET",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/play_url_list",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type",
+        "ls_net_unicodeId"
+      ],
+      "query_params": {
+        "quality_level_id": "int",
+        "is_origin_stream": "bool",
+        "ver": "int"
+      },
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Lấy URL phát video"
+    },
+    {
+      "id": "ep_026",
+      "group": "shopee_live_viewer",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{sid}/coin/start",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "sid": "long"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Bắt đầu đếm ngược xu xem live"
+    },
+    {
+      "id": "ep_027",
+      "group": "shopee_live_viewer",
+      "method": "PUT",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{sid}/coin/checkin",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "sid": "long"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Check-in tiến độ xem live"
+    },
+    {
+      "id": "ep_028",
+      "group": "shopee_live_viewer",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{sid}/coin/lock",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "sid": "long"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Khóa lượt nhận xu"
+    },
+    {
+      "id": "ep_029",
+      "group": "shopee_live_viewer",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{sid}/coin/can_claim",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "sid": "long"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Kiểm tra điều kiện claim xu"
+    },
+    {
+      "id": "ep_030",
+      "group": "shopee_live_viewer",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{sid}/coin/claim",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "sid": "long"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Nhận xu xem live"
+    },
+    {
+      "id": "ep_031",
+      "group": "shopee_live_viewer",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/voucher/claim",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "promotion_id": "long"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Claim voucher trong phòng live"
+    },
+    {
+      "id": "ep_032",
+      "group": "shopee_live_viewer",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/like",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "count": "int"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Thả tim phòng live"
+    },
+    {
+      "id": "ep_033",
+      "group": "shopee_live_viewer",
+      "method": "POST",
+      "base_url": "https://live.shopee.vn",
+      "path": "/api/v1/session/{session_id}/exit",
+      "headers": [
+        "X-Livestreaming-Auth",
+        "time-type"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false,
+      "notes": "Rời phòng live"
+    },
+    {
+      "id": "ep_034",
+      "group": "voucher",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v2/voucher_wallet/save_platform_voucher_by_voucher_code",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "voucher_code": "string"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "rn_bundle"
+      ],
+      "verified": false,
+      "notes": "Lưu voucher toàn sàn bằng mã code"
+    },
+    {
+      "id": "ep_035",
+      "group": "voucher",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v2/voucher_wallet/save_shop_voucher_by_voucher_code",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "voucher_code": "string"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "rn_bundle"
+      ],
+      "verified": false,
+      "notes": "Lưu voucher shop bằng mã code"
+    },
+    {
+      "id": "ep_036",
+      "group": "voucher",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v2/voucher_wallet/claim_and_validate_voucher_by_code",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "voucher_code": "string"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "rn_bundle"
+      ],
+      "verified": false,
+      "notes": "Claim và validate voucher theo code"
+    },
+    {
+      "id": "ep_037",
+      "group": "voucher",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v2/voucher_wallet/validate_platform_voucher_by_voucher_code",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "voucher_code": "string"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "rn_bundle"
+      ],
+      "verified": false,
+      "notes": "Kiểm tra áp dụng voucher sàn theo code"
+    },
+    {
+      "id": "ep_038",
+      "group": "voucher",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v2/voucher_wallet/validate_shop_voucher_by_voucher_code",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {
+        "voucher_code": "string"
+      },
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "rn_bundle"
+      ],
+      "verified": false,
+      "notes": "Kiểm tra áp dụng voucher shop theo code"
+    },
+    {
+      "id": "ep_039",
+      "group": "voucher",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v2/voucher_wallet/get_user_voucher_list_type",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "rn_bundle"
+      ],
+      "verified": false,
+      "notes": "Lấy danh sách voucher trong ví user"
+    },
+    {
+      "id": "ep_040",
+      "group": "voucher",
+      "method": "GET",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/voucher_wallet/get_user_voucher_list_meta",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "rn_bundle"
+      ],
+      "verified": false,
+      "notes": "Lấy metadata ví voucher"
+    },
+    {
+      "id": "ep_041",
+      "group": "voucher",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v2/voucher_wallet/get_recommend_platform_voucher",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "rn_bundle"
+      ],
+      "verified": false,
+      "notes": "Gợi ý voucher sàn cho đơn hàng"
+    },
+    {
+      "id": "ep_042",
+      "group": "voucher",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v2/voucher_wallet/get_recommend_shop_voucher",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "rn_bundle"
+      ],
+      "verified": false,
+      "notes": "Gợi ý voucher shop cho đơn hàng"
+    },
+    {
+      "id": "ep_043",
+      "group": "voucher",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/voucher_wallet/validate_voucher_for_mini_cart",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "rn_bundle"
+      ],
+      "verified": false,
+      "notes": "Validate voucher cho mini cart"
+    },
+    {
+      "id": "ep_044",
+      "group": "cart_checkout",
+      "method": "GET",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/pdp/get",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Lấy chi tiết sản phẩm"
+    },
+    {
+      "id": "ep_045",
+      "group": "cart_checkout",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/cart/add_to_cart",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Thêm sản phẩm vào giỏ hàng"
+    },
+    {
+      "id": "ep_046",
+      "group": "cart_checkout",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/cart/get_shop_order",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Đọc danh sách sản phẩm trong giỏ"
+    },
+    {
+      "id": "ep_047",
+      "group": "cart_checkout",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/cart/checkout",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Chuyển từ Giỏ sang Thanh toán"
+    },
+    {
+      "id": "ep_048",
+      "group": "cart_checkout",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/checkout/place_order",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Đặt hàng (Place Order)"
+    },
+    {
+      "id": "ep_049",
+      "group": "cart_checkout",
+      "method": "POST",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/order/app/buyer/list_type_order_list",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": {},
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Lấy danh sách đơn hàng người mua"
+    },
+    {
+      "id": "ep_050",
+      "group": "search_shop",
+      "method": "GET",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/search/search_page_common",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Tìm kiếm sản phẩm"
+    },
+    {
+      "id": "ep_051",
+      "group": "search_shop",
+      "method": "GET",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/shop/basic/get_shop_info",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Lấy thông tin Shop"
+    },
+    {
+      "id": "ep_052",
+      "group": "account_auth",
+      "method": "GET",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v2/user/detail",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Lấy thông tin tài khoản"
+    },
+    {
+      "id": "ep_053",
+      "group": "account_auth",
+      "method": "GET",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/account/basic/get_phone_validation_list",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Lấy phương thức xác thực SĐT (Voice Call/SMS/Zalo)"
+    },
+    {
+      "id": "ep_054",
+      "group": "account_auth",
+      "method": "GET",
+      "base_url": "https://mall.shopee.vn",
+      "path": "/api/v4/account/get_user_login_methods",
+      "headers": [
+        "x-csrftoken",
+        "x-sap-ri",
+        "x-sap-sec",
+        "af-ac-enc-sz-token",
+        "Cookie"
+      ],
+      "query_params": {},
+      "body_schema": null,
+      "sample_request": null,
+      "sample_response": null,
+      "evidence_sources": [
+        "smali_string"
+      ],
+      "verified": false,
+      "notes": "Lấy phương thức đăng nhập khả dụng"
+    }
+  ]
+}

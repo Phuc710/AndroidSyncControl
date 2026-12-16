@@ -1,0 +1,31 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://live.shopee.vn/api/v1/session/44489704/play_url_list?quality_level_id=0&is_origin_stream=true&ver=1",
+    "headers": {
+      "X-Livestreaming-Auth": "ls_android_v1_10001_1795704866_543d3baa-0397-4d53-aa79-3b68f087f81f|rM/ndGwwrVuL6UmzsVkFc68NUVV/cnibMqEjkiUkmBM=",
+      "time-type": "1795704866_1",
+      "User-Agent": "okhttp/4.9.3"
+    },
+    "body": null
+  },
+  "response_status": 200,
+  "response_body": {
+    "err_code": 0,
+    "err_msg": "thành công",
+    "data": {
+      "play_url_list": [
+        "http://14.225.221.71/play-ws-las.livetech.shopee.vn/livestreaming/vn-live-4067159131521024-44489704_speld.flv?auditkey=1.0~5YV6x_i0DAEWh_Rzgo0ziH0Ho6SKnLHBM-zJjIc5DsH6fuDnLmVdhXyzTyW5h_tngGiS7MBzRbB4xFTUjfB7mg~927ecdc0e39a2495a47e2e3aea1f653232a051e270b3911dbbff6f5391d6022e&cdnID=WANGSU&expire_ts=1795706668&resolution=480x854&tcLevel=new_user%2Creturning%2Cnormal",
+        "https://play-ws-las.livetech.shopee.vn/livestreaming/vn-live-4067159131521024-44489704_speld.flv?auditkey=1.0~5YV6x_i0DAEWh_Rzgo0ziH0Ho6SKnLHBM-zJjIc5DsFQ6YW4lthC1x_5Hg3ecFhjNYaVg_O-B8ntvbZSPxvXAg~b4ffe8c28a4a9006fad0621e34534310e28b3a93fe6a1e316b655ada7abe7d77&cdnID=WANGSU&expire_ts=1795706668&resolution=480x854&tcLevel=new_user%2Creturning%2Cnormal"
+      ],
+      "play_control": {
+        "sdk": 4,
+        "play_retry_times": 1,
+        "play_retry_interval": 3,
+        "custom_param": "{\"stream_type\":0,\"first_stream_start_pts\":-2000,\"first_stream_start_pts_with_network\":{\"1\":-2000,\"2\":-2000,\"3\":-2000,\"4\":-2000,\"5\":-2000,\"6\":-2000,\"8\":-2000,\"0\":-2000}}"
+      },
+      "mpd": "",
+      "cdn_id": "WANGSU"
+    }
+  }
+}

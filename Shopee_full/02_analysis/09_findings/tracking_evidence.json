@@ -1,0 +1,1194 @@
+{
+  "Crypto/Fingerprint": [
+    {
+      "file": "smali/a.smali",
+      "line": 54,
+      "snippet": "invoke-static {p1}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;",
+      "pattern": "MessageDigest"
+    },
+    {
+      "file": "smali/a.smali",
+      "line": 89,
+      "snippet": "invoke-virtual {p1, v2, v5, v3}, Ljava/security/MessageDigest;->update([BII)V",
+      "pattern": "MessageDigest"
+    },
+    {
+      "file": "smali/a.smali",
+      "line": 107,
+      "snippet": "invoke-virtual {p1}, Ljava/security/MessageDigest;->digest()[B",
+      "pattern": "MessageDigest"
+    },
+    {
+      "file": "smali/a.smali",
+      "line": 241,
+      "snippet": "const-string p1, \"MessageDigest5Utils\"",
+      "pattern": "MessageDigest"
+    },
+    {
+      "file": "smali/c.smali",
+      "line": 131,
+      "snippet": "invoke-static {v1}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;",
+      "pattern": "MessageDigest"
+    },
+    {
+      "file": "smali/c.smali",
+      "line": 162,
+      "snippet": "invoke-static/range {v3 .. v8}, Lcom/fis/nfc/sdk/nfc/util/c;->a(III[B[BLjava/security/MessageDigest;)[[B",
+      "pattern": "MessageDigest"
+    },
+    {
+      "file": "smali/c.smali",
+      "line": 383,
+      "snippet": "invoke-static {v1}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;",
+      "pattern": "MessageDigest"
+    },
+    {
+      "file": "smali/c.smali",
+      "line": 424,
+      "snippet": "invoke-static/range {v1 .. v6}, Lcom/fis/nfc/sdk/nfc/util/c;->a(III[B[BLjava/security/MessageDigest;)[[B",
+      "pattern": "MessageDigest"
+    },
+    {
+      "file": "smali/androidx/biometric/q.smali",
+      "line": 421,
+      "snippet": "const-string v6, \"AndroidKeyStore\"",
+      "pattern": "KeyStore"
+    },
+    {
+      "file": "smali/androidx/biometric/q.smali",
+      "line": 429,
+      "snippet": "invoke-static {v6}, Ljava/security/KeyStore;->getInstance(Ljava/lang/String;)Ljava/security/KeyStore;",
+      "pattern": "KeyStore"
+    }
+  ],
+  "SharedPreferences Storage": [
+    {
+      "file": "smali/b.smali",
+      "line": 7,
+      "snippet": ".method public static a(Landroid/content/SharedPreferences;Ljava/lang/String;Ljava/lang/String;)V",
+      "pattern": "SharedPreferences"
+    },
+    {
+      "file": "smali/b.smali",
+      "line": 11,
+      "snippet": "invoke-interface {p0}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;",
+      "pattern": "SharedPreferences"
+    },
+    {
+      "file": "smali/b.smali",
+      "line": 19,
+      "snippet": "invoke-interface {p0, p1, p2}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String",
+      "pattern": "SharedPreferences"
+    },
+    {
+      "file": "smali/b.smali",
+      "line": 27,
+      "snippet": "invoke-interface {p0}, Landroid/content/SharedPreferences$Editor;->apply()V",
+      "pattern": "SharedPreferences"
+    },
+    {
+      "file": "smali/c.smali",
+      "line": 33,
+      "snippet": "invoke-virtual {p0, v0, v1}, Landroid/content/Context;->getSharedPreferences(Ljava/lang/String;I)Landroid/content/Shared",
+      "pattern": "getSharedPreferences"
+    },
+    {
+      "file": "smali/c.smali",
+      "line": 41,
+      "snippet": "const-string v0, \"getSharedPreferences(...)\"",
+      "pattern": "getSharedPreferences"
+    },
+    {
+      "file": "smali/androidx/security/crypto/a$b.smali",
+      "line": 6,
+      "snippet": ".implements Landroid/content/SharedPreferences$Editor;",
+      "pattern": "SharedPreferences"
+    },
+    {
+      "file": "smali/androidx/security/crypto/a$b.smali",
+      "line": 23,
+      "snippet": ".field public final b:Landroid/content/SharedPreferences$Editor;",
+      "pattern": "SharedPreferences"
+    },
+    {
+      "file": "smali/androidx/security/crypto/a$b.smali",
+      "line": 39,
+      "snippet": ".method public constructor <init>(Landroidx/security/crypto/a;Landroid/content/SharedPreferences$Editor;)V",
+      "pattern": "SharedPreferences"
+    },
+    {
+      "file": "smali/androidx/security/crypto/a$b.smali",
+      "line": 68,
+      "snippet": "iput-object p2, p0, Landroidx/security/crypto/a$b;->b:Landroid/content/SharedPreferences$Editor;",
+      "pattern": "SharedPreferences"
+    }
+  ],
+  "Encrypt/Obfuscate": [
+    {
+      "file": "smali/c.smali",
+      "line": 194,
+      "snippet": "const-string v0, \"AES\"",
+      "pattern": "AES"
+    },
+    {
+      "file": "smali/c.smali",
+      "line": 214,
+      "snippet": "const-string p1, \"AES/CBC/PKCS5Padding\"",
+      "pattern": "AES"
+    },
+    {
+      "file": "smali/c.smali",
+      "line": 456,
+      "snippet": "const-string v5, \"AES\"",
+      "pattern": "AES"
+    },
+    {
+      "file": "smali/c.smali",
+      "line": 465,
+      "snippet": "const-string v1, \"AES/CBC/PKCS5PADDING\"",
+      "pattern": "AES"
+    },
+    {
+      "file": "smali/androidx/biometric/a.smali",
+      "line": 171,
+      "snippet": "iget-object v1, p1, Landroidx/core/hardware/fingerprint/b$c;->b:Ljavax/crypto/Cipher;",
+      "pattern": "javax/crypto"
+    },
+    {
+      "file": "smali/androidx/biometric/a.smali",
+      "line": 183,
+      "snippet": "invoke-direct {p1, v1}, Landroidx/biometric/r$c;-><init>(Ljavax/crypto/Cipher;)V",
+      "pattern": "javax/crypto"
+    },
+    {
+      "file": "smali/androidx/biometric/a.smali",
+      "line": 217,
+      "snippet": "iget-object p1, p1, Landroidx/core/hardware/fingerprint/b$c;->c:Ljavax/crypto/Mac;",
+      "pattern": "javax/crypto"
+    },
+    {
+      "file": "smali/androidx/biometric/a.smali",
+      "line": 229,
+      "snippet": "invoke-direct {v0, p1}, Landroidx/biometric/r$c;-><init>(Ljavax/crypto/Mac;)V",
+      "pattern": "javax/crypto"
+    },
+    {
+      "file": "smali/androidx/biometric/b$a$a.smali",
+      "line": 109,
+      "snippet": "invoke-static {v2}, Landroidx/biometric/v$b;->d(Landroid/hardware/biometrics/BiometricPrompt$CryptoObject;)Ljavax/crypto",
+      "pattern": "javax/crypto"
+    },
+    {
+      "file": "smali/androidx/biometric/b$a$a.smali",
+      "line": 125,
+      "snippet": "invoke-direct {v1, v3}, Landroidx/biometric/r$c;-><init>(Ljavax/crypto/Cipher;)V",
+      "pattern": "javax/crypto"
+    }
+  ],
+  "IMEI": [
+    {
+      "file": "smali/android/telephony/TelephonyManager$CellInfoCallback.smali",
+      "line": 1,
+      "snippet": ".class public synthetic Landroid/telephony/TelephonyManager$CellInfoCallback;",
+      "pattern": "TelephonyManager"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/AppCompatDelegateImpl.smali",
+      "line": 8889,
+      "snippet": "invoke-virtual {p2}, Landroid/view/KeyEvent;->getDeviceId()I",
+      "pattern": "getDeviceId"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/k0.smali",
+      "line": 499,
+      "snippet": "invoke-virtual {p2}, Landroid/view/KeyEvent;->getDeviceId()I",
+      "pattern": "getDeviceId"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/n0.smali",
+      "line": 609,
+      "snippet": "invoke-virtual {p2}, Landroid/view/KeyEvent;->getDeviceId()I",
+      "pattern": "getDeviceId"
+    },
+    {
+      "file": "smali/androidx/core/widget/NestedScrollView.smali",
+      "line": 6537,
+      "snippet": "invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getDeviceId()I",
+      "pattern": "getDeviceId"
+    },
+    {
+      "file": "smali/androidx/core/widget/NestedScrollView.smali",
+      "line": 6618,
+      "snippet": "invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getDeviceId()I",
+      "pattern": "getDeviceId"
+    },
+    {
+      "file": "smali/androidx/core/widget/NestedScrollView.smali",
+      "line": 6829,
+      "snippet": "invoke-virtual/range {p1 .. p1}, Landroid/view/MotionEvent;->getDeviceId()I",
+      "pattern": "getDeviceId"
+    },
+    {
+      "file": "smali/androidx/core/widget/NestedScrollView.smali",
+      "line": 11264,
+      "snippet": "invoke-virtual/range {p3 .. p3}, Landroid/view/MotionEvent;->getDeviceId()I",
+      "pattern": "getDeviceId"
+    },
+    {
+      "file": "smali/androidx/core/widget/NestedScrollView.smali",
+      "line": 11357,
+      "snippet": "invoke-virtual/range {p3 .. p3}, Landroid/view/MotionEvent;->getDeviceId()I",
+      "pattern": "getDeviceId"
+    },
+    {
+      "file": "smali/androidx/core/widget/NestedScrollView.smali",
+      "line": 11435,
+      "snippet": "invoke-virtual/range {p3 .. p3}, Landroid/view/MotionEvent;->getDeviceId()I",
+      "pattern": "getDeviceId"
+    }
+  ],
+  "Build Fingerprint": [
+    {
+      "file": "smali/android/support/v4/media/session/MediaSessionCompat.smali",
+      "line": 25,
+      "snippet": "sget v0, Landroid/os/Build$VERSION;->SDK_INT:I",
+      "pattern": "Build$VERSION"
+    },
+    {
+      "file": "smali/android/support/v4/media/session/MediaSessionCompat.smali",
+      "line": 45,
+      "snippet": "sget-object v0, Landroid/os/Build$VERSION;->CODENAME:Ljava/lang/String;",
+      "pattern": "Build$VERSION"
+    },
+    {
+      "file": "smali/androidx/activity/d0.smali",
+      "line": 491,
+      "snippet": "sget v0, Landroid/os/Build$VERSION;->SDK_INT:I",
+      "pattern": "Build$VERSION"
+    },
+    {
+      "file": "smali/androidx/activity/e0.smali",
+      "line": 216,
+      "snippet": "sget v0, Landroid/os/Build$VERSION;->SDK_INT:I",
+      "pattern": "Build$VERSION"
+    },
+    {
+      "file": "smali/androidx/activity/f.smali",
+      "line": 75,
+      "snippet": "sget v0, Landroid/os/Build$VERSION;->SDK_INT:I",
+      "pattern": "Build$VERSION"
+    },
+    {
+      "file": "smali/androidx/activity/v.smali",
+      "line": 395,
+      "snippet": "sget v0, Landroid/os/Build$VERSION;->SDK_INT:I",
+      "pattern": "Build$VERSION"
+    },
+    {
+      "file": "smali/androidx/activity/v.smali",
+      "line": 1549,
+      "snippet": "sget v1, Landroid/os/Build$VERSION;->SDK_INT:I",
+      "pattern": "Build$VERSION"
+    },
+    {
+      "file": "smali/androidx/biometric/b$a$a.smali",
+      "line": 184,
+      "snippet": "sget v3, Landroid/os/Build$VERSION;->SDK_INT:I",
+      "pattern": "Build$VERSION"
+    },
+    {
+      "file": "smali/androidx/biometric/b$a$a.smali",
+      "line": 215,
+      "snippet": "sget v2, Landroid/os/Build$VERSION;->SDK_INT:I",
+      "pattern": "Build$VERSION"
+    },
+    {
+      "file": "smali/androidx/biometric/c.smali",
+      "line": 97,
+      "snippet": "sget p0, Landroid/os/Build$VERSION;->SDK_INT:I",
+      "pattern": "Build$VERSION"
+    }
+  ],
+  "Accessibility": [
+    {
+      "file": "smali/android/view/accessibility/AccessibilityManager$AccessibilityServicesStateChangeListener.smali",
+      "line": 1,
+      "snippet": ".class public interface abstract synthetic Landroid/view/accessibility/AccessibilityManager$AccessibilityServicesStateCh",
+      "pattern": "AccessibilityService"
+    },
+    {
+      "file": "smali/androidx/appcompat/view/h.smali",
+      "line": 119,
+      "snippet": ".method public dispatchPopulateAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)Z",
+      "pattern": "AccessibilityEvent"
+    },
+    {
+      "file": "smali/androidx/appcompat/view/h.smali",
+      "line": 127,
+      "snippet": "invoke-interface {v0, p1}, Landroid/view/Window$Callback;->dispatchPopulateAccessibilityEvent(Landroid/view/accessibilit",
+      "pattern": "AccessibilityEvent"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/ActionMenuView.smali",
+      "line": 178,
+      "snippet": ".method public dispatchPopulateAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)Z",
+      "pattern": "AccessibilityEvent"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/AppCompatButton.smali",
+      "line": 584,
+      "snippet": ".method public onInitializeAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V",
+      "pattern": "AccessibilityEvent"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/AppCompatButton.smali",
+      "line": 588,
+      "snippet": "invoke-super {p0, p1}, Landroid/widget/Button;->onInitializeAccessibilityEvent(Landroid/view/accessibility/Accessibility",
+      "pattern": "AccessibilityEvent"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/LinearLayoutCompat.smali",
+      "line": 1616,
+      "snippet": ".method public onInitializeAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V",
+      "pattern": "AccessibilityEvent"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/LinearLayoutCompat.smali",
+      "line": 1620,
+      "snippet": "invoke-super {p0, p1}, Landroid/view/ViewGroup;->onInitializeAccessibilityEvent(Landroid/view/accessibility/Accessibilit",
+      "pattern": "AccessibilityEvent"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/s0$a.smali",
+      "line": 18,
+      "snippet": ".method public onInitializeAccessibilityEvent(Landroid/view/accessibility/AccessibilityEvent;)V",
+      "pattern": "AccessibilityEvent"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/s0$a.smali",
+      "line": 22,
+      "snippet": "invoke-super {p0, p1}, Landroid/widget/LinearLayout;->onInitializeAccessibilityEvent(Landroid/view/accessibility/Accessi",
+      "pattern": "AccessibilityEvent"
+    }
+  ],
+  "Clipboard": [
+    {
+      "file": "smali/androidx/navigation/k.smali",
+      "line": 1711,
+      "snippet": "invoke-virtual {p2, v1}, Landroid/content/res/TypedArray;->getText(I)Ljava/lang/CharSequence;",
+      "pattern": "getText"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/d$a.smali",
+      "line": 89,
+      "snippet": "invoke-virtual {v1, p1}, Landroid/content/Context;->getText(I)Ljava/lang/CharSequence;",
+      "pattern": "getText"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/d$a.smali",
+      "line": 582,
+      "snippet": "invoke-virtual {v1, p1}, Landroid/content/Context;->getText(I)Ljava/lang/CharSequence;",
+      "pattern": "getText"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/d$a.smali",
+      "line": 613,
+      "snippet": "invoke-virtual {v1, p1}, Landroid/content/Context;->getText(I)Ljava/lang/CharSequence;",
+      "pattern": "getText"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/a0.smali",
+      "line": 11,
+      "snippet": "invoke-virtual {p0}, Landroid/widget/TextView;->getTextDirectionHeuristic()Landroid/text/TextDirectionHeuristic;",
+      "pattern": "getText"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/AppCompatEditText.smali",
+      "line": 1173,
+      "snippet": "check-cast v5, Landroid/content/ClipboardManager;",
+      "pattern": "ClipboardManager"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/AppCompatEditText.smali",
+      "line": 1188,
+      "snippet": "invoke-virtual {v5}, Landroid/content/ClipboardManager;->getPrimaryClip()Landroid/content/ClipData;",
+      "pattern": "ClipboardManager"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/AppCompatSpinner.smali",
+      "line": 399,
+      "snippet": "invoke-virtual {v2, v1}, Landroid/content/res/TypedArray;->getTextArray(I)[Ljava/lang/CharSequence;",
+      "pattern": "getText"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/AppCompatSpinner.smali",
+      "line": 1696,
+      "snippet": "invoke-virtual {p0}, Landroid/view/View;->getTextDirection()I",
+      "pattern": "getText"
+    },
+    {
+      "file": "smali/androidx/appcompat/widget/AppCompatSpinner.smali",
+      "line": 1704,
+      "snippet": "invoke-virtual {p0}, Landroid/view/View;->getTextAlignment()I",
+      "pattern": "getText"
+    }
+  ],
+  "SQLite Storage": [
+    {
+      "file": "smali/androidx/room/f0.smali",
+      "line": 1808,
+      "snippet": "const-string v1, \"Cannot return a SupportSQLiteOpenHelper since no SupportSQLiteOpenHelper.Factory was configured with R",
+      "pattern": "SQLiteOpenHelper"
+    },
+    {
+      "file": "smali/androidx/room/migration/b.smali",
+      "line": 114,
+      "snippet": "const-string v0, \"Migration functionality with a SupportSQLiteDatabase (without a provided SQLiteDriver) requires overri",
+      "pattern": "SQLiteDatabase"
+    },
+    {
+      "file": "smali/androidx/sqlite/db/d$a.smali",
+      "line": 235,
+      "snippet": "invoke-static {v0}, Landroid/database/sqlite/SQLiteDatabase;->deleteDatabase(Ljava/io/File;)Z",
+      "pattern": "SQLiteDatabase"
+    },
+    {
+      "file": "smali/androidx/sqlite/db/framework/a.smali",
+      "line": 6,
+      "snippet": ".implements Landroid/database/sqlite/SQLiteDatabase$CursorFactory;",
+      "pattern": "SQLiteDatabase"
+    },
+    {
+      "file": "smali/androidx/sqlite/db/framework/a.smali",
+      "line": 27,
+      "snippet": ".method public final newCursor(Landroid/database/sqlite/SQLiteDatabase;Landroid/database/sqlite/SQLiteCursorDriver;Ljava",
+      "pattern": "SQLiteDatabase"
+    },
+    {
+      "file": "smali/androidx/sqlite/db/framework/b.smali",
+      "line": 31,
+      "snippet": "check-cast p1, Landroid/database/sqlite/SQLiteDatabase;",
+      "pattern": "SQLiteDatabase"
+    },
+    {
+      "file": "smali/androidx/sqlite/db/framework/c.smali",
+      "line": 6,
+      "snippet": ".implements Landroid/database/sqlite/SQLiteDatabase$CursorFactory;",
+      "pattern": "SQLiteDatabase"
+    },
+    {
+      "file": "smali/androidx/sqlite/db/framework/c.smali",
+      "line": 27,
+      "snippet": ".method public final newCursor(Landroid/database/sqlite/SQLiteDatabase;Landroid/database/sqlite/SQLiteCursorDriver;Ljava",
+      "pattern": "SQLiteDatabase"
+    },
+    {
+      "file": "smali/androidx/sqlite/db/framework/d.smali",
+      "line": 15,
+      "snippet": "const-class v0, Landroid/database/sqlite/SQLiteDatabase;",
+      "pattern": "SQLiteDatabase"
+    },
+    {
+      "file": "smali/androidx/sqlite/db/framework/f.smali",
+      "line": 56,
+      "snippet": ".field public final a:Landroid/database/sqlite/SQLiteDatabase;",
+      "pattern": "SQLiteDatabase"
+    }
+  ],
+  "GPS Location": [
+    {
+      "file": "smali/androidx/appcompat/app/AppCompatDelegateImpl$i.smali",
+      "line": 362,
+      "snippet": "invoke-virtual {v6}, Landroid/location/Location;->getLatitude()D",
+      "pattern": "getLatitude"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/AppCompatDelegateImpl$i.smali",
+      "line": 386,
+      "snippet": "invoke-virtual {v6}, Landroid/location/Location;->getLatitude()D",
+      "pattern": "getLatitude"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/AppCompatDelegateImpl$i.smali",
+      "line": 434,
+      "snippet": "invoke-virtual {v6}, Landroid/location/Location;->getLatitude()D",
+      "pattern": "getLatitude"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/AppCompatDelegateImpl.smali",
+      "line": 6239,
+      "snippet": "check-cast v2, Landroid/location/LocationManager;",
+      "pattern": "LocationManager"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/AppCompatDelegateImpl.smali",
+      "line": 6243,
+      "snippet": "invoke-direct {v1, p1, v2}, Landroidx/appcompat/app/m0;-><init>(Landroid/content/Context;Landroid/location/LocationManag",
+      "pattern": "LocationManager"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/m0.smali",
+      "line": 21,
+      "snippet": ".field public final b:Landroid/location/LocationManager;",
+      "pattern": "LocationManager"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/m0.smali",
+      "line": 27,
+      "snippet": ".method public constructor <init>(Landroid/content/Context;Landroid/location/LocationManager;)V",
+      "pattern": "LocationManager"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/m0.smali",
+      "line": 33,
+      "snippet": ".param p2    # Landroid/location/LocationManager;",
+      "pattern": "LocationManager"
+    },
+    {
+      "file": "smali/androidx/appcompat/app/m0.smali",
+      "line": 61,
+      "snippet": "iput-object p2, p0, Landroidx/appcompat/app/m0;->b:Landroid/location/LocationManager;",
+      "pattern": "LocationManager"
+    },
+    {
+      "file": "smali/androidx/core/location/b.smali",
+      "line": 82,
+      "snippet": "iget-object v2, v0, Landroidx/core/location/c$c;->a:Landroid/location/LocationManager;",
+      "pattern": "LocationManager"
+    }
+  ],
+  "Android ID (SSAID)": [
+    {
+      "file": "smali/androidx/core/app/j0$d.smali",
+      "line": 915,
+      "snippet": "invoke-static {v0, v5}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String",
+      "pattern": "Settings$Secure"
+    },
+    {
+      "file": "smali/com/appsflyer/deeplink/DeepLink.smali",
+      "line": 331,
+      "snippet": "const-string v47, \"android_id\"",
+      "pattern": "android_id"
+    },
+    {
+      "file": "smali/com/appsflyer/deeplink/DeepLink.smali",
+      "line": 335,
+      "snippet": "const-string v48, \"sha1_android_id\"",
+      "pattern": "android_id"
+    },
+    {
+      "file": "smali/com/appsflyer/deeplink/DeepLink.smali",
+      "line": 339,
+      "snippet": "const-string v49, \"md5_android_id\"",
+      "pattern": "android_id"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFb1gSDK.smali",
+      "line": 1560,
+      "snippet": "const-string p2, \"android_id\"",
+      "pattern": "android_id"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFb1rSDK.smali",
+      "line": 103,
+      "snippet": "invoke-static {p0, v0, v2}, Landroid/provider/Settings$Secure;->getInt(Landroid/content/ContentResolver;Ljava/lang/Strin",
+      "pattern": "Settings$Secure"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFb1rSDK.smali",
+      "line": 119,
+      "snippet": "invoke-static {p0, v3}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String",
+      "pattern": "Settings$Secure"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFb1rSDK.smali",
+      "line": 153,
+      "snippet": "invoke-static {p0, v3}, Landroid/provider/Settings$Secure;->getString(Landroid/content/ContentResolver;Ljava/lang/String",
+      "pattern": "Settings$Secure"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFb1vSDK.smali",
+      "line": 6093,
+      "snippet": "const-string v0, \"android_id\"",
+      "pattern": "android_id"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFb1vSDK.smali",
+      "line": 6137,
+      "snippet": "const-string v4, \"validateGaidAndIMEI :: removing: android_id\"",
+      "pattern": "android_id"
+    }
+  ],
+  "JNI Native Tracking": [
+    {
+      "file": "smali/androidx/core/graphics/s.smali",
+      "line": 33,
+      "snippet": "const-string v1, \"native_instance\"",
+      "pattern": "native_"
+    },
+    {
+      "file": "smali/androidx/core/graphics/s.smali",
+      "line": 280,
+      "snippet": "const-string v13, \"native_instance\"",
+      "pattern": "native_"
+    },
+    {
+      "file": "smali/androidx/core/graphics/s.smali",
+      "line": 584,
+      "snippet": "const-string v6, \"native_instance\"",
+      "pattern": "native_"
+    },
+    {
+      "file": "smali/androidx/core/graphics/t.smali",
+      "line": 55,
+      "snippet": "const-string v1, \"native_instance\"",
+      "pattern": "native_"
+    },
+    {
+      "file": "smali/androidx/core/graphics/u.smali",
+      "line": 56,
+      "snippet": "const-string v2, \"native_instance\"",
+      "pattern": "native_"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFb1hSDK$AFa1uSDK.smali",
+      "line": 264,
+      "snippet": "const-string v2, \"android_native_script\"",
+      "pattern": "native_"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/platform_extension/Plugin.smali",
+      "line": 286,
+      "snippet": "const-string v15, \"android_native_script\"",
+      "pattern": "native_"
+    },
+    {
+      "file": "smali/com/bytedance/shadowhook/ShadowHook.smali",
+      "line": 498,
+      "snippet": "invoke-static {}, Lcom/bytedance/shadowhook/ShadowHook;->nativeGetInitErrno()I",
+      "pattern": "nativeGet"
+    },
+    {
+      "file": "smali/com/bytedance/shadowhook/ShadowHook.smali",
+      "line": 553,
+      "snippet": ".method private static native nativeGetArch()Ljava/lang/String;",
+      "pattern": "nativeGet"
+    },
+    {
+      "file": "smali/com/bytedance/shadowhook/ShadowHook.smali",
+      "line": 556,
+      "snippet": ".method private static native nativeGetDebuggable()Z",
+      "pattern": "nativeGet"
+    }
+  ],
+  "Installed Apps": [
+    {
+      "file": "smali/androidx/core/widget/h$e.smali",
+      "line": 459,
+      "snippet": "invoke-virtual {v2, v5, v6}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/",
+      "pattern": "queryIntentActivities"
+    },
+    {
+      "file": "smali/androidx/core/content/pm/d1.smali",
+      "line": 117,
+      "snippet": "invoke-virtual {v1, v2, v3}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/",
+      "pattern": "queryIntentActivities"
+    },
+    {
+      "file": "smali/com/facebook/internal/Utility.smali",
+      "line": 3665,
+      "snippet": "invoke-virtual {v4, v1, v5}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/",
+      "pattern": "queryIntentActivities"
+    },
+    {
+      "file": "smali/com/facebook/internal/Utility.smali",
+      "line": 3673,
+      "snippet": "const-string v4, \"packageManager.queryIntentActivities(intent, PackageManager.MATCH_DEFAULT_ONLY)\"",
+      "pattern": "queryIntentActivities"
+    },
+    {
+      "file": "smali/com/facebook/internal/Validate.smali",
+      "line": 775,
+      "snippet": "invoke-virtual {v0, v1, p1}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/",
+      "pattern": "queryIntentActivities"
+    },
+    {
+      "file": "smali/com/facebook/login/NativeAppLoginMethodHandler.smali",
+      "line": 138,
+      "snippet": "invoke-virtual {v0, p1, v1}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/",
+      "pattern": "queryIntentActivities"
+    },
+    {
+      "file": "smali/com/facebook/login/NativeAppLoginMethodHandler.smali",
+      "line": 146,
+      "snippet": "const-string v0, \"FacebookSdk.getApplicationContext()\\n            .packageManager\\n            .queryIntentActivities(i",
+      "pattern": "queryIntentActivities"
+    },
+    {
+      "file": "smali_classes2/com/garena/sharing/app/a.smali",
+      "line": 78,
+      "snippet": "invoke-virtual {v1, p2, v2}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/",
+      "pattern": "queryIntentActivities"
+    },
+    {
+      "file": "smali_classes2/com/google/android/gms/measurement/internal/zzge.smali",
+      "line": 1861,
+      "snippet": "invoke-virtual {p3, v0, v4}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/",
+      "pattern": "queryIntentActivities"
+    },
+    {
+      "file": "smali_classes3/com/huawei/hms/scankit/p/w7.smali",
+      "line": 379,
+      "snippet": "invoke-virtual {p1, p0, p2}, Landroid/content/pm/PackageManager;->queryIntentActivities(Landroid/content/Intent;I)Ljava/",
+      "pattern": "queryIntentActivities"
+    }
+  ],
+  "Sensor Data": [
+    {
+      "file": "smali/androidx/loader/app/b$a.smali",
+      "line": 110,
+      "snippet": "invoke-virtual {p3, p1, p0}, Landroidx/loader/content/c;->registerListener(ILandroidx/loader/content/c$c;)V",
+      "pattern": "registerListener"
+    },
+    {
+      "file": "smali/androidx/loader/app/b$a.smali",
+      "line": 288,
+      "snippet": "invoke-virtual {v0, p0}, Landroidx/loader/content/c;->unregisterListener(Landroidx/loader/content/c$c;)V",
+      "pattern": "registerListener"
+    },
+    {
+      "file": "smali/androidx/loader/content/c.smali",
+      "line": 619,
+      "snippet": ".method public registerListener(ILandroidx/loader/content/c$c;)V",
+      "pattern": "registerListener"
+    },
+    {
+      "file": "smali/androidx/loader/content/c.smali",
+      "line": 874,
+      "snippet": ".method public unregisterListener(Landroidx/loader/content/c$c;)V",
+      "pattern": "registerListener"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFd1rSDK.smali",
+      "line": 1871,
+      "snippet": "check-cast v4, Landroid/hardware/SensorManager;",
+      "pattern": "SensorManager"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFd1rSDK.smali",
+      "line": 1878,
+      "snippet": "invoke-virtual {v4, v12}, Landroid/hardware/SensorManager;->getSensorList(I)Ljava/util/List;",
+      "pattern": "SensorManager"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFj1vSDK.smali",
+      "line": 52,
+      "snippet": ".field private final valueOf:Landroid/hardware/SensorManager;",
+      "pattern": "SensorManager"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFj1vSDK.smali",
+      "line": 123,
+      "snippet": "check-cast p1, Landroid/hardware/SensorManager;",
+      "pattern": "SensorManager"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFj1vSDK.smali",
+      "line": 142,
+      "snippet": "invoke-direct {p0, p1, v1, p2}, Lcom/appsflyer/internal/AFj1vSDK;-><init>(Landroid/hardware/SensorManager;Landroid/os/Ha",
+      "pattern": "SensorManager"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFj1vSDK.smali",
+      "line": 147,
+      "snippet": ".method private constructor <init>(Landroid/hardware/SensorManager;Landroid/os/Handler;Ljava/util/concurrent/ExecutorSer",
+      "pattern": "SensorManager"
+    }
+  ],
+  "Network State": [
+    {
+      "file": "smali/androidx/work/impl/utils/n.smali",
+      "line": 7,
+      "snippet": ".method public static bridge synthetic a(Landroid/net/ConnectivityManager;Landroid/net/ConnectivityManager$NetworkCallba",
+      "pattern": "ConnectivityManager"
+    },
+    {
+      "file": "smali/androidx/work/impl/utils/n.smali",
+      "line": 11,
+      "snippet": "invoke-virtual {p0, p1}, Landroid/net/ConnectivityManager;->registerDefaultNetworkCallback(Landroid/net/ConnectivityMana",
+      "pattern": "ConnectivityManager"
+    },
+    {
+      "file": "smali/androidx/work/impl/constraints/trackers/j$a.smali",
+      "line": 2,
+      "snippet": ".super Landroid/net/ConnectivityManager$NetworkCallback;",
+      "pattern": "ConnectivityManager"
+    },
+    {
+      "file": "smali/androidx/work/impl/constraints/trackers/j$a.smali",
+      "line": 30,
+      "snippet": "invoke-direct {p0}, Landroid/net/ConnectivityManager$NetworkCallback;-><init>()V",
+      "pattern": "ConnectivityManager"
+    },
+    {
+      "file": "smali/androidx/work/impl/constraints/trackers/j$a.smali",
+      "line": 96,
+      "snippet": "iget-object p2, p1, Landroidx/work/impl/constraints/trackers/j;->f:Landroid/net/ConnectivityManager;",
+      "pattern": "ConnectivityManager"
+    },
+    {
+      "file": "smali/androidx/work/impl/constraints/trackers/j$a.smali",
+      "line": 100,
+      "snippet": "invoke-static {p2}, Landroidx/work/impl/constraints/trackers/k;->a(Landroid/net/ConnectivityManager;)Landroidx/work/impl",
+      "pattern": "ConnectivityManager"
+    },
+    {
+      "file": "smali/androidx/work/impl/constraints/trackers/j$a.smali",
+      "line": 154,
+      "snippet": "iget-object v0, p1, Landroidx/work/impl/constraints/trackers/j;->f:Landroid/net/ConnectivityManager;",
+      "pattern": "ConnectivityManager"
+    },
+    {
+      "file": "smali/androidx/work/impl/constraints/trackers/j$a.smali",
+      "line": 158,
+      "snippet": "invoke-static {v0}, Landroidx/work/impl/constraints/trackers/k;->a(Landroid/net/ConnectivityManager;)Landroidx/work/impl",
+      "pattern": "ConnectivityManager"
+    },
+    {
+      "file": "smali/androidx/work/impl/constraints/trackers/j.smali",
+      "line": 17,
+      "snippet": ".field public final f:Landroid/net/ConnectivityManager;",
+      "pattern": "ConnectivityManager"
+    },
+    {
+      "file": "smali/androidx/work/impl/constraints/trackers/j.smali",
+      "line": 80,
+      "snippet": "const-string p2, \"null cannot be cast to non-null type android.net.ConnectivityManager\"",
+      "pattern": "ConnectivityManager"
+    }
+  ],
+  "Serial Number": [
+    {
+      "file": "smali/com/facebook/LegacyTokenHelper$Companion.smali",
+      "line": 367,
+      "snippet": "invoke-virtual {p1, v0}, Landroid/os/Bundle;->getSerializable(Ljava/lang/String;)Ljava/io/Serializable;",
+      "pattern": "getSerial"
+    },
+    {
+      "file": "smali_classes12/com/shopee/sz/sellersupport/chat/data/entity/OrderInfoEntity.smali",
+      "line": 489,
+      "snippet": ".method public getSerial_number()Ljava/lang/String;",
+      "pattern": "getSerial"
+    },
+    {
+      "file": "smali_classes14/com/shopee/shopeepaysdk/auth/biometric/core/system/biometric/BiometricEmptyActivity.smali",
+      "line": 463,
+      "snippet": "invoke-virtual {p1, v2}, Landroid/content/Intent;->getSerializableExtra(Ljava/lang/String;)Ljava/io/Serializable;",
+      "pattern": "getSerial"
+    },
+    {
+      "file": "smali_classes14/com/shopee/shopeepaysdk/auth/password/ui/forgetpp/f0.smali",
+      "line": 184,
+      "snippet": "invoke-virtual {p1, v0}, Landroid/os/Bundle;->getSerializable(Ljava/lang/String;)Ljava/io/Serializable;",
+      "pattern": "getSerial"
+    },
+    {
+      "file": "smali_classes14/com/shopee/shopeepaysdk/auth/password/ui/forgetpp/ForgetPasswordActivity.smali",
+      "line": 186,
+      "snippet": "invoke-virtual {p2, v0}, Landroid/content/Intent;->getSerializableExtra(Ljava/lang/String;)Ljava/io/Serializable;",
+      "pattern": "getSerial"
+    },
+    {
+      "file": "smali_classes14/com/shopee/shopeepaysdk/auth/password/ui/forgetpp/l.smali",
+      "line": 192,
+      "snippet": "invoke-virtual {p1, v0}, Landroid/os/Bundle;->getSerializable(Ljava/lang/String;)Ljava/io/Serializable;",
+      "pattern": "getSerial"
+    },
+    {
+      "file": "smali_classes14/com/shopee/shopeepaysdk/auth/password/ui/forgetpp/s0.smali",
+      "line": 214,
+      "snippet": "invoke-virtual {p1, v0}, Landroid/os/Bundle;->getSerializable(Ljava/lang/String;)Ljava/io/Serializable;",
+      "pattern": "getSerial"
+    },
+    {
+      "file": "smali_classes14/com/shopee/shopeepaysdk/auth/password/ui/forgetpp/s0.smali",
+      "line": 234,
+      "snippet": "invoke-virtual {p1, v0}, Landroid/os/Bundle;->getSerializable(Ljava/lang/String;)Ljava/io/Serializable;",
+      "pattern": "getSerial"
+    },
+    {
+      "file": "smali_classes14/com/shopee/shopeepaysdk/auth/password/ui/forgetpp/VerifyOTPFragment.smali",
+      "line": 806,
+      "snippet": "invoke-virtual {p1, p2}, Landroid/os/Bundle;->getSerializable(Ljava/lang/String;)Ljava/io/Serializable;",
+      "pattern": "getSerial"
+    },
+    {
+      "file": "smali_classes14/com/shopee/shopeepaysdk/auth/password/ui/updatepp/h.smali",
+      "line": 161,
+      "snippet": "invoke-virtual {p1, v0}, Landroid/os/Bundle;->getSerializable(Ljava/lang/String;)Ljava/io/Serializable;",
+      "pattern": "getSerial"
+    }
+  ],
+  "Google Ad ID (GAID)": [
+    {
+      "file": "smali/com/appsflyer/internal/AFf1uSDK$AFa1zSDK.smali",
+      "line": 30,
+      "snippet": ".field private isLimitAdTrackingEnabled:Ljava/lang/Boolean;",
+      "pattern": "isLimitAdTrackingEnabled"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFf1uSDK$AFa1zSDK.smali",
+      "line": 75,
+      "snippet": "iput-object p2, p0, Lcom/appsflyer/internal/AFf1uSDK$AFa1zSDK;->isLimitAdTrackingEnabled:Ljava/lang/Boolean;",
+      "pattern": "isLimitAdTrackingEnabled"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFf1uSDK$AFa1zSDK.smali",
+      "line": 142,
+      "snippet": "iget-object p2, p0, Lcom/appsflyer/internal/AFf1uSDK$AFa1zSDK;->isLimitAdTrackingEnabled:Ljava/lang/Boolean;",
+      "pattern": "isLimitAdTrackingEnabled"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFf1uSDK$AFa1zSDK.smali",
+      "line": 179,
+      "snippet": "iget-object v0, p0, Lcom/appsflyer/internal/AFf1uSDK$AFa1zSDK;->isLimitAdTrackingEnabled:Ljava/lang/Boolean;",
+      "pattern": "isLimitAdTrackingEnabled"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFf1uSDK$AFa1zSDK.smali",
+      "line": 256,
+      "snippet": "iget-object v1, p0, Lcom/appsflyer/internal/AFf1uSDK$AFa1zSDK;->isLimitAdTrackingEnabled:Ljava/lang/Boolean;",
+      "pattern": "isLimitAdTrackingEnabled"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFf1uSDK$AFa1zSDK.smali",
+      "line": 258,
+      "snippet": "iget-object v3, p1, Lcom/appsflyer/internal/AFf1uSDK$AFa1zSDK;->isLimitAdTrackingEnabled:Ljava/lang/Boolean;",
+      "pattern": "isLimitAdTrackingEnabled"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFf1uSDK$AFa1zSDK.smali",
+      "line": 350,
+      "snippet": "iget-object v2, p0, Lcom/appsflyer/internal/AFf1uSDK$AFa1zSDK;->isLimitAdTrackingEnabled:Ljava/lang/Boolean;",
+      "pattern": "isLimitAdTrackingEnabled"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFf1uSDK$AFa1zSDK.smali",
+      "line": 388,
+      "snippet": ".method public final isLimitAdTrackingEnabled()Ljava/lang/Boolean;",
+      "pattern": "isLimitAdTrackingEnabled"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFf1uSDK$AFa1zSDK.smali",
+      "line": 392,
+      "snippet": "iget-object v0, p0, Lcom/appsflyer/internal/AFf1uSDK$AFa1zSDK;->isLimitAdTrackingEnabled:Ljava/lang/Boolean;",
+      "pattern": "isLimitAdTrackingEnabled"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFf1uSDK$AFa1zSDK.smali",
+      "line": 425,
+      "snippet": "iput-object p1, p0, Lcom/appsflyer/internal/AFf1uSDK$AFa1zSDK;->isLimitAdTrackingEnabled:Ljava/lang/Boolean;",
+      "pattern": "isLimitAdTrackingEnabled"
+    }
+  ],
+  "MAC Address": [
+    {
+      "file": "smali/com/appsflyer/internal/AFi1vSDK.smali",
+      "line": 169,
+      "snippet": "invoke-static {}, Ljava/net/NetworkInterface;->getNetworkInterfaces()Ljava/util/Enumeration;",
+      "pattern": "NetworkInterface"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFi1vSDK.smali",
+      "line": 245,
+      "snippet": "check-cast v2, Ljava/net/NetworkInterface;",
+      "pattern": "NetworkInterface"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFi1vSDK.smali",
+      "line": 249,
+      "snippet": "invoke-virtual {v2}, Ljava/net/NetworkInterface;->isUp()Z",
+      "pattern": "NetworkInterface"
+    },
+    {
+      "file": "smali/com/appsflyer/internal/AFi1vSDK.smali",
+      "line": 264,
+      "snippet": "invoke-virtual {v2}, Ljava/net/NetworkInterface;->getName()Ljava/lang/String;",
+      "pattern": "NetworkInterface"
+    },
+    {
+      "file": "smali_classes3/com/reactnativecommunity/netinfo/d.smali",
+      "line": 580,
+      "snippet": "invoke-static {v4}, Ljava/net/NetworkInterface;->getByInetAddress(Ljava/net/InetAddress;)Ljava/net/NetworkInterface;",
+      "pattern": "NetworkInterface"
+    },
+    {
+      "file": "smali_classes3/com/reactnativecommunity/netinfo/d.smali",
+      "line": 588,
+      "snippet": "invoke-virtual {v4}, Ljava/net/NetworkInterface;->getInterfaceAddresses()Ljava/util/List;",
+      "pattern": "NetworkInterface"
+    },
+    {
+      "file": "smali_classes3/com/reactnativecommunity/netinfo/e.smali",
+      "line": 580,
+      "snippet": "invoke-static {v4}, Ljava/net/NetworkInterface;->getByInetAddress(Ljava/net/InetAddress;)Ljava/net/NetworkInterface;",
+      "pattern": "NetworkInterface"
+    },
+    {
+      "file": "smali_classes3/com/reactnativecommunity/netinfo/e.smali",
+      "line": 588,
+      "snippet": "invoke-virtual {v4}, Ljava/net/NetworkInterface;->getInterfaceAddresses()Ljava/util/List;",
+      "pattern": "NetworkInterface"
+    },
+    {
+      "file": "smali_classes3/com/shopee/app/application/launch/business/container/ContainerValveRegister.smali",
+      "line": 1079,
+      "snippet": "const-string v3, \"null cannot be cast to non-null type com.shopee.app.container.api.INetworkInterfaceMonitor\"",
+      "pattern": "NetworkInterface"
+    },
+    {
+      "file": "smali_classes4/com/shopee/libdeviceinfo/wifi/WifiInfo.smali",
+      "line": 373,
+      "snippet": ".method public final getMacAddress()Ljava/lang/String;",
+      "pattern": "getMacAddress"
+    }
+  ],
+  "WebView UserAgent": [
+    {
+      "file": "smali/com/facebook/internal/WebDialog.smali",
+      "line": 1171,
+      "snippet": "invoke-virtual {v1}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;",
+      "pattern": "WebSettings"
+    },
+    {
+      "file": "smali/com/facebook/internal/WebDialog.smali",
+      "line": 1191,
+      "snippet": "invoke-virtual {v1, v4}, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V",
+      "pattern": "WebSettings"
+    },
+    {
+      "file": "smali/com/facebook/internal/WebDialog.smali",
+      "line": 1289,
+      "snippet": "invoke-virtual {v1}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;",
+      "pattern": "WebSettings"
+    },
+    {
+      "file": "smali/com/facebook/internal/WebDialog.smali",
+      "line": 1306,
+      "snippet": "invoke-virtual {v1, v2}, Landroid/webkit/WebSettings;->setSavePassword(Z)V",
+      "pattern": "WebSettings"
+    },
+    {
+      "file": "smali/com/facebook/internal/WebDialog.smali",
+      "line": 1324,
+      "snippet": "invoke-virtual {v1}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;",
+      "pattern": "WebSettings"
+    },
+    {
+      "file": "smali/com/facebook/internal/WebDialog.smali",
+      "line": 1341,
+      "snippet": "invoke-virtual {v3, v2}, Landroid/webkit/WebSettings;->setSaveFormData(Z)V",
+      "pattern": "WebSettings"
+    },
+    {
+      "file": "smali_classes3/com/iap/android/mppclient/container/activity/ACContainerActivity.smali",
+      "line": 752,
+      "snippet": "invoke-virtual {v0}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;",
+      "pattern": "WebSettings"
+    },
+    {
+      "file": "smali_classes3/com/iap/android/mppclient/container/activity/ACContainerActivity.smali",
+      "line": 763,
+      "snippet": "invoke-virtual {v0, v1}, Landroid/webkit/WebSettings;->setJavaScriptEnabled(Z)V",
+      "pattern": "WebSettings"
+    },
+    {
+      "file": "smali_classes3/com/iap/android/mppclient/container/presenter/ACContainerPresenter.smali",
+      "line": 209,
+      "snippet": "invoke-virtual {v0, v1}, Landroid/webkit/WebSettings;->setUserAgentString(Ljava/lang/String;)V",
+      "pattern": "setUserAgentString"
+    },
+    {
+      "file": "smali_classes3/com/reactnativecommunity/webview/RNCWebViewManager$f.smali",
+      "line": 359,
+      "snippet": "invoke-virtual {v0}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;",
+      "pattern": "WebSettings"
+    }
+  ],
+  "Account Manager": [
+    {
+      "file": "smali_classes2/com/google/android/gms/auth/zzl.smali",
+      "line": 690,
+      "snippet": "invoke-static {p0}, Landroid/accounts/AccountManager;->get(Landroid/content/Context;)Landroid/accounts/AccountManager;",
+      "pattern": "AccountManager"
+    },
+    {
+      "file": "smali_classes2/com/google/android/gms/auth/zzl.smali",
+      "line": 702,
+      "snippet": "invoke-virtual {p0, v0, p1}, Landroid/accounts/AccountManager;->invalidateAuthToken(Ljava/lang/String;Ljava/lang/String;",
+      "pattern": "AccountManager"
+    },
+    {
+      "file": "smali_classes2/com/google/android/gms/measurement/internal/zzaq.smali",
+      "line": 11,
+      "snippet": ".field private zzc:Landroid/accounts/AccountManager;",
+      "pattern": "AccountManager"
+    },
+    {
+      "file": "smali_classes2/com/google/android/gms/measurement/internal/zzaq.smali",
+      "line": 254,
+      "snippet": "iget-object v3, p0, Lcom/google/android/gms/measurement/internal/zzaq;->zzc:Landroid/accounts/AccountManager;",
+      "pattern": "AccountManager"
+    },
+    {
+      "file": "smali_classes2/com/google/android/gms/measurement/internal/zzaq.smali",
+      "line": 274,
+      "snippet": "invoke-static {v3}, Landroid/accounts/AccountManager;->get(Landroid/content/Context;)Landroid/accounts/AccountManager;",
+      "pattern": "AccountManager"
+    },
+    {
+      "file": "smali_classes2/com/google/android/gms/measurement/internal/zzaq.smali",
+      "line": 282,
+      "snippet": "iput-object v3, p0, Lcom/google/android/gms/measurement/internal/zzaq;->zzc:Landroid/accounts/AccountManager;",
+      "pattern": "AccountManager"
+    },
+    {
+      "file": "smali_classes2/com/google/android/gms/measurement/internal/zzaq.smali",
+      "line": 288,
+      "snippet": "iget-object v3, p0, Lcom/google/android/gms/measurement/internal/zzaq;->zzc:Landroid/accounts/AccountManager;",
+      "pattern": "AccountManager"
+    },
+    {
+      "file": "smali_classes2/com/google/android/gms/measurement/internal/zzaq.smali",
+      "line": 307,
+      "snippet": "invoke-virtual {v3, v0, v7, v4, v4}, Landroid/accounts/AccountManager;->getAccountsByTypeAndFeatures(Ljava/lang/String;[",
+      "pattern": "AccountManager"
+    },
+    {
+      "file": "smali_classes2/com/google/android/gms/measurement/internal/zzaq.smali",
+      "line": 315,
+      "snippet": "invoke-interface {v3}, Landroid/accounts/AccountManagerFuture;->getResult()Ljava/lang/Object;",
+      "pattern": "AccountManager"
+    },
+    {
+      "file": "smali_classes2/com/google/android/gms/measurement/internal/zzaq.smali",
+      "line": 354,
+      "snippet": "iget-object v3, p0, Lcom/google/android/gms/measurement/internal/zzaq;->zzc:Landroid/accounts/AccountManager;",
+      "pattern": "AccountManager"
+    }
+  ],
+  "HTTP Headers": [
+    {
+      "file": "smali_classes5/com/shopee/app/network/a.smali",
+      "line": 346,
+      "snippet": "const-string v1, \"af-ac-enc-sz-token\"",
+      "pattern": "af-ac-enc"
+    },
+    {
+      "file": "smali_classes9/com/shopeepay/network/gateway/interceptor/impl/b.smali",
+      "line": 66,
+      "snippet": "const-string v2, \"af-ac-enc-sz-token\"",
+      "pattern": "af-ac-enc"
+    }
+  ]
+}

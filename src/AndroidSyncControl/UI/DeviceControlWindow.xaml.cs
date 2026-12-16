@@ -1,121 +1,42 @@
 using System;
 using System.Diagnostics;
 using System.IO;
-using System.Runtime.InteropServices;
+using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Input;
 using System.Windows.Media;
+using AndroidSyncControl.Services.Device;
 using AndroidSyncControl.UI.Helpers;
+using TqkLibrary.AdbDotNet;
+using TqkLibrary.Scrcpy;
+using TqkLibrary.Scrcpy.Configs;
+using TqkLibrary.Scrcpy.Enums;
+using TqkLibrary.Scrcpy.Interfaces;
 
 namespace AndroidSyncControl.UI
 {
     public partial class DeviceControlWindow : Window
     {
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern IntPtr SetParent(IntPtr hWndChild, IntPtr hWndNewParent);
+        private readonly string? _requestedTargetSerial;
+        private string _activeDeviceId = string.Empty;
+        private string _activeDeviceModel = string.Empty;
+        private int _deviceScreenWidth = 720;
+        private int _deviceScreenHeight = 1280;
 
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern int SetWindowLong(IntPtr hWnd, int nIndex, int dwNewLong);
+        private readonly object _sessionLock = new object();
+        private Scrcpy? _scrcpy;
+        private ScrcpyUiView? _scrcpyUiView;
+        private CancellationTokenSource? _sessionCts;
+        private bool _isClosing = false;
+        private bool _isManualConnecting = false;
 
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern int GetWindowLong(IntPtr hWnd, int nIndex);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern bool MoveWindow(IntPtr hWnd, int X, int Y, int nWidth, int nHeight, bool bRepaint);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern IntPtr SetFocus(IntPtr hWnd);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint lpdwProcessId);
-
-        [DllImport("kernel32.dll")]
-        private static extern uint GetCurrentThreadId();
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern bool AttachThreadInput(uint idAttach, uint idAttachTo, bool fAttach);
-
-        [DllImport("user32.dll")]
-        private static extern bool SetForegroundWindow(IntPtr hWnd);
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto)]
-        private static extern IntPtr SendMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
-
-        [DllImport("user32.dll", CharSet = CharSet.Auto)]
-        private static extern bool PostMessage(IntPtr hWnd, uint Msg, IntPtr wParam, IntPtr lParam);
-
-        [DllImport("user32.dll")]
-        private static extern void keybd_event(byte bVk, byte bScan, uint dwFlags, UIntPtr dwExtraInfo);
-
-        [DllImport("user32.dll", SetLastError = true)]
-        private static extern bool SetWindowPos(IntPtr hWnd, IntPtr hWndInsertAfter, int X, int Y, int cx, int cy, uint uFlags);
-
-        private const uint SWP_NOSIZE = 0x0001;
-        private const uint SWP_NOMOVE = 0x0002;
-        private const uint SWP_NOZORDER = 0x0004;
-        private const uint SWP_FRAMECHANGED = 0x0020;
-        private const uint SWP_NOACTIVATE = 0x0010;
-
-        private const uint KEYEVENTF_KEYUP = 0x0002;
-        private const uint WM_ACTIVATE = 0x0006;
-        private const int WA_ACTIVE = 1;
-
-        private const int GWL_STYLE = -16;
-        private const int GWL_EXSTYLE = -20;
-        private const int WS_VISIBLE = 0x10000000;
-        private const int WS_CHILD = 0x40000000;
-        private const int SW_SHOW = 5;
-
-        private const uint WM_SETFOCUS = 0x0007;
-        private const uint WM_KEYDOWN = 0x0100;
-        private const uint WM_KEYUP = 0x0101;
-        private const uint WM_CHAR = 0x0102;
-
-        private IntPtr _scrcpyHwnd = IntPtr.Zero;
-        private IntPtr _mainHwnd = IntPtr.Zero;
-        private uint _attachedScrcpyThreadId = 0;
-        private PanelClickFilter? _panelFilter;
-        private System.Windows.Threading.DispatcherTimer? _resizeTimer;
         private static readonly string _logPath =
             Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "debug_scrcpy.log");
 
-        private readonly string? _requestedTargetSerial;
-
-        private sealed class PanelClickFilter : System.Windows.Forms.NativeWindow
-        {
-            private readonly Action _onActivate;
-            private const int WM_MOUSEACTIVATE = 0x0021;
-            private const int WM_PARENTNOTIFY = 0x0210;
-            private const int WM_LBUTTONDOWN = 0x0201;
-            private const int WM_RBUTTONDOWN = 0x0204;
-            private const int WM_MBUTTONDOWN = 0x0207;
-
-            public PanelClickFilter(IntPtr handle, Action onActivate)
-            {
-                _onActivate = onActivate;
-                AssignHandle(handle);
-            }
-
-            protected override void WndProc(ref System.Windows.Forms.Message m)
-            {
-                if (m.Msg == WM_MOUSEACTIVATE)
-                {
-                    _onActivate?.Invoke();
-                }
-                else if (m.Msg == WM_PARENTNOTIFY)
-                {
-                    int eventId = m.WParam.ToInt32() & 0xFFFF;
-                    if (eventId == WM_LBUTTONDOWN || eventId == WM_RBUTTONDOWN || eventId == WM_MBUTTONDOWN)
-                    {
-                        _onActivate?.Invoke();
-                    }
-                }
-                base.WndProc(ref m);
-            }
-        }
+        private double DeviceAspectRatio =>
+            _deviceScreenHeight > 0 ? (double)_deviceScreenWidth / _deviceScreenHeight : 9.0 / 16.0;
 
         public DeviceControlWindow(string? targetSerial = null)
         {
@@ -129,11 +50,11 @@ namespace AndroidSyncControl.UI
         {
             if (string.IsNullOrEmpty(serial)) return;
             Log($"DeviceControlWindow switching to: {serial}");
-            DeviceConnectionSupervisor.Instance.SwitchActiveDevice(serial);
+            _ = ConnectToDeviceAsync(serial);
         }
 
         private void Log(string msg) =>
-            System.Threading.ThreadPool.QueueUserWorkItem(_ =>
+            ThreadPool.QueueUserWorkItem(_ =>
             {
                 try { File.AppendAllText(_logPath, $"[{DateTime.Now:HH:mm:ss.fff}] [DeviceControlWindow] {msg}\r\n"); }
                 catch { }
@@ -141,84 +62,411 @@ namespace AndroidSyncControl.UI
 
         private void DeviceControlWindow_Loaded(object sender, RoutedEventArgs e)
         {
-            Log("DeviceControlWindow_Loaded fired");
+            Log("DeviceControlWindow_Loaded fired (Native TqkLibrary.Scrcpy.Wpf mode)");
 
-            _mainHwnd = new System.Windows.Interop.WindowInteropHelper(this).Handle;
-
-            _resizeTimer = new System.Windows.Threading.DispatcherTimer(
-                System.Windows.Threading.DispatcherPriority.Render)
-            {
-                Interval = TimeSpan.FromMilliseconds(50)
-            };
-            _resizeTimer.Tick += (_, __) => { _resizeTimer.Stop(); ResizeScrcpy(); };
+            // Enforce canonical ADB path (KR-01) so TqkLibrary.Scrcpy never spawns a mismatched ADB daemon
+            Adb.AdbPath = AndroidToolchain.AdbPath;
 
             this.Title = $"AndroidSyncControl {Controls.ShopeeSidebar.GetDisplayVersion()}";
-            scrcpyPanel.Resize += ScrcpyPanel_Resize;
-            scrcpyPanel.DoubleClick += (s, ev) => Dispatcher.Invoke(AutoFitWindowToDevice);
-            scrcpyPanel.MouseClick += (s, ev) => FocusScrcpy();
-            scrcpyPanel.BackColor = System.Drawing.Color.FromArgb(15, 23, 42);
 
-            shopeeSidebar.GetCurrentDeviceId = () => DeviceConnectionSupervisor.Instance?.ActiveDeviceId ?? string.Empty;
+            shopeeSidebar.GetCurrentDeviceId = () => _activeDeviceId;
             shopeeSidebar.RequestAutoFit = AutoFitWindowToDevice;
             shopeeSidebar.RequestFocusScrcpy = FocusScrcpy;
             shopeeSidebar.RequestPasteScrcpy = TriggerScrcpyPaste;
             shopeeSidebar.RequestPasteToDevice = (txt) => PasteClipboardToDevice(txt);
 
-            _panelFilter = new PanelClickFilter(scrcpyPanel.Handle, FocusScrcpy);
-
             this.PreviewKeyDown += Window_PreviewKeyDown;
-            this.PreviewKeyUp += Window_PreviewKeyUp;
-            this.PreviewTextInput += Window_PreviewTextInput;
-
-            DeviceConnectionSupervisor.Instance.EmbedScrcpyAction = EmbedScrcpyWindow;
-            DeviceConnectionSupervisor.Instance.StateChanged += OnSupervisorStateChanged;
-            DeviceConnectionSupervisor.Instance.DeviceResolutionChanged += OnDeviceResolutionChanged;
-
             Localization.LanguageManager.LanguageChanged += OnLanguageChanged;
 
-            // If a specific serial was requested, switch to it
-            if (!string.IsNullOrEmpty(_requestedTargetSerial))
-            {
-                DeviceConnectionSupervisor.Instance.SwitchActiveDevice(_requestedTargetSerial);
-            }
-            else
-            {
-                DeviceConnectionSupervisor.Instance.Start();
-            }
+            // Ensure no legacy external scrcpy.exe process is running on this device
+            DeviceConnectionSupervisor.Instance.EmbedScrcpyAction = null;
+            _ = Task.Run(() => DeviceConnectionSupervisor.Instance.KillScrcpy());
+
+            _ = ConnectToDeviceAsync(_requestedTargetSerial);
         }
 
         private void DeviceControlWindow_Closed(object? sender, EventArgs e)
         {
             Log("DeviceControlWindow_Closed fired");
-            _panelFilter?.ReleaseHandle();
-            DetachScrcpyThread();
+            _isClosing = true;
             Localization.LanguageManager.LanguageChanged -= OnLanguageChanged;
-            DeviceConnectionSupervisor.Instance.StateChanged -= OnSupervisorStateChanged;
-            DeviceConnectionSupervisor.Instance.DeviceResolutionChanged -= OnDeviceResolutionChanged;
+            DetachAndDisposeSession();
         }
 
         private void Window_StateChanged(object sender, EventArgs e)
         {
-            ResizeScrcpy();
+            // Native WPF ScrcpyControl stretches automatically with layout; no Win32 MoveWindow needed.
         }
 
-        private void ScrcpyPanel_Resize(object? sender, EventArgs e)
+        private void OnLanguageChanged()
         {
-            _resizeTimer?.Stop();
-            _resizeTimer?.Start();
+            if (!string.IsNullOrEmpty(_activeDeviceId) && _scrcpy?.IsConnected == true)
+            {
+                shopeeSidebar.UpdateConnectionStatus(
+                    string.IsNullOrEmpty(_activeDeviceModel) ? _activeDeviceId : _activeDeviceModel,
+                    Localization.LanguageManager.GetString("Str.Connect.Connected"),
+                    "#10B981",
+                    true);
+            }
         }
+
+        #region Native TqkLibrary.Scrcpy.Wpf Session Management
+
+        private void DetachAndDisposeSession()
+        {
+            CancellationTokenSource? oldCts;
+            Scrcpy? oldScrcpy;
+            ScrcpyUiView? oldUiView;
+
+            lock (_sessionLock)
+            {
+                oldCts = _sessionCts;
+                _sessionCts = null;
+                oldScrcpy = _scrcpy;
+                _scrcpy = null;
+                oldUiView = _scrcpyUiView;
+                _scrcpyUiView = null;
+            }
+
+            try { oldCts?.Cancel(); } catch { }
+            try { oldCts?.Dispose(); } catch { }
+
+            if (oldScrcpy != null)
+            {
+                try { oldScrcpy.OnDisconnect -= Scrcpy_OnDisconnect; } catch { }
+                try { oldScrcpy.Control.OnClipboardReceived -= Control_OnClipboardReceived; } catch { }
+            }
+
+            // CRITICAL (from upstream tqk2811/AndroidSyncControl):
+            // Null out ScrcpyControl bindings on the UI thread BEFORE disposing Scrcpy/ScrcpyUiView
+            // so CompositionTarget.Rendering never touches a disposed native handle.
+            void DetachBindings()
+            {
+                if (scrcpyView != null)
+                {
+                    scrcpyView.ScrcpyUiView = null;
+                    scrcpyView.Control = null;
+                }
+                if (scrcpyHostContainer != null)
+                {
+                    scrcpyHostContainer.Visibility = Visibility.Collapsed;
+                }
+            }
+
+            if (Dispatcher.CheckAccess())
+                DetachBindings();
+            else
+                try { Dispatcher.Invoke(DetachBindings); } catch { }
+
+            if (oldScrcpy != null || oldUiView != null)
+            {
+                Task.Run(() =>
+                {
+                    try { oldScrcpy?.Stop(); } catch { }
+                    try { oldUiView?.Dispose(); } catch { }
+                    try { oldScrcpy?.Dispose(); } catch { }
+                });
+            }
+        }
+
+        private async Task<bool> ConnectToDeviceAsync(string? preferredSerial)
+        {
+            if (_isClosing) return false;
+
+            DetachAndDisposeSession();
+
+            var cts = new CancellationTokenSource();
+            lock (_sessionLock)
+            {
+                _sessionCts = cts;
+            }
+            var token = cts.Token;
+
+            await Dispatcher.InvokeAsync(() =>
+            {
+                overlayPanel.Visibility = Visibility.Visible;
+                scrcpyHostContainer.Visibility = Visibility.Collapsed;
+                txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.Title");
+                txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Connecting");
+                ShowSpinnerOverlay(Localization.LanguageManager.GetString("Str.Connect.Connecting"), Color.FromRgb(0x25, 0x63, 0xEB));
+                shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Connecting"), "#2563EB", false);
+            });
+
+            try
+            {
+                // 1. Resolve online ADB device
+                string targetSerial = preferredSerial ?? string.Empty;
+                if (string.IsNullOrWhiteSpace(targetSerial))
+                {
+                    var devices = await DeviceTelemetryService.GetAllConnectedDevicesAsync();
+                    targetSerial = devices.FirstOrDefault() ?? string.Empty;
+                }
+
+                if (token.IsCancellationRequested || _isClosing) return false;
+
+                if (string.IsNullOrWhiteSpace(targetSerial))
+                {
+                    _activeDeviceId = string.Empty;
+                    _activeDeviceModel = string.Empty;
+                    await Dispatcher.InvokeAsync(() =>
+                    {
+                        txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.Title");
+                        txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Detail");
+                        overlayPanel.Visibility = Visibility.Visible;
+                        ShowConnectButtonOverlay("Str.Connect.BtnConnect", "\uE839");
+                        shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Searching"), "#2563EB", false);
+                    });
+                    return false;
+                }
+
+                _activeDeviceId = targetSerial;
+
+                // Fetch device model in parallel with scrcpy connect
+                var modelTask = Task.Run(async () =>
+                {
+                    try { return await ShopeeBypassService.GetDeviceModelAsync(targetSerial); }
+                    catch { return string.Empty; }
+                }, token);
+
+                // 2. Connect using native TqkLibrary.Scrcpy (same architecture as upstream tqk2811/AndroidSyncControl)
+                Log($"Connecting TqkLibrary.Scrcpy to '{targetSerial}' via ADB '{AndroidToolchain.AdbPath}'");
+
+                var scrcpy = new Scrcpy(targetSerial);
+                var uiView = scrcpy.InitScrcpyUiView();
+                scrcpy.OnDisconnect += Scrcpy_OnDisconnect;
+                scrcpy.Control.OnClipboardReceived += Control_OnClipboardReceived;
+
+                lock (_sessionLock)
+                {
+                    if (token.IsCancellationRequested || _isClosing)
+                    {
+                        scrcpy.OnDisconnect -= Scrcpy_OnDisconnect;
+                        scrcpy.Control.OnClipboardReceived -= Control_OnClipboardReceived;
+                        uiView.Dispose();
+                        scrcpy.Dispose();
+                        return false;
+                    }
+                    _scrcpy = scrcpy;
+                    _scrcpyUiView = uiView;
+                }
+
+                bool connected = await Task.Factory.StartNew(() =>
+                {
+                    var deployConfig = new ScrcpyDeployConfig
+                    {
+                        AdbPath = AndroidToolchain.AdbPath,
+                        ScrcpyServerAndroidPath = "/sdcard/scrcpy-server-AndroidSyncControl-{ver}.jar",
+                        ConnectionTimeout = 10000
+                    };
+
+                    string bundledJar = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "scrcpy-server.jar");
+                    if (File.Exists(bundledJar))
+                    {
+                        deployConfig.ScrcpyServerPath = bundledJar;
+                    }
+
+                    var config = new ScrcpyConfig
+                    {
+                        ClientConfig = new ClientConfig
+                        {
+                            HwType = FFmpegAVHWDeviceType.AV_HWDEVICE_TYPE_NONE,
+                            IsUseD3D11ForConvert = false,
+                            IsUseD3D11ForUiRender = true,
+                            Filter = D3D11Filter.D3D11_FILTER_MIN_MAG_LINEAR_MIP_POINT
+                        },
+                        DeployConfig = deployConfig,
+                        ServerConfig = new ScrcpyServerConfig
+                        {
+                            AudioConfig = new AudioConfig { IsAudio = false },
+                            IsControl = true,
+                            AndroidConfig = new AndroidConfig
+                            {
+                                PowerOn = true,
+                                PowerOffOnClose = false,
+                                ShowTouches = false,
+                                StayAwake = true
+                            },
+                            VideoConfig = new VideoConfig
+                            {
+                                MaxFps = 60,
+                                CaptureOrientation = CaptureOrientations.Orient0,
+                                CaptureOrientationLock = CaptureOrientationLock.LockedValue
+                            },
+                            Cleanup = true,
+                            VideoSource = VideoSource.Display,
+                            LogLevel = LogLevel.Info,
+                            ClipboardAutosync = true,
+                            MaxSize = 1024
+                        }
+                    };
+
+                    return scrcpy.Connect(config);
+                }, token, TaskCreationOptions.LongRunning, TaskScheduler.Default);
+
+                if (token.IsCancellationRequested || _isClosing)
+                {
+                    DetachAndDisposeSession();
+                    return false;
+                }
+
+                if (!connected)
+                {
+                    Log($"TqkLibrary.Scrcpy.Connect failed for '{targetSerial}'");
+                    DetachAndDisposeSession();
+                    await Dispatcher.InvokeAsync(() =>
+                    {
+                        txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.Disconnected");
+                        txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Detail");
+                        overlayPanel.Visibility = Visibility.Visible;
+                        ShowConnectButtonOverlay("Str.Connect.BtnRetry", "\uE72C");
+                        shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Disconnected"), "#EF4444", false);
+                    });
+                    return false;
+                }
+
+                // 3. Connected! Read real screen size & mount native WPF ScrcpyControl
+                string model = await modelTask;
+                if (string.IsNullOrWhiteSpace(model))
+                {
+                    model = !string.IsNullOrWhiteSpace(scrcpy.DeviceName) ? scrcpy.DeviceName : "Android Device";
+                }
+                _activeDeviceModel = model;
+
+                var screenSize = scrcpy.ScreenSize;
+                if (screenSize.Width > 0 && screenSize.Height > 0)
+                {
+                    _deviceScreenWidth = screenSize.Width;
+                    _deviceScreenHeight = screenSize.Height;
+                }
+
+                Log($"Connected '{model}' ({targetSerial}), ScreenSize={_deviceScreenWidth}x{_deviceScreenHeight}");
+
+                await Dispatcher.InvokeAsync(() =>
+                {
+                    if (_isClosing || token.IsCancellationRequested) return;
+
+                    scrcpyView.Control = scrcpy.Control;
+                    scrcpyView.ScrcpyUiView = uiView;
+
+                    overlayPanel.Visibility = Visibility.Collapsed;
+                    scrcpyHostContainer.Visibility = Visibility.Visible;
+
+                    this.Title = $"AndroidSyncControl - {model} ({targetSerial})";
+                    shopeeSidebar.GetCurrentDeviceId = () => _activeDeviceId;
+                    shopeeSidebar.UpdateConnectionStatus(
+                        model,
+                        Localization.LanguageManager.GetString("Str.Connect.Connected"),
+                        "#10B981",
+                        true);
+
+                    AutoFitWindowToDevice();
+                });
+
+                // Non-blocking device info card refresh
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        var snap = await DeviceTelemetryService.GetDeviceSnapshotAsync(targetSerial);
+                        shopeeSidebar.UpdateDeviceInfoCard(snap);
+                    }
+                    catch { }
+                }, token);
+
+                return true;
+            }
+            catch (OperationCanceledException)
+            {
+                return false;
+            }
+            catch (Exception ex)
+            {
+                Log($"ConnectToDeviceAsync error: {ex}");
+                DetachAndDisposeSession();
+                await Dispatcher.InvokeAsync(() =>
+                {
+                    txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.Disconnected");
+                    txtStatusDetail.Text = ex.Message;
+                    overlayPanel.Visibility = Visibility.Visible;
+                    ShowConnectButtonOverlay("Str.Connect.BtnRetry", "\uE72C");
+                    shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Disconnected"), "#EF4444", false);
+                });
+                return false;
+            }
+        }
+
+        private void Scrcpy_OnDisconnect(ScrcpyDisconnectSource source)
+        {
+            if (source != ScrcpyDisconnectSource.Video || _isClosing) return;
+
+            Log($"Scrcpy disconnected (source={source}) for '{_activeDeviceId}'");
+            string serialToReconnect = _activeDeviceId;
+
+            Dispatcher.InvokeAsync(() =>
+            {
+                if (_isClosing) return;
+                DetachAndDisposeSession();
+                txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.Disconnected");
+                txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Detail");
+                overlayPanel.Visibility = Visibility.Visible;
+                ShowConnectButtonOverlay("Str.Connect.BtnRetry", "\uE72C");
+                shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Disconnected"), "#94A3B8", false);
+            });
+
+            // Auto-reconnect once device returns online
+            if (!string.IsNullOrEmpty(serialToReconnect))
+            {
+                _ = Task.Run(async () =>
+                {
+                    for (int attempt = 0; attempt < 20 && !_isClosing; attempt++)
+                    {
+                        await Task.Delay(1500);
+                        if (_isClosing) return;
+                        try
+                        {
+                            var online = await DeviceTelemetryService.GetAllConnectedDevicesAsync();
+                            if (online.Any(d => d.Equals(serialToReconnect, StringComparison.OrdinalIgnoreCase)))
+                            {
+                                // Only reconnect if user hasn't already connected manually
+                                if (_scrcpy == null)
+                                {
+                                    await ConnectToDeviceAsync(serialToReconnect);
+                                }
+                                return;
+                            }
+                        }
+                        catch { }
+                    }
+                });
+            }
+        }
+
+        private void Control_OnClipboardReceived(IControl control, string data)
+        {
+            if (_isClosing || string.IsNullOrEmpty(data)) return;
+
+            Dispatcher.BeginInvoke(new Action(() =>
+            {
+                try { Clipboard.SetText(data); } catch { }
+                shopeeSidebar.SetInputText(data);
+            }));
+        }
+
+        #endregion
+
+        #region Keyboard, Clipboard & Window Fit
 
         private bool IsTextInputActive()
         {
-            var focused = System.Windows.Input.Keyboard.FocusedElement;
+            var focused = Keyboard.FocusedElement;
             return focused is System.Windows.Controls.TextBox || focused is System.Windows.Controls.PasswordBox;
         }
 
-        private void Window_PreviewKeyDown(object sender, System.Windows.Input.KeyEventArgs e)
+        private void Window_PreviewKeyDown(object sender, KeyEventArgs e)
         {
-            bool isCtrl = (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Control) == System.Windows.Input.ModifierKeys.Control;
+            bool isCtrl = (Keyboard.Modifiers & ModifierKeys.Control) == ModifierKeys.Control;
 
-            if ((e.Key == System.Windows.Input.Key.F && isCtrl) || e.Key == System.Windows.Input.Key.F11)
+            if ((e.Key == Key.F && isCtrl) || e.Key == Key.F11)
             {
                 AutoFitWindowToDevice();
                 e.Handled = true;
@@ -227,96 +475,30 @@ namespace AndroidSyncControl.UI
 
             if (!IsTextInputActive() && isCtrl)
             {
-                if (e.Key == System.Windows.Input.Key.V)
+                if (e.Key == Key.V)
                 {
                     e.Handled = true;
                     PasteClipboardToDevice();
                     return;
                 }
-                if (e.Key == System.Windows.Input.Key.A)
+                if (e.Key == Key.A)
                 {
                     e.Handled = true;
                     SelectAllOnDevice();
                     return;
                 }
-                if (e.Key == System.Windows.Input.Key.C)
+                if (e.Key == Key.C)
                 {
                     e.Handled = true;
                     CopyFromDevice();
                     return;
                 }
-                if (e.Key == System.Windows.Input.Key.X)
+                if (e.Key == Key.X)
                 {
                     e.Handled = true;
                     CutOnDevice();
                     return;
                 }
-                if (e.Key == System.Windows.Input.Key.Z)
-                {
-                    e.Handled = true;
-                    TriggerScrcpyKeyCombo(0x5A);
-                    return;
-                }
-            }
-
-            if (IsTextInputActive()) return;
-
-            if (_scrcpyHwnd != IntPtr.Zero)
-            {
-                FocusScrcpy();
-
-                if (e.Key == System.Windows.Input.Key.Back ||
-                    e.Key == System.Windows.Input.Key.Enter ||
-                    e.Key == System.Windows.Input.Key.Tab ||
-                    e.Key == System.Windows.Input.Key.Escape ||
-                    e.Key == System.Windows.Input.Key.Delete ||
-                    e.Key == System.Windows.Input.Key.Left ||
-                    e.Key == System.Windows.Input.Key.Right ||
-                    e.Key == System.Windows.Input.Key.Up ||
-                    e.Key == System.Windows.Input.Key.Down ||
-                    e.Key == System.Windows.Input.Key.Home ||
-                    e.Key == System.Windows.Input.Key.End)
-                {
-                    int vk = System.Windows.Input.KeyInterop.VirtualKeyFromKey(e.Key);
-                    if (vk > 0)
-                    {
-                        PostMessage(_scrcpyHwnd, WM_KEYDOWN, (IntPtr)vk, (IntPtr)1);
-                        e.Handled = true;
-                    }
-                }
-            }
-        }
-
-        private void Window_PreviewKeyUp(object sender, System.Windows.Input.KeyEventArgs e)
-        {
-            if (IsTextInputActive()) return;
-
-            if (_scrcpyHwnd != IntPtr.Zero)
-            {
-                int vk = System.Windows.Input.KeyInterop.VirtualKeyFromKey(e.Key);
-                if (vk > 0)
-                {
-                    IntPtr lParam = (IntPtr)(1 | (1 << 30) | (1 << 31));
-                    PostMessage(_scrcpyHwnd, WM_KEYUP, (IntPtr)vk, lParam);
-                }
-            }
-        }
-
-        private void Window_PreviewTextInput(object sender, System.Windows.Input.TextCompositionEventArgs e)
-        {
-            if (IsTextInputActive()) return;
-
-            if (_scrcpyHwnd != IntPtr.Zero && !string.IsNullOrEmpty(e.Text))
-            {
-                FocusScrcpy();
-                foreach (char c in e.Text)
-                {
-                    if (c >= 32)
-                    {
-                        PostMessage(_scrcpyHwnd, WM_CHAR, (IntPtr)c, (IntPtr)1);
-                    }
-                }
-                e.Handled = true;
             }
         }
 
@@ -327,17 +509,32 @@ namespace AndroidSyncControl.UI
                 try
                 {
                     if (Clipboard.ContainsText())
-                    {
                         return Clipboard.GetText() ?? string.Empty;
-                    }
                     return string.Empty;
                 }
                 catch
                 {
-                    System.Threading.Thread.Sleep(30);
+                    Thread.Sleep(30);
                 }
             }
             return string.Empty;
+        }
+
+        private void SafeSetClipboardText(string text)
+        {
+            if (string.IsNullOrEmpty(text)) return;
+            for (int i = 0; i < 5; i++)
+            {
+                try
+                {
+                    Clipboard.SetText(text);
+                    return;
+                }
+                catch
+                {
+                    Thread.Sleep(30);
+                }
+            }
         }
 
         public async void PasteClipboardToDevice(string? explicitText = null)
@@ -353,8 +550,7 @@ namespace AndroidSyncControl.UI
                     return;
                 }
 
-                string activeDevice = DeviceConnectionSupervisor.Instance?.ActiveDeviceId ?? string.Empty;
-                if (string.IsNullOrEmpty(activeDevice))
+                if (string.IsNullOrEmpty(_activeDeviceId))
                 {
                     shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
                     return;
@@ -364,9 +560,20 @@ namespace AndroidSyncControl.UI
                     shopeeSidebar.SetInputText(text);
 
                 shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.Pasting"));
-                FocusScrcpy();
 
-                await ShopeeBypassService.DirectClipboardPasteAsync(activeDevice, text);
+                // Match upstream TqkLibrary.Scrcpy.Wpf (ScrcpyControl.xaml.cs):
+                // Control.SetClipboard(text, paste: true) sets Android clipboard and injects PASTE directly over scrcpy control socket.
+                bool pasted = false;
+                var ctrl = _scrcpy?.Control;
+                if (ctrl != null && _scrcpy?.IsConnected == true)
+                {
+                    pasted = await Task.Run(() => ctrl.SetClipboard(text, true));
+                }
+
+                if (!pasted)
+                {
+                    await ShopeeBypassService.DirectClipboardPasteAsync(_activeDeviceId, text);
+                }
 
                 shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.Done"));
                 FocusScrcpy();
@@ -380,65 +587,56 @@ namespace AndroidSyncControl.UI
 
         public void SelectAllOnDevice()
         {
-            try
+            if (string.IsNullOrEmpty(_activeDeviceId))
             {
-                string activeDevice = DeviceConnectionSupervisor.Instance?.ActiveDeviceId ?? string.Empty;
-                if (string.IsNullOrEmpty(activeDevice))
-                {
-                    shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
-                    return;
-                }
+                shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
+                return;
+            }
 
-                FocusScrcpy();
-                TriggerScrcpyKeyCombo(0x41);
-
+            var ctrl = _scrcpy?.Control;
+            if (ctrl != null && _scrcpy?.IsConnected == true)
+            {
+                ctrl.InjectKeycode(AndroidKeyEventAction.ACTION_DOWN, AndroidKeyCode.AKEYCODE_A, 0, AndroidKeyEventMeta.META_CTRL_LEFT_ON);
+                ctrl.InjectKeycode(AndroidKeyEventAction.ACTION_UP, AndroidKeyCode.AKEYCODE_A, 0, AndroidKeyEventMeta.META_CTRL_LEFT_ON);
+            }
+            else
+            {
                 _ = Task.Run(async () =>
                 {
-                    try
-                    {
-                        await ShopeeBypassService.RunAdbAsync(activeDevice, "shell input keyevent 29 --meta 4096", 1500);
-                    }
+                    try { await ShopeeBypassService.RunAdbAsync(_activeDeviceId, "shell input keyevent 29 --meta 4096", 1500); }
                     catch { }
                 });
-
-                shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.SelectAll"));
             }
-            catch (Exception ex)
-            {
-                Log($"SelectAllOnDevice error: {ex.Message}");
-            }
+            shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.SelectAll"));
         }
 
         public async void CopyFromDevice()
         {
+            if (string.IsNullOrEmpty(_activeDeviceId))
+            {
+                shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
+                return;
+            }
+
             try
             {
-                string activeDevice = DeviceConnectionSupervisor.Instance?.ActiveDeviceId ?? string.Empty;
-                if (string.IsNullOrEmpty(activeDevice))
+                // Match upstream TqkLibrary.Scrcpy.Wpf: await Control.GetClipboardAsync(CopyKey.Copy)
+                string text = string.Empty;
+                var ctrl = _scrcpy?.Control;
+                if (ctrl != null && _scrcpy?.IsConnected == true)
                 {
-                    shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
-                    return;
+                    text = await ctrl.GetClipboardAsync(CopyKey.Copy) ?? string.Empty;
+                }
+                else
+                {
+                    await ShopeeBypassService.RunAdbAsync(_activeDeviceId, "shell input keyevent 31 --meta 4096", 1500);
+                    await Task.Delay(120);
+                    text = SafeGetClipboardText();
                 }
 
-                FocusScrcpy();
-                TriggerScrcpyKeyCombo(0x43);
-
-                _ = Task.Run(async () =>
-                {
-                    try
-                    {
-                        await ShopeeBypassService.RunAdbAsync(activeDevice, "shell input keyevent 31 --meta 4096", 1500);
-                    }
-                    catch { }
-                });
-
-                await Task.Delay(50);
-                TriggerScrcpyAltKeyCombo(0x43);
-
-                await Task.Delay(120);
-                string text = SafeGetClipboardText();
                 if (!string.IsNullOrEmpty(text))
                 {
+                    SafeSetClipboardText(text);
                     shopeeSidebar.SetInputText(text);
                 }
                 shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.Copied"));
@@ -449,29 +647,31 @@ namespace AndroidSyncControl.UI
             }
         }
 
-        public void CutOnDevice()
+        public async void CutOnDevice()
         {
+            if (string.IsNullOrEmpty(_activeDeviceId)) return;
+
             try
             {
-                string activeDevice = DeviceConnectionSupervisor.Instance?.ActiveDeviceId ?? string.Empty;
-                if (string.IsNullOrEmpty(activeDevice)) return;
-
-                FocusScrcpy();
-                TriggerScrcpyKeyCombo(0x58);
-                _ = Task.Run(async () =>
+                // Match upstream TqkLibrary.Scrcpy.Wpf: await Control.GetClipboardAsync(CopyKey.Cut)
+                string text = string.Empty;
+                var ctrl = _scrcpy?.Control;
+                if (ctrl != null && _scrcpy?.IsConnected == true)
                 {
-                    try
-                    {
-                        await ShopeeBypassService.RunAdbAsync(activeDevice, "shell input keyevent 52 --meta 4096", 1500);
-                        await Task.Delay(50);
-                        await Dispatcher.InvokeAsync(() => TriggerScrcpyAltKeyCombo(0x43));
-                        await Task.Delay(100);
-                        string text = SafeGetClipboardText();
-                        if (!string.IsNullOrEmpty(text))
-                            shopeeSidebar.SetInputText(text);
-                    }
-                    catch { }
-                });
+                    text = await ctrl.GetClipboardAsync(CopyKey.Cut) ?? string.Empty;
+                }
+                else
+                {
+                    await ShopeeBypassService.RunAdbAsync(_activeDeviceId, "shell input keyevent 52 --meta 4096", 1500);
+                    await Task.Delay(120);
+                    text = SafeGetClipboardText();
+                }
+
+                if (!string.IsNullOrEmpty(text))
+                {
+                    SafeSetClipboardText(text);
+                    shopeeSidebar.SetInputText(text);
+                }
             }
             catch (Exception ex)
             {
@@ -479,18 +679,33 @@ namespace AndroidSyncControl.UI
             }
         }
 
-        private void OnDeviceResolutionChanged(object? sender, (int width, int height) res)
+        public void FocusScrcpy()
         {
-            Dispatcher.InvokeAsync(() =>
+            try
             {
-                Log($"DeviceResolutionChanged caught: {res.width}x{res.height}");
-                AutoFitWindowToDevice();
-            });
+                scrcpyView?.Focus();
+            }
+            catch { }
+        }
+
+        public void TriggerScrcpyPaste()
+        {
+            PasteClipboardToDevice();
         }
 
         public void AutoFitWindowToDevice()
         {
             if (this.WindowState == WindowState.Minimized) return;
+
+            if (_scrcpy != null && _scrcpy.IsConnected)
+            {
+                var sz = _scrcpy.ScreenSize;
+                if (sz.Width > 0 && sz.Height > 0)
+                {
+                    _deviceScreenWidth = sz.Width;
+                    _deviceScreenHeight = sz.Height;
+                }
+            }
 
             var workArea = SystemParameters.WorkArea;
             double maxWindowHeight = workArea.Height * 0.92;
@@ -516,7 +731,7 @@ namespace AndroidSyncControl.UI
             double contentHeight = targetH - chromeH;
             if (contentHeight < 400) contentHeight = 400;
 
-            double ratio = DeviceConnectionSupervisor.Instance.DeviceAspectRatio;
+            double ratio = DeviceAspectRatio;
             if (ratio <= 0.1 || ratio > 10.0) ratio = 9.0 / 16.0;
 
             double sidebarW = 185;
@@ -547,284 +762,50 @@ namespace AndroidSyncControl.UI
             {
                 this.Top = Math.Max(workArea.Top, workArea.Bottom - this.Height);
             }
-
-            Dispatcher.InvokeAsync(() =>
-            {
-                ResizeScrcpy();
-            }, System.Windows.Threading.DispatcherPriority.Loaded);
         }
 
-        private void ResizeScrcpy()
+        #endregion
+
+        #region Overlay UI Helpers
+
+        private async void BtnConnectNow_Click(object sender, RoutedEventArgs e)
         {
-            if (_scrcpyHwnd == IntPtr.Zero || scrcpyPanel.Width <= 10 || scrcpyPanel.Height <= 10)
-                return;
-
-            int panelW = scrcpyPanel.Width;
-            int panelH = scrcpyPanel.Height;
-
-            double ratio = DeviceConnectionSupervisor.Instance.DeviceAspectRatio;
-            if (ratio <= 0.1 || ratio > 10.0) ratio = 9.0 / 16.0;
-
-            int targetW, targetH;
-            double panelRatio = (double)panelW / panelH;
-
-            if (panelRatio > ratio)
-            {
-                targetH = panelH;
-                targetW = (int)Math.Round(panelH * ratio);
-            }
-            else
-            {
-                targetW = panelW;
-                targetH = (int)Math.Round(panelW / ratio);
-            }
-
-            if (targetW < 10) targetW = 10;
-            if (targetH < 10) targetH = 10;
-
-            int targetX = (panelW - targetW) / 2;
-            int targetY = (panelH - targetH) / 2;
-
-            MoveWindow(_scrcpyHwnd, targetX, targetY, targetW, targetH, true);
-        }
-
-        private void AttachScrcpyThread(IntPtr hwnd)
-        {
+            if (_isManualConnecting) return;
+            _isManualConnecting = true;
             try
             {
-                uint currentThreadId = GetCurrentThreadId();
-                uint scrcpyThreadId = GetWindowThreadProcessId(hwnd, out _);
-                if (scrcpyThreadId != 0 && scrcpyThreadId != currentThreadId)
-                {
-                    if (_attachedScrcpyThreadId != 0 && _attachedScrcpyThreadId != scrcpyThreadId)
-                    {
-                        AttachThreadInput(currentThreadId, _attachedScrcpyThreadId, false);
-                    }
-                    AttachThreadInput(currentThreadId, scrcpyThreadId, true);
-                    _attachedScrcpyThreadId = scrcpyThreadId;
-                }
+                string? targetSerial = !string.IsNullOrEmpty(_requestedTargetSerial)
+                    ? _requestedTargetSerial
+                    : _activeDeviceId;
+
+                Log($"Manual connect button clicked (target='{targetSerial}')");
+                await ConnectToDeviceAsync(targetSerial);
             }
-            catch { }
-        }
-
-        private void DetachScrcpyThread()
-        {
-            try
+            finally
             {
-                if (_attachedScrcpyThreadId != 0)
-                {
-                    AttachThreadInput(GetCurrentThreadId(), _attachedScrcpyThreadId, false);
-                    _attachedScrcpyThreadId = 0;
-                }
-            }
-            catch { }
-        }
-
-        private bool EmbedScrcpyWindow(IntPtr hwnd)
-        {
-            if (hwnd == IntPtr.Zero) return false;
-            _scrcpyHwnd = hwnd;
-
-            bool success = false;
-            Dispatcher.Invoke(() =>
-            {
-                try
-                {
-                    wfHost.Visibility = Visibility.Visible;
-                    overlayPanel.Visibility = Visibility.Collapsed;
-
-                    SetParent(hwnd, scrcpyPanel.Handle);
-
-                    int style = GetWindowLong(hwnd, GWL_STYLE);
-                    style = (style & ~(unchecked((int)0x80000000) | 0x00C00000 | 0x00040000 | 0x00020000 | 0x00010000 | 0x00080000)) | WS_CHILD | WS_VISIBLE;
-                    SetWindowLong(hwnd, GWL_STYLE, style);
-
-                    int exStyle = GetWindowLong(hwnd, GWL_EXSTYLE);
-                    exStyle &= ~(0x00000001 | 0x00000100 | 0x00000200 | 0x00020000);
-                    SetWindowLong(hwnd, GWL_EXSTYLE, exStyle);
-
-                    SetWindowPos(hwnd, IntPtr.Zero, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_FRAMECHANGED);
-
-                    AttachScrcpyThread(hwnd);
-                    ShowWindow(hwnd, SW_SHOW);
-                    FocusScrcpy();
-
-                    ResizeScrcpy();
-                    Dispatcher.InvokeAsync(ResizeScrcpy, System.Windows.Threading.DispatcherPriority.Loaded);
-
-                    success = true;
-                }
-                catch
-                {
-                    success = false;
-                }
-            });
-
-            return success;
-        }
-
-        public void FocusScrcpy()
-        {
-            if (_scrcpyHwnd == IntPtr.Zero) return;
-            try
-            {
-                SetForegroundWindow(_mainHwnd);
-                SetFocus(_scrcpyHwnd);
-            }
-            catch { }
-        }
-
-        public void TriggerScrcpyKeyCombo(int vk)
-        {
-            if (_scrcpyHwnd != IntPtr.Zero)
-            {
-                try
-                {
-                    FocusScrcpy();
-                    const int VK_CONTROL = 0x11;
-                    PostMessage(_scrcpyHwnd, WM_KEYDOWN, (IntPtr)VK_CONTROL, (IntPtr)1);
-                    PostMessage(_scrcpyHwnd, WM_KEYDOWN, (IntPtr)vk, (IntPtr)1);
-                    PostMessage(_scrcpyHwnd, WM_KEYUP, (IntPtr)vk, (IntPtr)(1 | (1 << 30) | (1 << 31)));
-                    PostMessage(_scrcpyHwnd, WM_KEYUP, (IntPtr)VK_CONTROL, (IntPtr)(1 | (1 << 30) | (1 << 31)));
-                }
-                catch (Exception ex)
-                {
-                    Log($"TriggerScrcpyKeyCombo error: {ex.Message}");
-                }
+                _isManualConnecting = false;
             }
         }
 
-        public void TriggerScrcpyAltKeyCombo(int vk)
+        private void ShowSpinnerOverlay(string stateText, Color spinnerColor)
         {
-            if (_scrcpyHwnd != IntPtr.Zero)
-            {
-                try
-                {
-                    FocusScrcpy();
-                    const int VK_MENU = 0x12;
-                    PostMessage(_scrcpyHwnd, WM_KEYDOWN, (IntPtr)VK_MENU, (IntPtr)1);
-                    PostMessage(_scrcpyHwnd, WM_KEYDOWN, (IntPtr)vk, (IntPtr)1);
-                    PostMessage(_scrcpyHwnd, WM_KEYUP, (IntPtr)vk, (IntPtr)(1 | (1 << 30) | (1 << 31)));
-                    PostMessage(_scrcpyHwnd, WM_KEYUP, (IntPtr)VK_MENU, (IntPtr)(1 | (1 << 30) | (1 << 31)));
-                }
-                catch (Exception ex)
-                {
-                    Log($"TriggerScrcpyAltKeyCombo error: {ex.Message}");
-                }
-            }
+            statusPill.Visibility = Visibility.Visible;
+            btnConnectNow.Visibility = Visibility.Collapsed;
+            progressBarStatus.Visibility = Visibility.Visible;
+            statusDot.Visibility = Visibility.Collapsed;
+            spinnerBrush.Color = spinnerColor;
+            txtStatusState.Text = stateText;
         }
 
-        public void TriggerScrcpyPaste()
+        private void ShowConnectButtonOverlay(string labelKey, string iconGlyph)
         {
-            TriggerScrcpyKeyCombo(0x56);
+            statusPill.Visibility = Visibility.Collapsed;
+            btnConnectNow.Visibility = Visibility.Visible;
+            btnConnectNow.IsEnabled = true;
+            txtConnectBtnLabel.Text = Localization.LanguageManager.GetString(labelKey);
+            txtConnectBtnIcon.Text = iconGlyph;
         }
 
-        private ConnectionStateChangedEventArgs? _lastConnectionState;
-
-        private void OnLanguageChanged()
-        {
-            if (_lastConnectionState != null)
-            {
-                OnSupervisorStateChanged(this, _lastConnectionState);
-            }
-        }
-
-        private void OnSupervisorStateChanged(object? sender, ConnectionStateChangedEventArgs e)
-        {
-            _lastConnectionState = e;
-            Dispatcher.InvokeAsync(() =>
-            {
-                switch (e.State)
-                {
-                    case ConnectionState.Initializing:
-                        txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.Title");
-                        txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.InitDetail");
-                        txtStatusState.Text = Localization.LanguageManager.GetString("Str.Connect.Initializing");
-                        spinnerBrush.Color = Color.FromRgb(0x25, 0x63, 0xEB);
-                        progressBarStatus.Visibility = Visibility.Visible;
-                        statusDot.Visibility = Visibility.Collapsed;
-                        wfHost.Visibility = Visibility.Collapsed;
-                        overlayPanel.Visibility = Visibility.Visible;
-                        shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Initializing"), "#2563EB", false);
-                        break;
-
-                    case ConnectionState.Searching:
-                        txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.Title");
-                        txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Detail");
-                        txtStatusState.Text = Localization.LanguageManager.GetString("Str.Connect.Searching");
-                        spinnerBrush.Color = Color.FromRgb(0x25, 0x63, 0xEB);
-                        progressBarStatus.Visibility = Visibility.Visible;
-                        statusDot.Visibility = Visibility.Collapsed;
-                        wfHost.Visibility = Visibility.Collapsed;
-                        overlayPanel.Visibility = Visibility.Visible;
-                        shopeeSidebar.GetCurrentDeviceId = () => string.Empty;
-                        shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Searching"), "#2563EB", false);
-                        break;
-
-                    case ConnectionState.DeviceDetected:
-                    case ConnectionState.Connecting:
-                        txtStatusTitle.Text = string.IsNullOrEmpty(e.DeviceModel) ? "Android Device" : e.DeviceModel;
-                        txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Connecting");
-                        txtStatusState.Text = Localization.LanguageManager.GetString("Str.Connect.Connecting");
-                        spinnerBrush.Color = Color.FromRgb(0x10, 0xB9, 0x81);
-                        progressBarStatus.Visibility = Visibility.Visible;
-                        statusDot.Visibility = Visibility.Collapsed;
-                        wfHost.Visibility = Visibility.Collapsed;
-                        overlayPanel.Visibility = Visibility.Visible;
-                        shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Connecting"), "#2563EB", false);
-                        break;
-
-                    case ConnectionState.Connected:
-                        wfHost.Visibility = Visibility.Visible;
-                        overlayPanel.Visibility = Visibility.Collapsed;
-                        shopeeSidebar.GetCurrentDeviceId = () => e.DeviceId;
-                        shopeeSidebar.UpdateConnectionStatus(e.DeviceModel, Localization.LanguageManager.GetString("Str.Connect.Connected"), "#10B981", true);
-                        this.Title = $"AndroidSyncControl - {e.DeviceModel} ({e.DeviceId})";
-                        Dispatcher.InvokeAsync(() =>
-                        {
-                            AutoFitWindowToDevice();
-                        }, System.Windows.Threading.DispatcherPriority.Loaded);
-                        break;
-
-                    case ConnectionState.ConnectionLost:
-                        DetachScrcpyThread();
-                        _scrcpyHwnd = IntPtr.Zero;
-                        txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.Disconnected");
-                        txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Detail");
-                        txtStatusState.Text = Localization.LanguageManager.GetString("Str.Connect.Disconnected");
-                        statusDot.Fill = new SolidColorBrush(Color.FromRgb(0x94, 0xA3, 0xB8));
-                        statusDot.Visibility = Visibility.Visible;
-                        progressBarStatus.Visibility = Visibility.Collapsed;
-                        wfHost.Visibility = Visibility.Collapsed;
-                        overlayPanel.Visibility = Visibility.Visible;
-                        shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Disconnected"), "#94A3B8", false);
-                        break;
-
-                    case ConnectionState.Reconnecting:
-                        txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.Reconnecting");
-                        txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Detail");
-                        txtStatusState.Text = Localization.LanguageManager.GetString("Str.Connect.Reconnecting");
-                        spinnerBrush.Color = Color.FromRgb(0xF5, 0x9E, 0x0B);
-                        progressBarStatus.Visibility = Visibility.Visible;
-                        statusDot.Visibility = Visibility.Collapsed;
-                        wfHost.Visibility = Visibility.Collapsed;
-                        overlayPanel.Visibility = Visibility.Visible;
-                        shopeeSidebar.UpdateConnectionStatus(null, $"{Localization.LanguageManager.GetString("Str.Connect.Reconnecting")} ({e.Attempt})", "#F59E0B", false);
-                        break;
-
-                    case ConnectionState.AdbUnavailable:
-                        txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.AdbUnavailable");
-                        txtStatusDetail.Text = string.IsNullOrEmpty(e.Message) ? Localization.LanguageManager.GetString("Str.Connect.AdbError") : e.Message;
-                        txtStatusState.Text = Localization.LanguageManager.GetString("Str.Connect.AdbError");
-                        statusDot.Fill = new SolidColorBrush(Color.FromRgb(0xEF, 0x44, 0x44));
-                        statusDot.Visibility = Visibility.Visible;
-                        progressBarStatus.Visibility = Visibility.Collapsed;
-                        wfHost.Visibility = Visibility.Collapsed;
-                        overlayPanel.Visibility = Visibility.Visible;
-                        shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.AdbError"), "#EF4444", false);
-                        break;
-                }
-            });
-        }
+        #endregion
     }
 }

@@ -26,6 +26,9 @@
     <sys:String x:Key="Str.Connect.AdbUnavailable">ADB Unavailable</sys:String>
     <sys:String x:Key="Str.Connect.AdbError">ADB Error</sys:String>
     <sys:String x:Key="Str.Connect.NoDevice">No Device Connected</sys:String>
+    <sys:String x:Key="Str.Connect.BtnConnect">Connect Now</sys:String>
+    <sys:String x:Key="Str.Connect.BtnRetry">Retry Now</sys:String>
+    <sys:String x:Key="Str.Connect.BtnConnecting">Connecting...</sys:String>
 
     <!-- ================= Sidebar Sections ================= -->
     <sys:String x:Key="Str.Sec.Device">DEVICE</sys:String>

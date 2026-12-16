@@ -1,0 +1,15 @@
+{
+  "classified": {
+    "IDENTITY": [],
+    "LOCATION": [],
+    "NETWORK": [],
+    "STORAGE": [],
+    "CAMERA": [],
+    "MICROPHONE": [],
+    "BLUETOOTH": [],
+    "NOTIFICATION": [],
+    "BACKGROUND": [],
+    "ADVERTISING": []
+  },
+  "unclassified": []
+}

@@ -104,6 +104,59 @@ namespace AndroidSyncControl.UI.Helpers
         }
 
         /// <summary>
+        /// Explicitly probes real ADB devices, refreshes the attached device cache,
+        /// kills any stale scrcpy instance, and triggers an immediate connection attempt.
+        /// </summary>
+        public async Task<bool> ManualConnectAsync(string? preferredSerial = null)
+        {
+            Log($"ManualConnectAsync triggered (preferred='{preferredSerial}')");
+            KillScrcpy();
+
+            try
+            {
+                var onlineDevices = await DeviceTelemetryService.GetAllConnectedDevicesAsync();
+
+                lock (_deviceLock)
+                {
+                    _attachedDevices.Clear();
+                    foreach (var d in onlineDevices)
+                    {
+                        if (!string.IsNullOrWhiteSpace(d))
+                        {
+                            _attachedDevices.Add(d.Trim());
+                        }
+                    }
+
+                    if (!string.IsNullOrEmpty(preferredSerial) && _attachedDevices.Contains(preferredSerial))
+                    {
+                        ActiveDeviceId = preferredSerial;
+                    }
+                    else if (!string.IsNullOrEmpty(ActiveDeviceId) && _attachedDevices.Contains(ActiveDeviceId))
+                    {
+                        // Keep current active device if still online
+                    }
+                    else
+                    {
+                        ActiveDeviceId = _attachedDevices.FirstOrDefault() ?? string.Empty;
+                        ActiveDeviceModel = string.Empty;
+                    }
+                }
+
+                _deviceChangedSignal.Set();
+                _reconnectSignal.Set();
+                AttachedDevicesChanged?.Invoke(this, EventArgs.Empty);
+
+                return !string.IsNullOrEmpty(ActiveDeviceId);
+            }
+            catch (Exception ex)
+            {
+                Log($"ManualConnectAsync error: {ex.Message}");
+                ChangeState(ConnectionState.AdbUnavailable, $"ADB Error: {ex.Message}");
+                return false;
+            }
+        }
+
+        /// <summary>
         /// Switches active mirroring to a specific device serial and immediately restarts scrcpy.
         /// </summary>
         public void SwitchActiveDevice(string serial)
@@ -111,15 +164,18 @@ namespace AndroidSyncControl.UI.Helpers
             if (string.IsNullOrEmpty(serial)) return;
             lock (_deviceLock)
             {
-                if (!serial.Equals(ActiveDeviceId, StringComparison.OrdinalIgnoreCase))
+                Log($"SwitchActiveDevice: {serial}");
+                bool changed = !serial.Equals(ActiveDeviceId, StringComparison.OrdinalIgnoreCase);
+                ActiveDeviceId = serial;
+                if (changed)
                 {
-                    Log($"SwitchActiveDevice: {serial}");
-                    ActiveDeviceId = serial;
                     ActiveDeviceModel = string.Empty;
-                    KillScrcpy();
-                    _reconnectSignal.Set();
                 }
             }
+
+            // Always kill outside _deviceLock to prevent cross-lock deadlock
+            KillScrcpy();
+            _reconnectSignal.Set();
         }
 
         private void Log(string msg)
@@ -196,18 +252,33 @@ namespace AndroidSyncControl.UI.Helpers
                         continue;
                     }
 
-                    // 2. Device found
                     ActiveDeviceId = detectedDevice;
-                    if (string.IsNullOrEmpty(ActiveDeviceModel) || !ActiveDeviceId.Equals(detectedDevice, StringComparison.OrdinalIgnoreCase))
+
+                    // If mirroring window is not currently open, hold in DeviceDetected and wait for user request
+                    if (EmbedScrcpyAction == null)
                     {
-                        try
+                        reconnectAttempt = 0;
+                        ChangeState(ConnectionState.DeviceDetected, $"Found {detectedDevice}");
+                        WaitHandle.WaitAny(new[] { _deviceChangedSignal, _reconnectSignal, token.WaitHandle }, 1500);
+                        continue;
+                    }
+
+                    // 2. Mirroring is requested - start model fetch non-blocking
+                    if (string.IsNullOrEmpty(ActiveDeviceModel))
+                    {
+                        ActiveDeviceModel = "Android Device";
+                        _ = Task.Run(async () =>
                         {
-                            ActiveDeviceModel = await ShopeeBypassService.GetDeviceModelAsync(ActiveDeviceId);
-                        }
-                        catch
-                        {
-                            ActiveDeviceModel = "Android Device";
-                        }
+                            try
+                            {
+                                var model = await ShopeeBypassService.GetDeviceModelAsync(detectedDevice);
+                                if (!string.IsNullOrEmpty(model) && detectedDevice.Equals(ActiveDeviceId, StringComparison.OrdinalIgnoreCase))
+                                {
+                                    ActiveDeviceModel = model;
+                                }
+                            }
+                            catch { }
+                        });
                     }
 
                     if (reconnectAttempt > 0)
@@ -236,16 +307,45 @@ namespace AndroidSyncControl.UI.Helpers
                         // Scrcpy launch failed or exited immediately
                         reconnectAttempt++;
                         double runSeconds = (DateTime.UtcNow - launchTime).TotalSeconds;
+                        string errText = scrcpyResult.ErrorMessage ?? string.Empty;
 
-                        if (runSeconds < 4.0)
+                        bool isDeviceMissingError =
+                            errText.Contains("Could not find ADB device", StringComparison.OrdinalIgnoreCase) ||
+                            errText.Contains("device offline", StringComparison.OrdinalIgnoreCase) ||
+                            errText.Contains("device not found", StringComparison.OrdinalIgnoreCase);
+
+                        bool isEncoderError =
+                            errText.Contains("MediaCodec", StringComparison.OrdinalIgnoreCase) ||
+                            errText.Contains("CodecException", StringComparison.OrdinalIgnoreCase) ||
+                            errText.Contains("Encoder exception", StringComparison.OrdinalIgnoreCase) ||
+                            errText.Contains("Capture/encoding error", StringComparison.OrdinalIgnoreCase) ||
+                            errText.Contains("IllegalArgumentException", StringComparison.OrdinalIgnoreCase);
+
+                        if (isDeviceMissingError)
                         {
-                            // Immediate crash -> Downgrade encoder for this device
-                            Log($"Scrcpy crashed early ({runSeconds:F1}s). Downgrading to software encoder fallback.");
+                            // Refresh real ADB devices immediately so stale/corrupt serials are purged
+                            Log($"Device '{ActiveDeviceId}' reported missing by scrcpy. Refreshing real ADB device list.");
+                            var freshDevices = await DeviceTelemetryService.GetAllConnectedDevicesAsync();
+                            lock (_deviceLock)
+                            {
+                                _attachedDevices.Clear();
+                                foreach (var d in freshDevices) _attachedDevices.Add(d);
+                                if (!_attachedDevices.Contains(ActiveDeviceId))
+                                {
+                                    ActiveDeviceId = _attachedDevices.FirstOrDefault() ?? string.Empty;
+                                    ActiveDeviceModel = string.Empty;
+                                }
+                            }
+                        }
+                        else if (isEncoderError || runSeconds < 4.0)
+                        {
+                            // Encoder crash -> Downgrade encoder for this device
+                            Log($"Scrcpy encoder/startup failure ({runSeconds:F1}s). Downgrading to software encoder fallback.");
                             ScrcpyProfile.MarkHardwareEncoderFailed(ActiveDeviceId);
                         }
 
                         // Check if device is still attached
-                        if (IsDeviceOnline(ActiveDeviceId))
+                        if (!string.IsNullOrEmpty(ActiveDeviceId) && IsDeviceOnline(ActiveDeviceId))
                         {
                             // Fast capped retry backoff: 300ms, 800ms, 1500ms, max 3000ms
                             int delayMs = reconnectAttempt switch
@@ -372,6 +472,8 @@ namespace AndroidSyncControl.UI.Helpers
             psi.EnvironmentVariables["ADB"] = AndroidToolchain.AdbPath;
 
             StringBuilder stderrLog = new StringBuilder();
+            StringBuilder stdoutLog = new StringBuilder();
+            bool textureReady = false;
 
             void ProcessScrcpyLine(string line)
             {
@@ -388,6 +490,7 @@ namespace AndroidSyncControl.UI.Helpers
                         int.TryParse(match.Groups[1].Value, out int tw) &&
                         int.TryParse(match.Groups[2].Value, out int th))
                     {
+                        textureReady = true;
                         if (tw > 0 && th > 0 && (tw != DeviceScreenWidth || th != DeviceScreenHeight))
                         {
                             DeviceScreenWidth = tw;
@@ -407,6 +510,7 @@ namespace AndroidSyncControl.UI.Helpers
                 {
                     if (!string.IsNullOrEmpty(e.Data))
                     {
+                        stdoutLog.AppendLine(e.Data);
                         ProcessScrcpyLine(e.Data);
                     }
                 };
@@ -425,34 +529,42 @@ namespace AndroidSyncControl.UI.Helpers
                 Log($"scrcpy process started with PID: {_scrcpyProc.Id}");
             }
 
-            // Find SDL2 window handle (SDL_app) with adaptive low-latency polling
+            // Wait for BOTH the SDL2 window handle AND first texture frame (prevents D3D11 swapchain crash on early SetParent)
             IntPtr hwnd = IntPtr.Zero;
-            for (int i = 0; i < 60; i++)
+            int hwndFoundTick = -1;
+            for (int i = 0; i < 120; i++)
             {
                 if (token.IsCancellationRequested) return new LaunchResult { Success = false, ErrorMessage = "Cancelled" };
 
-                // Fast check window before delaying
-                hwnd = FindWindow("SDL_app", screenTitle);
-                if (hwnd != IntPtr.Zero)
-                {
-                    _scrcpyHwnd = hwnd;
-                    Log($"Found SDL2 screen HWND: {hwnd} on attempt {i + 1}");
-                    break;
-                }
-
                 if (_scrcpyProc == null || _scrcpyProc.HasExited)
                 {
-                    string err = stderrLog.ToString();
+                    string err = (stderrLog.ToString() + "\n" + stdoutLog.ToString()).Trim();
                     Log($"scrcpy exited early! ExitCode={_scrcpyProc?.ExitCode}, Error={err}");
-                    if (err.Contains("MediaCodec$CodecException") || err.Contains("Encoder exception"))
+                    if (err.Contains("MediaCodec$CodecException") || err.Contains("Encoder exception") || err.Contains("IllegalArgumentException"))
                     {
                         ScrcpyProfile.MarkHardwareEncoderFailed(deviceId);
                     }
                     return new LaunchResult { Success = false, ErrorMessage = err };
                 }
 
-                // Adaptive delay: 25ms for the first 20 checks (500ms), 50ms for next 20, 100ms thereafter
-                int pollDelay = (i < 20) ? 25 : (i < 40 ? 50 : 100);
+                if (hwnd == IntPtr.Zero)
+                {
+                    hwnd = FindWindow("SDL_app", screenTitle);
+                    if (hwnd != IntPtr.Zero)
+                    {
+                        _scrcpyHwnd = hwnd;
+                        hwndFoundTick = Environment.TickCount;
+                        Log($"Found SDL2 screen HWND: {hwnd} on attempt {i + 1}");
+                    }
+                }
+
+                // Ready to embed once HWND exists AND either texture is rendered or 350ms grace elapsed
+                if (hwnd != IntPtr.Zero && (textureReady || (Environment.TickCount - hwndFoundTick) >= 350))
+                {
+                    break;
+                }
+
+                int pollDelay = (i < 30) ? 20 : 40;
                 await Task.Delay(pollDelay, token);
             }
 
@@ -470,27 +582,46 @@ namespace AndroidSyncControl.UI.Helpers
                 Log($"EmbedScrcpyAction returned: {embedOk}");
             }
 
-            return new LaunchResult { Success = embedOk };
+            if (!embedOk)
+            {
+                return new LaunchResult { Success = false, ErrorMessage = "Embed failed" };
+            }
+
+            // Verify scrcpy stays alive right after Win32 SetParent/MoveWindow (SC-12.10 Real Verification)
+            await Task.Delay(150, token);
+            if (_scrcpyProc == null || _scrcpyProc.HasExited)
+            {
+                string err = (stderrLog.ToString() + "\n" + stdoutLog.ToString()).Trim();
+                Log($"scrcpy exited right after embed! ExitCode={_scrcpyProc?.ExitCode}, Output={err}");
+                return new LaunchResult { Success = false, ErrorMessage = string.IsNullOrEmpty(err) ? "scrcpy exited after embed" : err };
+            }
+
+            return new LaunchResult { Success = true };
         }
 
-        private void KillScrcpy()
+        public void KillScrcpy()
         {
+            Process? procToKill;
             lock (_scrcpyLock)
             {
-                try
+                procToKill = _scrcpyProc;
+                _scrcpyProc = null;
+                _scrcpyHwnd = IntPtr.Zero;
+            }
+
+            if (procToKill == null) return;
+
+            try
+            {
+                if (!procToKill.HasExited)
                 {
-                    if (_scrcpyProc != null && !_scrcpyProc.HasExited)
-                    {
-                        _scrcpyProc.Kill(entireProcessTree: true);
-                    }
+                    procToKill.Kill();
                 }
-                catch { }
-                finally
-                {
-                    _scrcpyProc?.Dispose();
-                    _scrcpyProc = null;
-                    _scrcpyHwnd = IntPtr.Zero;
-                }
+            }
+            catch { }
+            finally
+            {
+                try { procToKill.Dispose(); } catch { }
             }
         }
 
@@ -545,14 +676,11 @@ namespace AndroidSyncControl.UI.Helpers
                         _trackProc = new Process { StartInfo = psi };
                         _trackProc.Start();
 
-                        using (var reader = _trackProc.StandardOutput)
-                        {
-                            string? line;
-                            while ((line = await reader.ReadLineAsync(token)) != null && !token.IsCancellationRequested)
-                            {
-                                ParseTrackDevicesLine(line);
-                            }
-                        }
+                        // adb track-devices uses a 4-byte ASCII hex length-prefixed framing protocol:
+                        //   <4-hex-len><payload>
+                        // e.g. "001094dbfe7f\tdevice\n" or "0000" when all devices disconnect.
+                        var baseStream = _trackProc.StandardOutput.BaseStream;
+                        await ReadTrackDevicesStreamAsync(baseStream, token);
                     }
                     catch (OperationCanceledException)
                     {
@@ -569,52 +697,117 @@ namespace AndroidSyncControl.UI.Helpers
             }, token);
         }
 
-        private void ParseTrackDevicesLine(string rawLine)
+        private async Task ReadTrackDevicesStreamAsync(Stream stream, CancellationToken token)
         {
-            if (string.IsNullOrWhiteSpace(rawLine))
+            byte[] headerBuf = new byte[4];
+
+            while (!token.IsCancellationRequested)
             {
-                lock (_deviceLock)
+                // Read first byte; skip any ADB daemon startup lines ("* daemon not running...")
+                int firstByte = await ReadSingleByteAsync(stream, token);
+                if (firstByte < 0) break;
+
+                if (firstByte == '*' || firstByte == '\r' || firstByte == '\n')
                 {
-                    if (_attachedDevices.Count > 0)
+                    if (firstByte == '*')
                     {
-                        Log("TrackDevices: empty line received, clearing attached devices.");
-                        _attachedDevices.Clear();
-                        _deviceChangedSignal.Set();
+                        // Drain until end of daemon banner line
+                        int b;
+                        while ((b = await ReadSingleByteAsync(stream, token)) >= 0 && b != '\n') { }
                     }
-                }
-                return;
-            }
-
-            string clean = rawLine.Trim();
-
-            // Ignore daemon logs and header lines
-            if (clean.StartsWith("*", StringComparison.OrdinalIgnoreCase) ||
-                clean.StartsWith("List of", StringComparison.OrdinalIgnoreCase))
-            {
-                return;
-            }
-
-            // Standard ADB track-devices output: "<serial>\t<state>"
-            var parts = clean.Split(new[] { '\t', ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            if (parts.Length >= 2)
-            {
-                string serial = parts[0].Trim();
-                string state = parts[1].Trim();
-
-                lock (_deviceLock)
-                {
-                    if (state.Equals("device", StringComparison.OrdinalIgnoreCase))
-                    {
-                        _attachedDevices.Add(serial);
-                    }
-                    else
-                    {
-                        _attachedDevices.Remove(serial);
-                    }
-                    Log($"TrackDevices update: serial='{serial}', state='{state}', totalAttached={_attachedDevices.Count}");
+                    continue;
                 }
 
-                _deviceChangedSignal.Set();
+                headerBuf[0] = (byte)firstByte;
+                if (!await ReadExactBytesAsync(stream, headerBuf, 1, 3, token)) break;
+
+                string lenHex = Encoding.ASCII.GetString(headerBuf);
+                if (!int.TryParse(lenHex, System.Globalization.NumberStyles.HexNumber,
+                        System.Globalization.CultureInfo.InvariantCulture, out int payloadLen) ||
+                    payloadLen < 0 || payloadLen > 65536)
+                {
+                    Log($"TrackDevices: unexpected frame header '{lenHex}', draining line.");
+                    int b;
+                    while ((b = await ReadSingleByteAsync(stream, token)) >= 0 && b != '\n') { }
+                    continue;
+                }
+
+                string payload = string.Empty;
+                if (payloadLen > 0)
+                {
+                    byte[] payloadBuf = new byte[payloadLen];
+                    if (!await ReadExactBytesAsync(stream, payloadBuf, 0, payloadLen, token)) break;
+                    payload = Encoding.UTF8.GetString(payloadBuf);
+                }
+
+                ApplyTrackDevicesSnapshot(payload);
+            }
+        }
+
+        private static async Task<int> ReadSingleByteAsync(Stream stream, CancellationToken token)
+        {
+            byte[] single = new byte[1];
+            int read = await stream.ReadAsync(single.AsMemory(0, 1), token);
+            return read == 0 ? -1 : single[0];
+        }
+
+        private static async Task<bool> ReadExactBytesAsync(Stream stream, byte[] buffer, int offset, int count, CancellationToken token)
+        {
+            int totalRead = 0;
+            while (totalRead < count)
+            {
+                int read = await stream.ReadAsync(buffer.AsMemory(offset + totalRead, count - totalRead), token);
+                if (read == 0) return false;
+                totalRead += read;
+            }
+            return true;
+        }
+
+        private void ApplyTrackDevicesSnapshot(string payload)
+        {
+            var onlineSet = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            if (!string.IsNullOrWhiteSpace(payload))
+            {
+                var lines = payload.Split(new[] { '\r', '\n' }, StringSplitOptions.RemoveEmptyEntries);
+                foreach (var rawLine in lines)
+                {
+                    string clean = rawLine.Trim();
+                    if (string.IsNullOrEmpty(clean) ||
+                        clean.StartsWith("*", StringComparison.OrdinalIgnoreCase) ||
+                        clean.StartsWith("List of", StringComparison.OrdinalIgnoreCase))
+                    {
+                        continue;
+                    }
+
+                    var parts = clean.Split(new[] { '\t', ' ' }, StringSplitOptions.RemoveEmptyEntries);
+                    if (parts.Length >= 2)
+                    {
+                        string serial = parts[0].Trim();
+                        string state = parts[1].Trim();
+                        if (state.Equals("device", StringComparison.OrdinalIgnoreCase))
+                        {
+                            onlineSet.Add(serial);
+                        }
+                    }
+                }
+            }
+
+            bool changed;
+            lock (_deviceLock)
+            {
+                changed = !_attachedDevices.SetEquals(onlineSet);
+                _attachedDevices.Clear();
+                foreach (var s in onlineSet)
+                {
+                    _attachedDevices.Add(s);
+                }
+                Log($"TrackDevices snapshot: online=[{string.Join(", ", _attachedDevices)}] (changed={changed})");
+            }
+
+            _deviceChangedSignal.Set();
+            if (changed)
+            {
                 AttachedDevicesChanged?.Invoke(this, EventArgs.Empty);
             }
         }

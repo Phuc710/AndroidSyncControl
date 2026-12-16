@@ -1,0 +1,41 @@
+{
+  "profile_id": "mediatek_dimensity9200",
+  "chipset_family": "MediaTek",
+  "soc_model": "MT6985",
+  "soc_marketing": "MediaTek Dimensity 9200",
+  "brand": "Xiaomi",
+  "manufacturer": "Xiaomi",
+  "model": "23078PND5G",
+  "device": "corot",
+  "board": "corot",
+  "hardware": "mt6985",
+  "android_version": "14",
+  "sdk_int": 34,
+  "build_fingerprint": "Xiaomi/corot_global/corot:14/UP1A.231005.007/V816.0.9.0.UMLMIXM:user/release-keys",
+  "cpu": {
+    "cores": 8,
+    "clusters": [
+      { "name": "little", "cpus": [0, 1, 2, 3], "min_khz": 400000, "max_khz": 1800000 },
+      { "name": "mid", "cpus": [4, 5, 6], "min_khz": 600000, "max_khz": 2850000 },
+      { "name": "prime", "cpus": [7], "min_khz": 800000, "max_khz": 3050000 }
+    ],
+    "governor": "schedutil"
+  },
+  "gpu": {
+    "gl_vendor": "ARM",
+    "gl_renderer": "Mali-G715-Immortalis MC11",
+    "gl_version": "OpenGL ES 3.2 v1.r44p0"
+  },
+  "camera": {
+    "back_resolution": "1920x1080",
+    "front_resolution": "1280x720",
+    "fps": 30,
+    "source": "obs_virtual_camera"
+  },
+  "sensor_noise": {
+    "accel_base": [-0.05, 9.81, 0.22],
+    "accel_jitter": 0.035,
+    "gyro_jitter": 0.006
+  }
+}
+

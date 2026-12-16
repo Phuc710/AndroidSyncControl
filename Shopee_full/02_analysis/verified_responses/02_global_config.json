@@ -1,0 +1,63 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://live.shopee.vn/api/v1/global_config?new_ui=1",
+    "headers": {
+      "X-Livestreaming-Auth": "ls_android_v1_10001_1795704860_df11a395-a0fd-4485-b8c2-8424ba9a32a2|UtKEhsMO3fXJaamuWFSVJ+fB4QyzBmhD3La2Q/ITiL8=",
+      "time-type": "1795704860_1",
+      "User-Agent": "okhttp/4.9.3"
+    },
+    "body": null
+  },
+  "response_status": 200,
+  "response_body": {
+    "err_code": 0,
+    "err_msg": "thành công",
+    "data": {
+      "comet_conf": {
+        "enable_switch_session": false
+      },
+      "auto_show_pull_conf": {
+        "slope_a": 180,
+        "const_b": 30,
+        "rand_c": 1
+      },
+      "like_animation_conf": {
+        "cdn_path": [
+          {
+            "prefix_path": "https://deo.shopeemobile.com/shopee/shopee-toclivestream/download/live/kv11",
+            "suffix_image_type": "png"
+          },
+          {
+            "prefix_path": "https://deo.shopeemobile.com/shopee/shopee-toclivestream/download/live/voucher",
+            "suffix_image_type": "png"
+          },
+          {
+            "prefix_path": "https://deo.shopeemobile.com/shopee/shopee-toclivestream/download/live/freeshipping",
+            "suffix_image_type": "png"
+          },
+          {
+            "prefix_path": "https://deo.shopeemobile.com/shopee/shopee-toclivestream/download/live/sale",
+            "suffix_image_type": "png"
+          },
+          {
+            "prefix_path": "https://deo.shopeemobile.com/shopee/shopee-toclivestream/download/live/fire",
+            "suffix_image_type": "png"
+          },
+          {
+            "prefix_path": "https://deo.shopeemobile.com/shopee/shopee-toclivestream/download/live/fire2",
+            "suffix_image_type": "png"
+          },
+          {
+            "prefix_path": "https://deo.shopeemobile.com/shopee/shopee-toclivestream/download/live/heart",
+            "suffix_image_type": "png"
+          }
+        ],
+        "version": 0
+      },
+      "reminder_event_config": {
+        "daily_display_limit": 5
+      }
+    }
+  }
+}

@@ -34,8 +34,36 @@ namespace AndroidSyncControl.UI.Helpers
         public static Task<List<string>> GetAllConnectedDevicesAsync()
             => DeviceTelemetryService.GetAllConnectedDevicesAsync();
 
+        /// <summary>Returns ALL detected ADB devices with their state (including unauthorized).</summary>
+        public static Task<List<DeviceTelemetryService.AdbDeviceEntry>> GetAllDeviceEntriesAsync()
+            => DeviceTelemetryService.GetAllDeviceEntriesAsync();
+
+        /// <summary>
+        /// Launches scrcpy in OTG mode to allow mouse/keyboard authorization on devices with broken screens.
+        /// </summary>
+        public static void LaunchOtgAuthorizeAssistant(string deviceId)
+        {
+            if (string.IsNullOrEmpty(deviceId)) return;
+            try
+            {
+                string scrcpyExe = AndroidToolchain.ScrcpyPath;
+                var psi = new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = scrcpyExe,
+                    Arguments = $"--otg -s {deviceId} --window-title \"DUYET_RSA_CHO_MAY_VO_MAN_HINH_{deviceId}\"",
+                    UseShellExecute = true
+                };
+                psi.EnvironmentVariables["ADB"] = AndroidToolchain.AdbPath;
+                System.Diagnostics.Process.Start(psi);
+            }
+            catch { }
+        }
+
         public static Task<string> GetDeviceModelAsync(string deviceId)
             => DeviceTelemetryService.GetDeviceModelAsync(deviceId);
+
+        public static Task<string> GetAndroidVersionAsync(string deviceId)
+            => DeviceTelemetryService.GetAndroidVersionAsync(deviceId);
 
         public static Task<(int width, int height)> GetDeviceResolutionAsync(string deviceId)
             => DeviceTelemetryService.GetDeviceResolutionAsync(deviceId);

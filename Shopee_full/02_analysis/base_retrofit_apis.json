@@ -1,0 +1,4245 @@
+{
+  "count": 424,
+  "endpoints": [
+    {
+      "class": "Lcom/shopee/internetcall/addon/audiomanager/impl/a;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/livechat/chatcore/network/service/a;",
+      "method": "GET",
+      "path": "chat/v2/session/info",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/livechat/chatcore/network/service/a;",
+      "method": "GET",
+      "path": "chat/v1/user_session_for_native",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/livechat/chatcore/network/service/a;",
+      "method": "POST",
+      "path": "chat/v1/chat_end",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/livechat/chatcore/network/service/a;",
+      "method": "GET",
+      "path": "chat/v1/chat_message?from=native",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/livechat/chatcore/network/service/a;",
+      "method": "POST",
+      "path": "report/v1/log",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_insurance_policy",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_orders_by_ids_for_buyer_view",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_item_batch",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/check_modify_csat",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_csat_batch_by_ids",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_insurance_voucher",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "api/v4/chat/get_max_coins_by_order_id",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/batch_get_item_trans_data",
+      "java_method": "h",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/evaluate_csat",
+      "java_method": "i",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "api/v4/chat/get_voucher",
+      "java_method": "j",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/a;",
+      "method": "POST",
+      "path": "api/v4/chat/claim_voucher",
+      "java_method": "k",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/b;",
+      "method": "POST",
+      "path": "api/workbenchapi/v1.2/app/items/get",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/sellersupport/chat/network/service/b;",
+      "method": "GET",
+      "path": "api/workbenchapi/v1.2/app/orders/order_by_order_id",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/aichat/e0;",
+      "method": "POST",
+      "path": "/api/v2/vchat/guide",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/common/network/service/a;",
+      "method": "POST",
+      "path": "api/v2/biz/file/image",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/common/networkpreload/api/g;",
+      "method": "POST",
+      "path": "/api/v2/preload/info",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/common/rn/preload/service/e;",
+      "method": "GET",
+      "path": "api/v2/timeline/friends",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/common/rn/preload/service/e;",
+      "method": "POST",
+      "path": "api/v2/timeline/friends",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/common/rn/preload/service/h;",
+      "method": "GET",
+      "path": "/api/v2/timeline/single",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/importer/h;",
+      "method": "POST",
+      "path": "/api/v2/biz/user/update",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/interactivetext/hashtag/e;",
+      "method": "GET",
+      "path": "api/v2/hashtag/recommend",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/interactivetext/mention/n;",
+      "method": "GET",
+      "path": "api/v2/search/mention/default",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/interactivetext/mention/n;",
+      "method": "GET",
+      "path": "api/v2/search/mention",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aiposter/c;",
+      "method": "POST",
+      "path": "aigc/app/api/v1/poster/background/task/create",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aiposter/c;",
+      "method": "GET",
+      "path": "aigc/app/api/v1/poster/background/task/result",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aiposter/c;",
+      "method": "POST",
+      "path": "aigc/app/api/v1/poster/task/cancel",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aiposter/c;",
+      "method": "GET",
+      "path": "aigc/app/api/v1/poster/background/materials",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aitryon/b;",
+      "method": "GET",
+      "path": "/aigc/app/api/v1/tryOn/models",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aitryon/b;",
+      "method": "POST",
+      "path": "/aigc/app/api/v1/tryOn/task/create",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aitryon/b;",
+      "method": "GET",
+      "path": "/aigc/app/api/v1/tryOn/model",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aitryon/b;",
+      "method": "GET",
+      "path": "/aigc/app/api/v1/tryOn/shop/itemImages",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aitryon/b;",
+      "method": "GET",
+      "path": "/aigc/app/api/v1/tryOn/productEntities",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aitryon/b;",
+      "method": "POST",
+      "path": "/aigc/app/api/v1/tryOn/productEntity/remove",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aitryon/b;",
+      "method": "GET",
+      "path": "/aigc/app/api/v1/tryOn/task/query",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aitryon/b;",
+      "method": "POST",
+      "path": "/aigc/app/api/v1/tryOn/image/detect",
+      "java_method": "h",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/aitryon/b;",
+      "method": "GET",
+      "path": "/aigc/app/api/v1/tryOn/backgrounds",
+      "java_method": "i",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/creatorinfo/b;",
+      "method": "GET",
+      "path": "api/v2/user/detail",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/draftbox/b;",
+      "method": "POST",
+      "path": "api/v2/resource/magic/info",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/draftbox/b;",
+      "method": "POST",
+      "path": "api/v2/filter/get_filter_detail",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/draftbox/b;",
+      "method": "POST",
+      "path": "api/v2/resource/sticker/info",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/draftbox/b;",
+      "method": "POST",
+      "path": "api/v2/resource/music/info",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/draftbox/b;",
+      "method": "POST",
+      "path": "api/v2/resource/effect/info",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/effect/b;",
+      "method": "GET",
+      "path": "api/v2/resource/effect/tab/list",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/effect/b;",
+      "method": "GET",
+      "path": "api/v2/resource/effect/list",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/effecttext/b;",
+      "method": "GET",
+      "path": "/api/v2/resource/thumbnail_text/list",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/filter/b;",
+      "method": "POST",
+      "path": "/api/v2/filter/get_filter_class_list",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/filter/b;",
+      "method": "POST",
+      "path": "/api/v2/filter/get_filter_list",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/magic/c;",
+      "method": "GET",
+      "path": "api/v2/resource/magic/tabs",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/magic/c;",
+      "method": "GET",
+      "path": "/api/v2/magic/detail",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/magic/c;",
+      "method": "GET",
+      "path": "api/v2/resource/magic/tab/data",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/magic/c;",
+      "method": "GET",
+      "path": "api/v2/music/detail",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/magic/c;",
+      "method": "GET",
+      "path": "/api/v2/resource/magic/pop/all",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/magic/eoy/f;",
+      "method": "GET",
+      "path": "/api/v2/eoy/material",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/music/b;",
+      "method": "GET",
+      "path": "api/v2/music/classifications",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/music/b;",
+      "method": "POST",
+      "path": "/api/v2/music/search",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/music/b;",
+      "method": "GET",
+      "path": "/api/v2/music/panel/tabs",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/music/b;",
+      "method": "GET",
+      "path": "/api/v2/music/recent",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/music/b;",
+      "method": "POST",
+      "path": "/api/v2/biz/music/recent/report",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/music/b;",
+      "method": "GET",
+      "path": "api/v2/music/classified/list",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/product/b;",
+      "method": "GET",
+      "path": "/api/v2/unisearch/product_clip_tips",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/product/b;",
+      "method": "GET",
+      "path": "/api/v2/unisearch/search_item_for_clip",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/product/b;",
+      "method": "POST",
+      "path": "/api/v4/unisearch/search",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/sticker/c;",
+      "method": "GET",
+      "path": "/api/v2/resource/sticker/tabs",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/sticker/c;",
+      "method": "GET",
+      "path": "/api/v2/resource/sticker/tab/data",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/template/b;",
+      "method": "GET",
+      "path": "api/v2/resource/template/tab/data",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/template/b;",
+      "method": "POST",
+      "path": "/api/v2/resource/updates/info",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/template/b;",
+      "method": "GET",
+      "path": "api/v2/resource/template/info",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/template/b;",
+      "method": "GET",
+      "path": "api/v2/resource/template/badge/list",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/template/b;",
+      "method": "GET",
+      "path": "api/v2/resource/template/card/list",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/template/b;",
+      "method": "GET",
+      "path": "api/v2/resource/template/tabs",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/template/b;",
+      "method": "GET",
+      "path": "api/v2/resource/template/one_clip/data",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/template/b;",
+      "method": "GET",
+      "path": "api/v1/template/page/detail",
+      "java_method": "h",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/text/b;",
+      "method": "POST",
+      "path": "api/v2/resource/caption_style/list",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/text/b;",
+      "method": "POST",
+      "path": "api/v2/text/get_text_list",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mediasdk/datasource/user/c;",
+      "method": "GET",
+      "path": "api/v2/user/detail",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mixtab2/impl/data/service/a;",
+      "method": "POST",
+      "path": "/api/v2/mix/unify/preload",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mixtab2/impl/data/service/b;",
+      "method": "POST",
+      "path": "/api/v2/timeline/unify/drama",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/mixtab2/impl/data/service/c;",
+      "method": "POST",
+      "path": "/api/v2/timeline/unify/friends",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/publishvideo/product/service/a;",
+      "method": "POST",
+      "path": "/api/v1/affiliate/item/list",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/publishvideo/publish/network/a;",
+      "method": "GET",
+      "path": "/shopee/shopee-feed-live-{country}/biz/config/dynamic_lucky_video_compress{environment}.json",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/publishvideo/publish/network/d;",
+      "method": "POST",
+      "path": "/api/v1/report/msdk",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/publishvideo/publish/network/g;",
+      "method": "GET",
+      "path": "/api/v2/user/detail",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/publishvideo/publish/network/g;",
+      "method": "POST",
+      "path": "/api/v2/post/content_check",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/publishvideo/publish/network/g;",
+      "method": "POST",
+      "path": "/api/v2/biz/post/create",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/publishvideo/publish/precheck/j;",
+      "method": "POST",
+      "path": "/api/v2/biz/text/precheck",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/publishvideo/publish/precheck/j;",
+      "method": "POST",
+      "path": "/api/v2/biz/post/precheck",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/screen/e;",
+      "method": "POST",
+      "path": "/api/v2/biz/reward/event/report",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/luckyvideo/videoedit/l0;",
+      "method": "GET",
+      "path": "/api/v2/user/detail",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/garena/android/appkit/http/b;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/garena/reactpush/v5/download/g;",
+      "method": "POST",
+      "path": "/api/v4/platform/get_dimensional_manifest_url",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/garena/reactpush/v7/download/f;",
+      "method": "POST",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/garena/reactpush/v7/download/f;",
+      "method": "POST",
+      "path": "/api/v4/platform/get_independent_release_manifest_url",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/garena/sticker/api/a;",
+      "method": "GET",
+      "path": "manifest.json",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/garena/sticker/api/b;",
+      "method": "GET",
+      "path": "packs/{packName}/{packName}.json",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/migoo/migootracker/eventhandler/sender/SendEventAPI;",
+      "method": "POST",
+      "path": "",
+      "java_method": "send",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/migoo/migootracker/eventhandler/sender/SendEventAPI;",
+      "method": "POST",
+      "path": "",
+      "java_method": "sendDDL",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/migoo/migootracker/eventhandler/sender/SendEventAPI;",
+      "method": "GET",
+      "path": "",
+      "java_method": "sendGet",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_message_contents",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/read_conversation",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_conversation_list_by_filters",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/mute_conversation",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/unread_conversation",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_conversation_list_by_ids",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/clear_conversation",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/unmute_conversation",
+      "java_method": "h",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_updated_conversation",
+      "java_method": "i",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/b;",
+      "method": "POST",
+      "path": "/api/v4/chat/check_broadcast_whitelist",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/block_user",
+      "java_method": "A",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/report_faq_bot",
+      "java_method": "B",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/check_user_blocked",
+      "java_method": "C",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/set_follow_up_question_as_clicked",
+      "java_method": "D",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/pin_conversation",
+      "java_method": "E",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_conversation_list_by_ids",
+      "java_method": "F",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_chat_image_config",
+      "java_method": "G",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/mute_conversation",
+      "java_method": "H",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_chat_global_config",
+      "java_method": "I",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/chat/trigger_recommend_item_list",
+      "java_method": "J",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/chat/on_user_transfer_to_online_status",
+      "java_method": "K",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/chat_msg_http_native",
+      "java_method": "L",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/typing_status",
+      "java_method": "M",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_message_contents",
+      "java_method": "N",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/set_restock_reminder",
+      "java_method": "O",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_updated_message",
+      "java_method": "P",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/on_enter_chatlist",
+      "java_method": "Q",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_item_sold_out_models",
+      "java_method": "R",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_order_return_status_list",
+      "java_method": "S",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/delete_msg",
+      "java_method": "T",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/report_cleanup_result",
+      "java_method": "U",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/report_new_msg_noti",
+      "java_method": "V",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_order_list",
+      "java_method": "W",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/on_exit_conversation",
+      "java_method": "X",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_chat_video_config",
+      "java_method": "Y",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_updated_conversation",
+      "java_method": "Z",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_faq_session",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_banner_info",
+      "java_method": "a0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_pinned_conversations",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_message_ids",
+      "java_method": "b0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_rcmd_reply",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "GET",
+      "path": "api/v4/account/get_block_user_list",
+      "java_method": "c0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/list_unread_convs_by_timestamp",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/on_enter_conversation",
+      "java_method": "d0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/set_faq_toggle",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/on_messages_received",
+      "java_method": "e0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/list_unread_convs_by_ids",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/cancel_choice_queue",
+      "java_method": "f0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/set_faq_state",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_bot_global_config",
+      "java_method": "g0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/detect_measurement_intention",
+      "java_method": "h",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_shop_extra_data",
+      "java_method": "h0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/load_message_ids_for_conversations",
+      "java_method": "i",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_logistics_related_orders",
+      "java_method": "i0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_user_active_feedback_entrance",
+      "java_method": "j",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_tool_shortcuts",
+      "java_method": "j0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/unmute_conversation",
+      "java_method": "k",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_live_streaming_session",
+      "java_method": "k0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/thumb_message",
+      "java_method": "l",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_recommend_questions",
+      "java_method": "l0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_conv_attributes_by_filters",
+      "java_method": "m",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/list_unreplied_convs_by_timestamp",
+      "java_method": "m0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_media_msg_id",
+      "java_method": "n",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_conversation_list_by_filters",
+      "java_method": "n0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/set_user_active_feedback",
+      "java_method": "o",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/chat/get_rr_eligible_orders",
+      "java_method": "o0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/bot_event_report",
+      "java_method": "p",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_media_msg_id_around",
+      "java_method": "p0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/batch_get_item_trans_data",
+      "java_method": "q",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/check_and_refresh_chat_message_button_status",
+      "java_method": "q0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_user_last_seen",
+      "java_method": "r",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/update_msg_common_option",
+      "java_method": "r0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/send_logistics_card",
+      "java_method": "s",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_cleanup_rule",
+      "java_method": "s0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/block_ads",
+      "java_method": "t",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/unpin_conversation",
+      "java_method": "t0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/expedite_order_delivery",
+      "java_method": "u",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/submit_translation_feedback",
+      "java_method": "u0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/chat/on_click_customer_service_entrance",
+      "java_method": "v",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/account/block_user",
+      "java_method": "v0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_redirection_config",
+      "java_method": "w",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/clear_conversation",
+      "java_method": "w0",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_conversation_id_by_entry",
+      "java_method": "x",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_conv_msg_status",
+      "java_method": "y",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/chat/get_conv_attributes_by_ids",
+      "java_method": "z",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/d;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_item_detail",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/d;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_item_batch",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/d;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_item_snapshot",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/e;",
+      "method": "POST",
+      "path": "/api/v4/order/app/buyer/list_type_order_list",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/e;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_orders_by_ids_for_buyer_view",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/e;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_orders_by_ids_for_seller_view",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/e;",
+      "method": "POST",
+      "path": "api/v4/order/app/get_checkout_list_by_id_list",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/e;",
+      "method": "POST",
+      "path": "/api/v4/order/app/seller/list_type_order_list",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/e;",
+      "method": "POST",
+      "path": "api/v4/order/app/checkout_detail",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/network/http/api/g;",
+      "method": "POST",
+      "path": "api/v4/chat/chat_msg_search",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/unread_conversation",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_conversation_list_by_ids",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/subaccount_chat/set_distribution_status",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/list_unread_convs_by_ids",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/list_unread_convs_by_timestamp",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/clear_conversation",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/send_csat",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/list_unreplied_convs_by_timestamp",
+      "java_method": "h",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_conversation_id",
+      "java_method": "i",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/subaccount_chat/get_distribution_status",
+      "java_method": "j",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/mute_conversation",
+      "java_method": "k",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_pinned_conversations",
+      "java_method": "l",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/subaccount_chat/get_convs_info",
+      "java_method": "m",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/pin_conversation",
+      "java_method": "n",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/unpin_conversation",
+      "java_method": "o",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/unmute_conversation",
+      "java_method": "p",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/subaccount_chat/distribution_ready",
+      "java_method": "q",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/subaccount_chat/set_conversation_status",
+      "java_method": "r",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/get_conversation_list_by_filters",
+      "java_method": "s",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/chat/impl/ui/subaccount/data/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/read_conversation",
+      "java_method": "t",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/customerservice/impl/tutid/authimpl/a;",
+      "method": "POST",
+      "path": "api/v4/auth/tutid/get_auth_code",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/customerservice/impl/tutid/authimpl/a;",
+      "method": "POST",
+      "path": "api/v1/auth/authenticate",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/diskusagemanager/impl/js/util/a;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/a;",
+      "method": "POST",
+      "path": "__t__",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/b;",
+      "method": "POST",
+      "path": "api/v4/pages/bottom_tab_bar",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/homepage/validate_checkout",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/d;",
+      "method": "POST",
+      "path": "api/v4/recommend/add_item_blacklist",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/d;",
+      "method": "POST",
+      "path": "",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/e;",
+      "method": "GET",
+      "path": "api/v4/location/get_division_hierarchy_by_geo",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/f;",
+      "method": "POST",
+      "path": "api/v4/homepage/check_live_stream_ads_status",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/g;",
+      "method": "POST",
+      "path": "/api/v4/account/get_login_nonce",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/h;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/h;",
+      "method": "GET",
+      "path": "",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/h;",
+      "method": "POST",
+      "path": "",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/h;",
+      "method": "POST",
+      "path": "api/v4/native/homepage",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/h;",
+      "method": "POST",
+      "path": "",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/j;",
+      "method": "POST",
+      "path": "api/v4/homepage/save_vouchers",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/home/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/homepage/get_retreat_cards",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/inappupdate/api/c;",
+      "method": "GET",
+      "path": "",
+      "java_method": "getConfig",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/library/dsmodeldownloader/api/a;",
+      "method": "POST",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/library/dsmodeldownloader/api/c;",
+      "method": "POST",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/szwidget/roboto/download/a;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/launch/impl/abt/b;",
+      "method": "GET",
+      "path": "api/v4/deep_platform/ab_test/get_all_layer_configs",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "api/v4/notification/remove_action",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "api/v4/notification/get_action_content_list",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/notification/get_action_content_item_card_list",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/notification/mark_bubble_display",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "GET",
+      "path": "/api/v4/notification/get_master_toggles",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "GET",
+      "path": "/api/v4/notification/get_seller_info",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/notification/get_unread_count",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/notification/is_pn_marketing_prompt_required",
+      "java_method": "h",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "api/v4/notification/remove_activity",
+      "java_method": "i",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/notification/set_pn_marketing_prompt_not_required",
+      "java_method": "j",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "api/v4/notification/get_action_id_list",
+      "java_method": "k",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "api/v4/notification/get_activity_list",
+      "java_method": "l",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/notification/set_toggle",
+      "java_method": "m",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/notification/set_email_toggle",
+      "java_method": "n",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "api/v4/notification/mark_action_cate_list_as_read",
+      "java_method": "o",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "api/v4/notification/get_noti_page",
+      "java_method": "p",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "GET",
+      "path": "/api/v4/notification/get_email_toggle_list",
+      "java_method": "q",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "api/v4/notification/set_live_activity_dismissed",
+      "java_method": "r",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "api/v4/notification/mark_action_list_as_read",
+      "java_method": "s",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/notification/get_bubble_info",
+      "java_method": "t",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/notification/set_pn_badge",
+      "java_method": "u",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/b;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/noti/impl/network/http/api/b;",
+      "method": "GET",
+      "path": "api/v2/notification/get_ringtone_configurations?include_hidden=true",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/shopeecommonbiz/dynamictranslation/a0;",
+      "method": "GET",
+      "path": "https://deo.shopeemobile.com/shopee/dynamic-translation/manifest/android_combined_manifest.json",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/a;",
+      "method": "GET",
+      "path": "/api/v4/client/refresh",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/b;",
+      "method": "GET",
+      "path": "api/v2/coin/get_user_coins",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/account/contact/add_email_contact_list",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/account/contact/add_phone_contact_list",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/account/contact/delete_phone_contact_list",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/c;",
+      "method": "GET",
+      "path": "api/v4/account/contact/get_updated_contact_list",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/account/contact/delete_email_contact_list",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/c;",
+      "method": "GET",
+      "path": "api/v4/account/contact/get_contact_brief_list",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/account/contact/delete_all_contacts",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/account/contact/add_facebook_contact_list",
+      "java_method": "h",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/c;",
+      "method": "POST",
+      "path": "api/v4/account/contact/delete_facebook_contact_list",
+      "java_method": "i",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/d;",
+      "method": "POST",
+      "path": "api/v4/kyc/validate_cpf_number",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/e;",
+      "method": "GET",
+      "path": "api/v2/user/get_integration_link_list",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/f;",
+      "method": "POST",
+      "path": "/api/v4/account/get_login_nonce",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/g;",
+      "method": "POST",
+      "path": "api/v4/otp/send_vcode",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/g;",
+      "method": "POST",
+      "path": "api/v4/otp/verify_vcode",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/g;",
+      "method": "POST",
+      "path": "api/v4/otp/check_whatsapp_registration_status",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/g;",
+      "method": "POST",
+      "path": "api/v4/otp/get_settings_v2",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/h;",
+      "method": "GET",
+      "path": "api/v4/account/get_pdpa_consent",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/h;",
+      "method": "POST",
+      "path": "api/v4/account/set_pdpa_consent",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/i;",
+      "method": "GET",
+      "path": "api/v4/shop/basic/get_shop_info",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/j;",
+      "method": "POST",
+      "path": "/api/v4/account/management/check_unbind_phone_by_vcode",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/j;",
+      "method": "POST",
+      "path": "/api/v4/account/management/unbind_phone_by_vcode",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/j;",
+      "method": "POST",
+      "path": "/api/v4/account/management/check_unbind_phone",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/basic/check_line_reauth",
+      "java_method": "A",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/management/reset_password_commit",
+      "java_method": "B",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "GET",
+      "path": "api/v4/basic/get_account_shopeepay_info",
+      "java_method": "C",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/drawer/get_drawer_data",
+      "java_method": "D",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/verify_passkey_commit",
+      "java_method": "E",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/verify_passkey_init",
+      "java_method": "F",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/recovery/can_set_new_phone",
+      "java_method": "G",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/pages/set_phone_reminder",
+      "java_method": "H",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/init_verify_biometrics",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/disable_biometrics",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/basic/diff_auth_user",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/get_user_login_methods",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "GET",
+      "path": "api/v4/account/check_tos_consent",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/basic/check_account_exist",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v2/user/access_token/get/",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/get_user_login_methods",
+      "java_method": "h",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/basic/diff_auth_user",
+      "java_method": "i",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/basic/handle_deeplink",
+      "java_method": "j",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/basic/set_account_time",
+      "java_method": "k",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/pages/follow",
+      "java_method": "l",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/management/reset_password_init",
+      "java_method": "m",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "GET",
+      "path": "api/v4/account/get_tos_urls",
+      "java_method": "n",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/follow_all_contacts",
+      "java_method": "o",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "GET",
+      "path": "api/v4/account/basic/get_privacy_setting_v2",
+      "java_method": "p",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/get_banner_text",
+      "java_method": "q",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/update_profile",
+      "java_method": "r",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/pre_logout",
+      "java_method": "s",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/check_biometrics_status",
+      "java_method": "t",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/accept_tos_consent",
+      "java_method": "u",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/basic/set_privacy_setting_v2",
+      "java_method": "v",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/verify_biometrics",
+      "java_method": "w",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/get_id_code",
+      "java_method": "x",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/pages/dismiss_reminder",
+      "java_method": "y",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/k;",
+      "method": "POST",
+      "path": "api/v4/account/enable_biometrics_rs256",
+      "java_method": "z",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/l;",
+      "method": "POST",
+      "path": "api/v4/account/check_app_admission",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/m;",
+      "method": "POST",
+      "path": "/api/v4/account/check_whatsapp_url",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/biz/user/network/http/api/m;",
+      "method": "POST",
+      "path": "/api/v4/account/get_whatsapp_channel",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/commonbiz/baseutils/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/cart/get_item_count",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/commonbiz/baseutils/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/cart/get_shop_order",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/commonbiz/baseutils/network/http/api/a;",
+      "method": "POST",
+      "path": "/api/v4/cart/add_to_cart",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/commonbiz/baseutils/network/http/api/b;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/commonbiz/baseutils/network/http/data/WebViewManifestsApi;",
+      "method": "GET",
+      "path": "api/v4/webview/get_webview_manifest",
+      "java_method": "getWebViewManifests",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/remoteconfig/http/api/a;",
+      "method": "GET",
+      "path": "api/v4/deep_platform/ab_test/get_all_layer_configs",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/remoteconfig/http/api/a;",
+      "method": "POST",
+      "path": "",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/remoteconfig/http/api/b;",
+      "method": "GET",
+      "path": "api/v4/platform/get_ft_v2",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/remoteconfig/http/api/c;",
+      "method": "GET",
+      "path": "api/v4/platform/get_tob_ft_v2",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/app/remoteconfig/network/http/api/FeatureToggleMappingAPI;",
+      "method": "GET",
+      "path": "",
+      "java_method": "getFeatureToggleMapping",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/logging/internal/sender/l;",
+      "method": "POST",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/logging/internal/sender/l;",
+      "method": "POST",
+      "path": "",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/logging/internal/sender/l;",
+      "method": "POST",
+      "path": "",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/logging/internal/sender/l;",
+      "method": "GET",
+      "path": "",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/cookiesmanager/remote/a;",
+      "method": "POST",
+      "path": "api/v4/account/cookie_set_preferences",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/cookiesmanager/remote/a;",
+      "method": "GET",
+      "path": "api/v4/account/cookie_get_preferences",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/cookiesmanager/remote/a;",
+      "method": "POST",
+      "path": "api/v4/account/cookie_accept_all",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/cookiesmanager/remote/a;",
+      "method": "POST",
+      "path": "api/v4/account/cookie_reject_all",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/datacollection/common/network/service/a;",
+      "method": "GET",
+      "path": "/api/v4/account/consent/check_data_collection_consent",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/datacollection/ui/network/a;",
+      "method": "GET",
+      "path": "api/v4/account/consent/get_data_collection_consent_list",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/datacollection/ui/network/a;",
+      "method": "POST",
+      "path": "api/v4/account/consent/respond_data_collection_consent_prompt",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/datacollection/ui/network/a;",
+      "method": "POST",
+      "path": "api/v4/account/consent/set_data_collection_consent",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/dynamictranslation/core/util/k$a;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/phonecontact/net/api/PhoneContactApi;",
+      "method": "GET",
+      "path": "api/v4/friends/get_user_phone",
+      "java_method": "getUserPhone",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/phone_contact_relation/net/api/ContactFriendApi;",
+      "method": "POST",
+      "path": "api/v4/friends/get_red_dot",
+      "java_method": "getChatListIconRedBadgeInfo",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/phone_contact_relation/net/api/ContactFriendApi;",
+      "method": "GET",
+      "path": "api/v4/friends/get_friend_setting",
+      "java_method": "getFriendPrivacySetting",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/phone_contact_relation/net/api/ContactFriendApi;",
+      "method": "GET",
+      "path": "api/v4/social/get_user_latest_activity",
+      "java_method": "getLatestActivity",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/phone_contact_relation/net/api/ContactFriendApi;",
+      "method": "GET",
+      "path": "api/v4/basic/get_privacy_setting",
+      "java_method": "getPrivacySettings",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/phone_contact_relation/net/api/ContactFriendApi;",
+      "method": "POST",
+      "path": "api/v4/friends/get_bidirectional_relation_userid_by_version",
+      "java_method": "getTwoWayUseridByVersion",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/phone_contact_relation/net/api/ContactFriendApi;",
+      "method": "POST",
+      "path": "api/v4/friends/get_user_info",
+      "java_method": "getUserInfo",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/phone_contact_relation/net/api/ContactFriendApi;",
+      "method": "POST",
+      "path": "api/v4/basic/set_privacy_setting",
+      "java_method": "setPrivacySettings",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/phone_contact_relation/net/api/ContactFriendApi;",
+      "method": "POST",
+      "path": "api/v4/friends/update_friend_setting",
+      "java_method": "updateFriendPrivacySettings",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/shopee_friend_relation/net/api/ShopeeFriendApi;",
+      "method": "POST",
+      "path": "api/v4/friends/update_block_friend",
+      "java_method": "blockShopeeFriends",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/shopee_friend_relation/net/api/ShopeeFriendApi;",
+      "method": "POST",
+      "path": "api/v4/friends/dismiss_new_friends",
+      "java_method": "clearNewShopeeFriends",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/shopee_friend_relation/net/api/ShopeeFriendApi;",
+      "method": "POST",
+      "path": "api/v4/friends/delete_friend",
+      "java_method": "deleteShopeeFriend",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/shopee_friend_relation/net/api/ShopeeFriendApi;",
+      "method": "GET",
+      "path": "api/v4/account/basic/get_hide_from_contact",
+      "java_method": "getHideFromContact",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/shopee_friend_relation/net/api/ShopeeFriendApi;",
+      "method": "POST",
+      "path": "api/v4/friends/get_new_friends",
+      "java_method": "getNewShopeeFriends",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/shopee_friend_relation/net/api/ShopeeFriendApi;",
+      "method": "POST",
+      "path": "api/v4/account/basic/set_hide_from_contact",
+      "java_method": "setHideFromContact",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/relation/shopee_friend_relation/net/api/ShopeeFriendApi;",
+      "method": "POST",
+      "path": "api/v4/friends/get_friend_diff",
+      "java_method": "syncShopeeFriends",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/status/net/api/FriendStatusApi;",
+      "method": "GET",
+      "path": "/api/v1/welcome_page/query",
+      "java_method": "getCampaignInfo",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/status/net/api/FriendStatusApi;",
+      "method": "GET",
+      "path": "api/v1/privacy_toggle/query?_show_debug_info=4",
+      "java_method": "getFriendStatusEnable",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/status/net/api/FriendStatusApi;",
+      "method": "GET",
+      "path": "/api/v1/privacy_toggle/query",
+      "java_method": "getFriendsStatusSettings",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/status/net/api/FriendStatusApi;",
+      "method": "GET",
+      "path": "api/v1/red_dot/get_red_dot",
+      "java_method": "getStatusBubbleDisplayInfo",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/status/net/api/FriendStatusApi;",
+      "method": "GET",
+      "path": "api/v1/interaction/get_unread_interaction_msg_total",
+      "java_method": "getUnreadInteractionCount",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/friends/status/net/api/FriendStatusApi;",
+      "method": "GET",
+      "path": "api/v1/status/get_unread_status_total",
+      "java_method": "getUnreadStatusCount",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/internetcall/session/e;",
+      "method": "POST",
+      "path": "report/v1/log",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/internetcall/session/h;",
+      "method": "GET",
+      "path": "api/cschannel/virtualcall/v1/session",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/internetcall/session/h;",
+      "method": "GET",
+      "path": "api/cschannel/virtualcall/v1/msgs/poll",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/internetcall/session/h;",
+      "method": "POST",
+      "path": "api/cschannel/virtualcall/v1/session/create",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/internetcall/session/h;",
+      "method": "POST",
+      "path": "api/cschannel/virtualcall/v1/session/user_join",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/internetcall/session/h;",
+      "method": "GET",
+      "path": "api/cschannel/virtualcall/v1/config",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/internetcall/session/h;",
+      "method": "GET",
+      "path": "api/cschannel/virtualcall/v1/youme/init",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/internetcall/session/h;",
+      "method": "POST",
+      "path": "api/cschannel/virtualcall/v1/session/user_event",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/internetcall/session/recovery/api/a;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/internetcall/session/recovery/api/a;",
+      "method": "GET",
+      "path": "",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/iv/model/f;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/iv/model/f;",
+      "method": "POST",
+      "path": "",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/iv/utils/c;",
+      "method": "POST",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/iv/utils/network/e;",
+      "method": "POST",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/iv/utils/network/i;",
+      "method": "POST",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/b;",
+      "method": "GET",
+      "path": "api/v1/lptab/item",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/b;",
+      "method": "GET",
+      "path": "api/v1/topscroll",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/b;",
+      "method": "GET",
+      "path": "api/v1/homepage/banner",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/c;",
+      "method": "POST",
+      "path": "api/v1/full_screen/playlist",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/c;",
+      "method": "POST",
+      "path": "api/v1/full_screen/default_tab_playlist",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/c;",
+      "method": "POST",
+      "path": "api/v2/mix/unify/foryou",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/c;",
+      "method": "POST",
+      "path": "api/v1/full_screen/default_tab_playlist",
+      "java_method": "d",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/c;",
+      "method": "POST",
+      "path": "api/v2/mix/unify/autolanding/foryou",
+      "java_method": "e",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/c;",
+      "method": "POST",
+      "path": "api/v1/full_screen/playlist",
+      "java_method": "f",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/c;",
+      "method": "POST",
+      "path": "api/v1/gps",
+      "java_method": "g",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/c;",
+      "method": "POST",
+      "path": "api/v2/mix/unify/autolanding/foryou",
+      "java_method": "h",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/c;",
+      "method": "GET",
+      "path": "api/v1/full_screen/default_tab_config",
+      "java_method": "i",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/d;",
+      "method": "GET",
+      "path": "dataapi/dataweb/timestamp/calibration",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/network/d;",
+      "method": "GET",
+      "path": "/apmapi/v1/timestamp",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/live/livewrapper/sztrackingkit/base/net/b;",
+      "method": "POST",
+      "path": "apmapi/v1/event",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/livenesscheckaurora/video/a;",
+      "method": "POST",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/noti/promptapi/a;",
+      "method": "POST",
+      "path": "api/v4/notification/get_noti_toggle_prompt_info",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/noti/promptapi/a;",
+      "method": "POST",
+      "path": "/api/v4/notification/update_noti_toggle_prompt_info",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/phonenumber/i;",
+      "method": "GET",
+      "path": "api/v4/account/basic/get_phone_validation_list",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/plugins/chat/angbao/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/chat_get_angbao_details",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/plugins/chat/cointransfer/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/chat_get_coin_transfer_details",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/plugins/chat/logistic/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/expedite_order_delivery",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/plugins/chat/moneytransfer/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/chat_get_money_transfer_details",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/plugins/chat/translation/network/a;",
+      "method": "POST",
+      "path": "/api/v4/chat/retry_translation",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/plugins/chat/voucher/network/a;",
+      "method": "POST",
+      "path": "api/v4/chat/claim_voucher",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/plugins/chat/voucher/network/a;",
+      "method": "POST",
+      "path": "api/v4/chat/get_voucher",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/shopeetracker/eventhandler/sender/SendEventAPI;",
+      "method": "POST",
+      "path": "",
+      "java_method": "send",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/shopeetracker/eventhandler/sender/SendEventAPI;",
+      "method": "POST",
+      "path": "",
+      "java_method": "sendDDL",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/shopeetracker/eventhandler/sender/SendEventAPI;",
+      "method": "GET",
+      "path": "",
+      "java_method": "sendGet",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/social/twitter/h;",
+      "method": "POST",
+      "path": "api/v2/authentication/twitter/access_token",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/social/twitter/h;",
+      "method": "POST",
+      "path": "api/v2/authentication/twitter/invalidate_access_token",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/social/twitter/h;",
+      "method": "POST",
+      "path": "api/v2/authentication/twitter/request_token",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/networkmonitor/api/d;",
+      "method": "GET",
+      "path": "api/v1/get_speedtest_addr",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/sz/szemoji/download/a;",
+      "method": "GET",
+      "path": "",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/validator/network/f;",
+      "method": "POST",
+      "path": "api/device/no-auth/login",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/validator/network/f;",
+      "method": "POST",
+      "path": "api/device/no-auth/events",
+      "java_method": "b",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/validator/network/f;",
+      "method": "DELETE",
+      "path": "api/device/no-auth/logout/{token}",
+      "java_method": "c",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    },
+    {
+      "class": "Lcom/shopee/validator/network/l;",
+      "method": "POST",
+      "path": "api/v1/validator/app/{appId}",
+      "java_method": "a",
+      "evidence_sources": [
+        "dex_retrofit"
+      ],
+      "verified": false
+    }
+  ]
+}

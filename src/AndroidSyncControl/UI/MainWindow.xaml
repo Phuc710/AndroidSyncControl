@@ -4,9 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         mc:Ignorable="d"
-        Title="AndroidSyncControl - Bảng Quản Trị Đa Thiết Bị" 
+        Title="AndroidSyncControl - Bảng Quản Trị &amp; Điều Khiển Đa Thiết Bị" 
         Icon="pack://application:,,,/AndroidSyncControl;component/Resources/appicon.ico"
-        Height="760" Width="1100" MinWidth="880" MinHeight="550"
+        Height="800" Width="1240" MinWidth="1000" MinHeight="620"
         WindowStartupLocation="CenterScreen"
         FontFamily="Segoe UI" FontSize="13"
         Background="#F8FAFC"
@@ -87,34 +87,6 @@
             </Setter>
         </Style>
 
-        <!-- Teal Action Button (App Launch) -->
-        <Style x:Key="BtnTeal" TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
-            <Setter Property="Background" Value="#0D9488"/>
-            <Setter Property="BorderBrush" Value="#0D9488"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="bdr" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" 
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bdr" Property="Background" Value="#0F766E"/>
-                                <Setter TargetName="bdr" Property="BorderBrush" Value="#0F766E"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="bdr" Property="Background" Value="#115E59"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="bdr" Property="Opacity" Value="0.45"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
         <!-- Outline Neutral Button -->
         <Style x:Key="BtnOutline" TargetType="Button">
             <Setter Property="Background" Value="#FFFFFF"/>
@@ -150,381 +122,1004 @@
                 </Setter.Value>
             </Setter>
         </Style>
+
+        <!-- Danger Outline Button (Red) -->
+        <Style x:Key="BtnDangerOutline" TargetType="Button" BasedOn="{StaticResource BtnOutline}">
+            <Setter Property="Foreground" Value="#DC2626"/>
+            <Setter Property="BorderBrush" Value="#FECACA"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bdr" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" 
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#FEF2F2"/>
+                                <Setter TargetName="bdr" Property="BorderBrush" Value="#EF4444"/>
+                                <Setter Property="Foreground" Value="#B91C1C"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#FEE2E2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Sidebar Navigation RadioButton Style -->
+        <Style x:Key="SidebarNavBtn" TargetType="RadioButton">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#64748B"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="0,2"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="bdr" Background="{TemplateBinding Background}" CornerRadius="8" Padding="12,10" Margin="8,1">
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#F1F5F9"/>
+                                <Setter Property="Foreground" Value="#0F172A"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="bdr" Property="Background" Value="#EFF6FF"/>
+                                <Setter Property="Foreground" Value="#2563EB"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Fix WPF DataGrid Harsh Blue Selection Trap -->
+        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightBrushKey}" Color="#EFF6FF"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.HighlightTextBrushKey}" Color="#0F172A"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightBrushKey}" Color="#F8FAFC"/>
+        <SolidColorBrush x:Key="{x:Static SystemColors.InactiveSelectionHighlightTextBrushKey}" Color="#0F172A"/>
+
+        <!-- Modern DataGrid Row Style with soft hover and soft selection -->
+        <Style x:Key="ModernDataGridRow" TargetType="DataGridRow">
+            <Setter Property="Background" Value="#FFFFFF"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="BorderThickness" Value="0,0,0,1"/>
+            <Setter Property="BorderBrush" Value="#F1F5F9"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#F8FAFC"/>
+                </Trigger>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="#EFF6FF"/>
+                    <Setter Property="Foreground" Value="#0F172A"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Modern DataGrid Cell Style - Zero unwanted blue border/background -->
+        <Style x:Key="ModernDataGridCell" TargetType="DataGridCell">
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Style.Triggers>
+                <Trigger Property="IsSelected" Value="True">
+                    <Setter Property="Background" Value="Transparent"/>
+                    <Setter Property="Foreground" Value="#0F172A"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
     </Window.Resources>
 
-    <!-- Master Layout: Top Header + Metric Cards + Toolbar + DataGrid (with Empty-State) + Footer -->
+    <!-- Master Layout: Left Sidebar + Right Content Area -->
     <Grid>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/> <!-- 0. Header Bar -->
-            <RowDefinition Height="Auto"/> <!-- 1. Metric Stats Cards -->
-            <RowDefinition Height="Auto"/> <!-- 2. Batch Toolbar -->
-            <RowDefinition Height="*"/>    <!-- 3. Devices DataGrid / Empty State -->
-            <RowDefinition Height="Auto"/> <!-- 4. Footer Summary -->
-        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/> <!-- Left Sidebar Menu -->
+            <ColumnDefinition Width="*"/>   <!-- Main Dynamic Content -->
+        </Grid.ColumnDefinitions>
 
-        <!-- 0. Header Bar -->
-        <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="20,11">
+        <!-- ═════════════════════════════════════════════════════════════════════ -->
+        <!-- LEFT SIDEBAR MENU (Menu Trái + Phân Hệ)                              -->
+        <!-- ═════════════════════════════════════════════════════════════════════ -->
+        <Border Grid.Column="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,0,1,0">
             <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/> <!-- App Brand -->
+                    <RowDefinition Height="*"/>    <!-- Navigation Items -->
+                    <RowDefinition Height="Auto"/> <!-- Bottom Status -->
+                </Grid.RowDefinitions>
 
-                <!-- Left: App Brand & Subtitle with Clean Vector Icon -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Width="36" Height="36" CornerRadius="8" Background="#EFF6FF" BorderBrush="#DBEAFE" BorderThickness="1" Margin="0,0,12,0">
-                        <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="18" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                    </Border>
-                    <StackPanel VerticalAlignment="Center">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <TextBlock Text="AndroidSyncControl" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
-                            <Border Background="#EFF6FF" BorderBrush="#DBEAFE" BorderThickness="1" CornerRadius="10" Padding="8,2" Margin="10,0,0,0">
-                                <TextBlock Text="Plus" FontSize="10" FontWeight="Bold" Foreground="#2563EB"/>
-                            </Border>
+                <!-- Brand Header -->
+                <Border Grid.Row="0" Padding="18,16" BorderBrush="#F1F5F9" BorderThickness="0,0,0,1">
+                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                        <Border Width="38" Height="38" CornerRadius="10" Background="#EFF6FF" BorderBrush="#DBEAFE" BorderThickness="1" Margin="0,0,10,0">
+                            <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="19" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <StackPanel VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="SyncControl" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
+                                <Border Background="#EFF6FF" BorderBrush="#DBEAFE" BorderThickness="1" CornerRadius="8" Padding="6,1" Margin="6,0,0,0">
+                                    <TextBlock Text="Pro" FontSize="9.5" FontWeight="Bold" Foreground="#2563EB"/>
+                                </Border>
+                            </StackPanel>
+                            <TextBlock Text="Android Multi-Device" FontSize="11" Foreground="#64748B" Margin="0,2,0,0"/>
                         </StackPanel>
-                        <TextBlock Text="Quản lý tập trung thiết bị Android" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,0"/>
                     </StackPanel>
-                </StackPanel>
-
-                <!-- Right: ADB Daemon Status & Quick Actions -->
-                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Border Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="16" Padding="12,5" Margin="0,0,10,0">
-                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                            <Ellipse x:Name="dotAdbStatus" Width="8" Height="8" Fill="#10B981" Margin="0,0,6,0"/>
-                            <TextBlock x:Name="txtAdbStatus" Text="ADB Daemon: Sẵn sàng (Port 5037)" FontSize="12" FontWeight="Medium" Foreground="#334155"/>
-                        </StackPanel>
-                    </Border>
-
-
-                    <Button x:Name="btnHeaderBypassAll" Style="{StaticResource BtnOrange}" Click="btnBatchBypass_Click" ToolTip="Chạy quy trình Bypass trên toàn bộ máy đã chọn">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#FFFFFF"/>
-                            <TextBlock Text="Bypass Tất Cả"/>
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
-            </Grid>
-        </Border>
-
-        <!-- 1. Metric Stats Ribbon -->
-        <Border Grid.Row="1" Background="#F8FAFC" Padding="20,12,20,6">
-            <UniformGrid Columns="4">
-                <!-- Card 1: Total Devices -->
-                <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="0,0,8,0">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="TỔNG THIẾT BỊ" FontSize="10.5" FontWeight="Bold" Foreground="#64748B"/>
-                            <TextBlock x:Name="txtStatTotalDevices" Text="0" FontSize="22" FontWeight="Bold" Foreground="#0F172A" Margin="0,2,0,0"/>
-                        </StackPanel>
-                        <Border Grid.Column="1" Width="36" Height="36" CornerRadius="18" Background="#EFF6FF" VerticalAlignment="Center">
-                            <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </Grid>
                 </Border>
 
-                <!-- Card 2: Ready Devices -->
-                <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="4,0,4,0">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="SẴN SÀNG" FontSize="10.5" FontWeight="Bold" Foreground="#64748B"/>
-                            <TextBlock x:Name="txtStatReadyDevices" Text="0" FontSize="22" FontWeight="Bold" Foreground="#10B981" Margin="0,2,0,0"/>
-                        </StackPanel>
-                        <Border Grid.Column="1" Width="36" Height="36" CornerRadius="18" Background="#ECFDF5" VerticalAlignment="Center">
-                            <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#10B981" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </Grid>
-                </Border>
+                <!-- Navigation Menu Sections -->
+                <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" Margin="0,10,0,0">
+                    <StackPanel>
+                        <!-- Category 1: Điều Khiển & Quản Trị -->
+                        <TextBlock Text="ĐIỀU KHIỂN &amp; QUẢN TRỊ" FontSize="10.5" FontWeight="Bold" Foreground="#94A3B8" Margin="18,10,0,6"/>
 
-                <!-- Card 3: 4G Cellular Devices -->
-                <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="4,0,4,0">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="MẠNG 4G DI ĐỘNG" FontSize="10.5" FontWeight="Bold" Foreground="#64748B"/>
-                            <TextBlock x:Name="txtStatMobileIpDevices" Text="0" FontSize="22" FontWeight="Bold" Foreground="#2563EB" Margin="0,2,0,0"/>
-                        </StackPanel>
-                        <Border Grid.Column="1" Width="36" Height="36" CornerRadius="18" Background="#EFF6FF" VerticalAlignment="Center">
-                            <TextBlock Text="&#xEC3B;" FontFamily="Segoe MDL2 Assets" FontSize="15" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </Grid>
-                </Border>
+                        <!-- Item 1: Thiết Bị -->
+                        <RadioButton x:Name="rbNavDevices" Style="{StaticResource SidebarNavBtn}" IsChecked="True" Checked="NavTab_Changed">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Thiết Bị" FontSize="13" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Quản lý &amp; điều khiển đơn" FontSize="10.5" Foreground="#94A3B8"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </RadioButton>
 
-                <!-- Card 4: Bypass Ready -->
-                <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="16,10" Margin="8,0,0,0">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="Auto"/>
-                        </Grid.ColumnDefinitions>
-                        <StackPanel Grid.Column="0">
-                            <TextBlock Text="CƠ CHẾ BYPASS" FontSize="10.5" FontWeight="Bold" Foreground="#64748B"/>
-                            <TextBlock Text="Universal No-Root" FontSize="16" FontWeight="Bold" Foreground="#EE4D2D" Margin="0,4,0,0"/>
-                        </StackPanel>
-                        <Border Grid.Column="1" Width="36" Height="36" CornerRadius="18" Background="#FFF7ED" VerticalAlignment="Center">
-                            <TextBlock Text="&#xEA18;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#EE4D2D" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </Grid>
-                </Border>
-            </UniformGrid>
-        </Border>
+                        <!-- Item 2: Quản Lý Proxy (CORE) -->
+                        <RadioButton x:Name="rbNavProxies" Style="{StaticResource SidebarNavBtn}" Checked="NavTab_Changed">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Quản Lý Proxy" FontSize="13" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Local Gateway &amp; IP Pool" FontSize="10.5" Foreground="#94A3B8"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </RadioButton>
 
-        <!-- 2. Action & Filter Toolbar -->
-        <Border Grid.Row="2" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Margin="20,6,20,10" Padding="12,8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
+                        <!-- Item 3: Điều Khiển Đồng Bộ -->
+                        <RadioButton x:Name="rbNavSync" Style="{StaticResource SidebarNavBtn}" Checked="NavTab_Changed">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE8AB;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Đồng Bộ Thao Tác" FontSize="13" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Multi-Device Sync Hub" FontSize="10.5" Foreground="#94A3B8"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </RadioButton>
 
-                <!-- Batch Action Buttons -->
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <!-- Checkbox with Count Badge -->
-                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,14,0">
-                        <CheckBox x:Name="chkSelectAll" Content="Chọn tất cả" Checked="chkSelectAll_Checked" Unchecked="chkSelectAll_Unchecked" 
-                                  IsChecked="True" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#1E293B"/>
-                        <Border Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Padding="7,2" Margin="8,0,0,0" VerticalAlignment="Center">
-                            <TextBlock x:Name="txtSelectedCountBadge" Text="0/0 máy" FontSize="11" FontWeight="Medium" Foreground="#64748B"/>
-                        </Border>
+                        <!-- Category 2: Cấu Hình & Hệ Thống -->
+                        <TextBlock Text="CẤU HÌNH &amp; HỆ THỐNG" FontSize="10.5" FontWeight="Bold" Foreground="#94A3B8" Margin="18,18,0,6"/>
+
+                        <!-- Item 4: Cài Đặt -->
+                        <RadioButton x:Name="rbNavSettings" Style="{StaticResource SidebarNavBtn}" Checked="NavTab_Changed">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Cài Đặt" FontSize="13" FontWeight="SemiBold"/>
+                                    <TextBlock Text="ADB &amp; Port Gateway" FontSize="10.5" Foreground="#94A3B8"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </RadioButton>
                     </StackPanel>
+                </ScrollViewer>
 
-                    <Border Width="1" Background="#E2E8F0" Margin="0,3,12,3"/>
-
-                    <!-- 1. Hero Action: Bypass All Selected -->
-                    <Button x:Name="btnBatchBypass" Style="{StaticResource BtnOrange}" Click="btnBatchBypass_Click" Margin="0,0,6,0" Padding="12,0" Height="32">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" Foreground="#FFFFFF" VerticalAlignment="Center"/>
-                            <TextBlock Text="Bypass Đã Chọn" FontWeight="SemiBold"/>
-                        </StackPanel>
-                    </Button>
-
-                    <!-- 2. Rotate IP 4G -->
-                    <Button x:Name="btnBatchRotateIp" Style="{StaticResource BtnOutline}" Click="btnBatchRotateIp_Click" Margin="0,0,6,0" Padding="11,0" Height="32">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE709;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" Foreground="#2563EB" VerticalAlignment="Center"/>
-                            <TextBlock Text="Xoay IP 4G" FontWeight="Medium"/>
-                        </StackPanel>
-                    </Button>
-
-                    <!-- 3. Open Shopee -->
-                    <Button x:Name="btnBatchOpenShopee" Style="{StaticResource BtnOutline}" Click="btnBatchOpenShopee_Click" Margin="0,0,6,0" Padding="11,0" Height="32">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" Foreground="#EE4D2D" VerticalAlignment="Center"/>
-                            <TextBlock Text="Mở Shopee" FontWeight="Medium"/>
-                        </StackPanel>
-                    </Button>
-
-                    <!-- 4. Clear Cache -->
-                    <Button x:Name="btnBatchClearShopee" Style="{StaticResource BtnOutline}" Click="btnBatchClearShopee_Click" Margin="0,0,6,0" Padding="11,0" Height="32" ToolTip="Dọn sạch cache và dữ liệu app Shopee">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" Foreground="#E11D48" VerticalAlignment="Center"/>
-                            <TextBlock Text="Xóa Cache" FontWeight="Medium"/>
-                        </StackPanel>
-                    </Button>
-
-                    <!-- 5. Install APK -->
-                    <Button x:Name="btnBatchInstallApk" Style="{StaticResource BtnOutline}" Click="btnBatchInstallApk_Click" Padding="11,0" Height="32" ToolTip="Cài đặt tệp APK lên toàn bộ thiết bị đã chọn">
-                        <StackPanel Orientation="Horizontal">
-                            <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" Foreground="#475569" VerticalAlignment="Center"/>
-                            <TextBlock Text="Cài APK" FontWeight="Medium"/>
-                        </StackPanel>
-                    </Button>
-                </StackPanel>
-
-                <!-- Right: Search filter box with embedded icon -->
-                <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Height="32" Width="210" Padding="8,0">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="Auto"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,6,0"/>
-                        <TextBox Grid.Column="1" x:Name="txtSearchFilter" TextChanged="txtSearchFilter_TextChanged" 
-                                 BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" FontSize="12" Foreground="#0F172A"
-                                 ToolTip="Nhập tên máy, serial hoặc địa chỉ IP để lọc..."/>
-                    </Grid>
+                <!-- Bottom Status in Sidebar -->
+                <Border Grid.Row="2" Padding="14,12" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0">
+                    <StackPanel>
+                        <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="10,6" Margin="0,0,0,6">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse x:Name="dotAdbStatus" Width="8" Height="8" Fill="#10B981" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="txtAdbStatus" Text="ADB: Sẵn sàng (5037)" FontSize="11" FontWeight="Medium" Foreground="#334155"/>
+                            </StackPanel>
+                        </Border>
+                        <TextBlock Text="v1.2.0 Universal Pro" FontSize="10.5" Foreground="#94A3B8" HorizontalAlignment="Center"/>
+                    </StackPanel>
                 </Border>
             </Grid>
         </Border>
 
-        <!-- 3. Devices Container: DataGrid + Basic Empty State -->
-        <Border Grid.Row="3" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Margin="20,0,20,10">
-            <Grid>
-                <!-- 3A. Active Devices DataGrid Table -->
-                <DataGrid x:Name="dgDevices" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
-                          HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F1F5F9"
-                          Background="#FFFFFF" RowBackground="#FFFFFF" AlternatingRowBackground="#F8FAFC"
-                          BorderThickness="0" Foreground="#0F172A" FontSize="12.5" SelectionMode="Single"
-                          ColumnHeaderHeight="40" RowHeight="50">
-                    
-                    <DataGrid.ColumnHeaderStyle>
-                        <Style TargetType="DataGridColumnHeader">
-                            <Setter Property="Background" Value="#F8FAFC"/>
-                            <Setter Property="Foreground" Value="#475569"/>
-                            <Setter Property="FontWeight" Value="SemiBold"/>
-                            <Setter Property="FontSize" Value="11.5"/>
-                            <Setter Property="Padding" Value="12,0"/>
-                            <Setter Property="BorderThickness" Value="0,0,1,1"/>
-                            <Setter Property="BorderBrush" Value="#E2E8F0"/>
-                        </Style>
-                    </DataGrid.ColumnHeaderStyle>
+        <!-- ═════════════════════════════════════════════════════════════════════ -->
+        <!-- RIGHT CONTENT AREA                                                  -->
+        <!-- ═════════════════════════════════════════════════════════════════════ -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/> <!-- 0. Header Bar -->
+                <RowDefinition Height="Auto"/> <!-- 1. Metric Stats Cards Ribbon (5 Cards) -->
+                <RowDefinition Height="*"/>    <!-- 2. Dynamic Views Switcher -->
+                <RowDefinition Height="Auto"/> <!-- 3. Mini Log & Footer Bar -->
+            </Grid.RowDefinitions>
 
-                    <!-- Context Menu for Right Click Actions on DataGrid -->
-                    <DataGrid.ContextMenu>
-                        <ContextMenu>
-                            <MenuItem Header="Mở Điều Khiển Màn Hình" Click="mnuRowOpenControl_Click" FontWeight="Bold"/>
-                            <MenuItem Header="Chạy Shopee Bypass" Click="mnuRowQuickBypass_Click"/>
-                            <MenuItem Header="Xoay IP 4G (Airplane Mode)" Click="mnuRowRotateIp_Click"/>
-                            <MenuItem Header="Mở Ứng Dụng Shopee" Click="mnuRowOpenShopee_Click"/>
-                            <MenuItem Header="Xóa Dữ Liệu / Cache Shopee" Click="mnuRowClearCache_Click"/>
-                            <Separator/>
-                            <MenuItem Header="Cài Đặt File APK..." Click="mnuRowInstallApk_Click"/>
-                            <MenuItem Header="Khởi Động Lại Điện Thoại" Click="mnuRowReboot_Click"/>
-                        </ContextMenu>
-                    </DataGrid.ContextMenu>
+            <!-- 0. Top Header Bar -->
+            <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="20,12">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
 
-                    <DataGrid.Columns>
-                        <!-- 1. Checkbox Column -->
-                        <DataGridTemplateColumn Width="45">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" 
-                                              HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+                    <!-- Title & Subtitle based on active view -->
+                    <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                        <TextBlock x:Name="txtPageTitle" Text="Quản Lý Thiết Bị Android" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
+                        <TextBlock x:Name="txtPageSubtitle" Text="Danh sách thiết bị kết nối, điều khiển đơn lẻ và thực thi tự động hóa hàng loạt" FontSize="11.5" Foreground="#64748B" Margin="0,2,0,0"/>
+                    </StackPanel>
 
-                        <!-- 2. Model Column with Phone Icon -->
-                        <DataGridTemplateColumn Header="Tên Thiết Bị / Model" Width="1.7*" MinWidth="150">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
-                                        <Border Width="28" Height="28" Background="#EFF6FF" CornerRadius="6" Margin="0,0,8,0">
-                                            <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                                        </Border>
-                                        <StackPanel VerticalAlignment="Center">
-                                            <TextBlock Text="{Binding Model}" FontWeight="SemiBold" FontSize="12.5" Foreground="#0F172A" TextTrimming="CharacterEllipsis"/>
-                                            <TextBlock Text="Android System" FontSize="10.5" Foreground="#94A3B8"/>
-                                        </StackPanel>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
+                    <!-- Header Quick Actions -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="btnHeaderTakeover" Style="{StaticResource BtnPrimary}" Click="btnHeaderTakeover_Click" Margin="0,0,8,0" Padding="14,0" Height="32" ToolTip="1-Click Chiếm Quyền &amp; Mở Màn Hình Điều Khiển">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚡" FontSize="13" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#FFFFFF"/>
+                                <TextBlock Text="Chiếm Quyền (1-Click)" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Button>
 
-                        <!-- 3. Serial Column -->
-                        <DataGridTextColumn Header="Mã Serial ADB" Binding="{Binding Serial}" Width="1.3*" MinWidth="120" FontFamily="Consolas" FontSize="12" Foreground="#475569"/>
-
-                        <!-- 4. Network & IP Column -->
-                        <DataGridTemplateColumn Header="Kết Nối &amp; IP Mạng" Width="1.3*" MinWidth="120">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel VerticalAlignment="Center" Margin="8,0">
-                                        <TextBlock Text="{Binding NetworkType}" FontWeight="SemiBold" FontSize="11.5" Foreground="#2563EB"/>
-                                        <TextBlock Text="{Binding IpAddress}" FontFamily="Consolas" FontSize="11" Foreground="#64748B"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-
-                        <!-- 5. Status Column with Pill -->
-                        <DataGridTemplateColumn Header="Trạng Thái Hoạt Động" Width="1.6*" MinWidth="140">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="8,0">
-                                        <Ellipse Width="7" Height="7" Fill="{Binding StatusColor}" Margin="0,0,7,0" VerticalAlignment="Center"/>
-                                        <TextBlock Text="{Binding Status}" FontSize="12" FontWeight="Medium" Foreground="#1E293B" TextTrimming="CharacterEllipsis"/>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-
-                        <!-- 6. Progress Column -->
-                        <DataGridTemplateColumn Header="Tiến Trình" Width="95">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <ProgressBar Value="{Binding Progress}" Maximum="100" Height="6" VerticalAlignment="Center" 
-                                                 Foreground="#10B981" Background="#E2E8F0" BorderThickness="0" Margin="6,0"/>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-
-                        <!-- 7. Action Column: Open Control Window + Quick Bypass -->
-                        <DataGridTemplateColumn Header="Thao Tác Điều Khiển" Width="200">
-                            <DataGridTemplateColumn.CellTemplate>
-                                <DataTemplate>
-                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
-                                        <!-- Primary: Open Control Window -->
-                                        <Button Click="btnRowOpenControl_Click" Tag="{Binding Serial}" Style="{StaticResource BtnPrimary}" 
-                                                Height="28" Padding="9,0" Margin="0,0,6,0" ToolTip="Mở cửa sổ điều khiển màn hình &amp; thanh công cụ">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,5,0" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Mở Màn Hình" FontSize="11" FontWeight="Bold"/>
-                                            </StackPanel>
-                                        </Button>
-
-                                        <!-- Secondary: Quick Bypass -->
-                                        <Button Click="btnRowQuickBypass_Click" Tag="{Binding Serial}" Style="{StaticResource BtnOutline}" 
-                                                Height="28" Padding="8,0" ToolTip="Chạy nhanh Shopee Bypass cho máy này">
-                                            <StackPanel Orientation="Horizontal">
-                                                <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="10" Margin="0,0,4,0" Foreground="#EE4D2D" VerticalAlignment="Center"/>
-                                                <TextBlock Text="Bypass" FontSize="11" Foreground="#EE4D2D" FontWeight="SemiBold"/>
-                                            </StackPanel>
-                                        </Button>
-                                    </StackPanel>
-                                </DataTemplate>
-                            </DataGridTemplateColumn.CellTemplate>
-                        </DataGridTemplateColumn>
-                    </DataGrid.Columns>
-                </DataGrid>
-
-                <!-- 3B. Clean Basic Empty State (Completely static, no spinning radar/arcs) -->
-                <Grid x:Name="panelEmptyState" Background="#FFFFFF" Visibility="Collapsed">
-                    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30">
-                        <!-- Static Subtle Device Icon -->
-                        <Border Width="48" Height="48" CornerRadius="24" Background="#F1F5F9" HorizontalAlignment="Center" Margin="0,0,0,12">
-                            <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        
-                        <TextBlock Text="Chưa có thiết bị nào kết nối" FontSize="14" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Center" Margin="0,0,0,4"/>
-                        <TextBlock Text="Vui lòng cắm cáp USB và bật chế độ 'Gỡ lỗi USB' trên điện thoại" 
-                                   FontSize="12" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,0,0,16"/>
-                        
-                        <Button Style="{StaticResource BtnOutline}" Click="btnRefresh_Click" Padding="14,0" Height="32" HorizontalAlignment="Center">
+                        <Button x:Name="btnHeaderRefresh" Style="{StaticResource BtnOutline}" Click="btnRefresh_Click" Margin="0,0,8,0" Padding="12,0" Height="32">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#2563EB"/>
-                                <TextBlock Text="Quét Lại Thiết Bị" FontSize="12" FontWeight="SemiBold"/>
+                                <TextBlock Text="Làm Mới"/>
+                            </StackPanel>
+                        </Button>
+
+                        <Button x:Name="btnHeaderBypassAll" Style="{StaticResource BtnOrange}" Click="btnBatchBypass_Click" Padding="12,0" Height="32" ToolTip="Chạy quy trình Bypass Shopee trên toàn bộ máy đã chọn">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#FFFFFF"/>
+                                <TextBlock Text="Bypass Tất Cả"/>
                             </StackPanel>
                         </Button>
                     </StackPanel>
                 </Grid>
-            </Grid>
-        </Border>
+            </Border>
 
-        <!-- 4. Clean Footer Bar -->
-        <Border Grid.Row="4" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="20,8">
-            <Grid>
-                <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="*"/>
-                    <ColumnDefinition Width="Auto"/>
-                </Grid.ColumnDefinitions>
-                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
-                    <Ellipse Width="7" Height="7" Fill="#10B981" Margin="0,0,8,0" VerticalAlignment="Center"/>
-                    <TextBlock x:Name="txtFooterSummary" Text="Sẵn sàng" FontSize="12" Foreground="#64748B" VerticalAlignment="Center"/>
-                </StackPanel>
-                <TextBlock x:Name="txtVersion" Grid.Column="1" Text="v1.0.0" FontSize="11.5" Foreground="#94A3B8" VerticalAlignment="Center"/>
+            <!-- 1. Metric Stats Cards Ribbon (5 Cards) -->
+            <Border Grid.Row="1" Background="#F8FAFC" Padding="20,12,20,6">
+                <UniformGrid Columns="5">
+                    <!-- Card 1: Total Devices -->
+                    <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,6,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="TỔNG THIẾT BỊ" FontSize="10" FontWeight="Bold" Foreground="#64748B"/>
+                                <TextBlock x:Name="txtStatTotalDevices" Text="0" FontSize="20" FontWeight="Bold" Foreground="#0F172A" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="16" Background="#EFF6FF" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Card 2: Ready Devices -->
+                    <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="3,0,3,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="SẴN SÀNG" FontSize="10" FontWeight="Bold" Foreground="#64748B"/>
+                                <TextBlock x:Name="txtStatReadyDevices" Text="0" FontSize="20" FontWeight="Bold" Foreground="#10B981" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="16" Background="#ECFDF5" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#10B981" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Card 3: 4G Cellular Devices -->
+                    <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="3,0,3,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="MẠNG 4G DI ĐỘNG" FontSize="10" FontWeight="Bold" Foreground="#64748B"/>
+                                <TextBlock x:Name="txtStatMobileIpDevices" Text="0" FontSize="20" FontWeight="Bold" Foreground="#2563EB" Margin="0,2,0,0"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="16" Background="#EFF6FF" VerticalAlignment="Center">
+                                <TextBlock Text="&#xEC3B;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Card 4: Proxy Gateway Status -->
+                    <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="3,0,3,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="LOCAL GATEWAY" FontSize="10" FontWeight="Bold" Foreground="#64748B"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,2,0,0">
+                                    <TextBlock x:Name="txtStatGatewayPorts" Text="0 Chạy" FontSize="17" FontWeight="Bold" Foreground="#8B5CF6"/>
+                                    <TextBlock x:Name="txtStatProxyDieWarning" Text=" • 0 Die" FontSize="12" FontWeight="SemiBold" Foreground="#EF4444" VerticalAlignment="Bottom" Margin="4,0,0,2"/>
+                                </StackPanel>
+                            </StackPanel>
+                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="16" Background="#F5F3FF" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#8B5CF6" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Card 5: Bypass Engine -->
+                    <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="6,0,0,0">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel Grid.Column="0">
+                                <TextBlock Text="CƠ CHẾ BYPASS" FontSize="10" FontWeight="Bold" Foreground="#64748B"/>
+                                <TextBlock Text="Universal No-Root" FontSize="14.5" FontWeight="Bold" Foreground="#EE4D2D" Margin="0,3,0,0"/>
+                            </StackPanel>
+                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="16" Background="#FFF7ED" VerticalAlignment="Center">
+                                <TextBlock Text="&#xEA18;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#EE4D2D" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                </UniformGrid>
+            </Border>
+
+            <!-- 2. Dynamic Views Switcher Container -->
+            <Grid Grid.Row="2">
+
+                <!-- ═════════════════════════════════════════════════════════════ -->
+                <!-- VIEW 1: THIẾT BỊ (DEVICES MANAGEMENT VIEW)                    -->
+                <!-- ═════════════════════════════════════════════════════════════ -->
+                <Grid x:Name="panelDevicesView" Visibility="Visible">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/> <!-- Batch Toolbar -->
+                        <RowDefinition Height="*"/>    <!-- DataGrid & Empty State -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Batch Actions Toolbar -->
+                    <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Margin="20,6,20,10" Padding="12,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <!-- Checkbox with count badge -->
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                                    <CheckBox x:Name="chkSelectAll" Content="Chọn tất cả" Checked="chkSelectAll_Checked" Unchecked="chkSelectAll_Unchecked" 
+                                              IsChecked="True" VerticalAlignment="Center" FontWeight="SemiBold" Foreground="#1E293B"/>
+                                    <Border Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="10" Padding="7,2" Margin="8,0,0,0" VerticalAlignment="Center">
+                                        <TextBlock x:Name="txtSelectedCountBadge" Text="0/0 máy" FontSize="11" FontWeight="Medium" Foreground="#64748B"/>
+                                    </Border>
+                                </StackPanel>
+
+                                <Border Width="1" Background="#E2E8F0" Margin="0,3,10,3"/>
+
+                                <!-- Batch Bypass -->
+                                <Button x:Name="btnBatchBypass" Style="{StaticResource BtnOrange}" Click="btnBatchBypass_Click" Margin="0,0,6,0" Padding="11,0" Height="32">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#FFFFFF" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Bypass Đã Chọn" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- Rotate IP 4G -->
+                                <Button x:Name="btnBatchRotateIp" Style="{StaticResource BtnOutline}" Click="btnBatchRotateIp_Click" Margin="0,0,6,0" Padding="10,0" Height="32">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE709;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#2563EB" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Xoay IP 4G"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- Open Shopee -->
+                                <Button x:Name="btnBatchOpenShopee" Style="{StaticResource BtnOutline}" Click="btnBatchOpenShopee_Click" Margin="0,0,6,0" Padding="10,0" Height="32">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#EE4D2D" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Mở Shopee"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- Clear Cache -->
+                                <Button x:Name="btnBatchClearShopee" Style="{StaticResource BtnOutline}" Click="btnBatchClearShopee_Click" Margin="0,0,6,0" Padding="10,0" Height="32">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#E11D48" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Xóa Cache"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- Install APK -->
+                                <Button x:Name="btnBatchInstallApk" Style="{StaticResource BtnOutline}" Click="btnBatchInstallApk_Click" Margin="0,0,6,0" Padding="10,0" Height="32">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE896;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#475569" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Cài APK"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- Auto-Assign Proxy -->
+                                <Button x:Name="btnBatchAssignProxy" Style="{StaticResource BtnOutline}" Click="btnBatchAssignProxy_Click" Margin="0,0,6,0" Padding="10,0" Height="32" ToolTip="Tự động gán proxy ngon nhất cho các máy đã chọn">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#8B5CF6" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Gán Proxy Nhanh"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- Batch Screenshot -->
+                                <Button x:Name="btnBatchScreenshot" Style="{StaticResource BtnOutline}" Click="btnBatchScreenshot_Click" Margin="0,0,6,0" Padding="10,0" Height="32" ToolTip="Chụp ảnh màn hình toàn bộ máy đã chọn">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE722;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#0D9488" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Chụp Màn Hình"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- Batch Reboot -->
+                                <Button x:Name="btnBatchReboot" Style="{StaticResource BtnOutline}" Click="btnBatchReboot_Click" Padding="10,0" Height="32" ToolTip="Khởi động lại toàn bộ máy đã chọn">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE777;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#DC2626" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Khởi Động Lại"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                            <!-- Right: Search filter box -->
+                            <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Height="32" Width="200" Padding="8,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBox Grid.Column="1" x:Name="txtSearchFilter" TextChanged="txtSearchFilter_TextChanged" 
+                                             BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" FontSize="12" Foreground="#0F172A"
+                                             ToolTip="Lọc theo tên, serial, IP hoặc proxy..."/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Devices DataGrid Table -->
+                    <Border Grid.Row="1" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Margin="20,0,20,10">
+                        <Grid>
+                            <DataGrid x:Name="dgDevices" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                                      HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F1F5F9"
+                                      Background="#FFFFFF" RowBackground="#FFFFFF" AlternatingRowBackground="#F8FAFC"
+                                      BorderThickness="0" Foreground="#0F172A" FontSize="12.5" SelectionMode="Single"
+                                      ColumnHeaderHeight="38" RowHeight="48"
+                                      RowStyle="{StaticResource ModernDataGridRow}"
+                                      CellStyle="{StaticResource ModernDataGridCell}">
+
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#F8FAFC"/>
+                                        <Setter Property="Foreground" Value="#475569"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="FontSize" Value="11.5"/>
+                                        <Setter Property="Padding" Value="10,0"/>
+                                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                        <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+
+                                <!-- Context Menu -->
+                                <DataGrid.ContextMenu>
+                                    <ContextMenu>
+                                        <MenuItem Header="Mở Điều Khiển Màn Hình" Click="mnuRowOpenControl_Click" FontWeight="Bold"/>
+                                        <MenuItem Header="Chạy Shopee Bypass" Click="mnuRowQuickBypass_Click"/>
+                                        <MenuItem Header="Xoay IP 4G (Airplane Mode)" Click="mnuRowRotateIp_Click"/>
+                                        <MenuItem Header="Mở Ứng Dụng Shopee" Click="mnuRowOpenShopee_Click"/>
+                                        <MenuItem Header="Xóa Dữ Liệu / Cache Shopee" Click="mnuRowClearCache_Click"/>
+                                        <Separator/>
+                                        <MenuItem Header="Gán Proxy Tự Động (Ngon Nhất)" Click="mnuRowAssignBestProxy_Click"/>
+                                        <MenuItem Header="Chọn Proxy Cụ Thể..." Click="mnuRowSelectProxy_Click"/>
+                                        <MenuItem Header="Hủy Gán Proxy" Click="mnuRowUnassignProxy_Click"/>
+                                        <Separator/>
+                                        <MenuItem Header="Chụp Ảnh Màn Hình" Click="mnuRowScreenshot_Click"/>
+                                        <MenuItem Header="Cài Đặt File APK..." Click="mnuRowInstallApk_Click"/>
+                                        <MenuItem Header="Khởi Động Lại Điện Thoại" Click="mnuRowReboot_Click"/>
+                                    </ContextMenu>
+                                </DataGrid.ContextMenu>
+
+                                <DataGrid.Columns>
+                                    <!-- 1. Checkbox -->
+                                    <DataGridTemplateColumn Width="42">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" 
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 2. Model -->
+                                    <DataGridTemplateColumn Header="Tên Thiết Bị / Model" Width="1.5*" MinWidth="130">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
+                                                    <Border Width="26" Height="26" Background="#EFF6FF" CornerRadius="6" Margin="0,0,8,0">
+                                                        <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                    </Border>
+                                                    <TextBlock Text="{Binding Model}" FontWeight="SemiBold" FontSize="12.5" Foreground="#0F172A" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 3. Serial -->
+                                    <DataGridTemplateColumn Header="Mã Serial ADB" Width="1.2*" MinWidth="110">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Serial}" FontFamily="Consolas" FontSize="12" Foreground="#475569" VerticalAlignment="Center" Margin="6,0"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 4. Android Version (NEW) -->
+                                    <DataGridTemplateColumn Header="HĐH Android" Width="95">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#F1F5F9" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0">
+                                                    <TextBlock Text="{Binding AndroidVersion}" FontSize="11" FontWeight="Medium" Foreground="#334155"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 5. IP & Network -->
+                                    <DataGridTemplateColumn Header="Kết Nối &amp; IP" Width="1.3*" MinWidth="110">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel VerticalAlignment="Center" Margin="6,0">
+                                                    <TextBlock Text="{Binding NetworkType}" FontWeight="SemiBold" FontSize="11.5" Foreground="#2563EB"/>
+                                                    <TextBlock Text="{Binding IpAddress}" FontFamily="Consolas" FontSize="11" Foreground="#64748B"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 6. Assigned Proxy (NEW) -->
+                                    <DataGridTemplateColumn Header="Proxy Đang Gán" Width="1.4*" MinWidth="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
+                                                    <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="#8B5CF6" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding AssignedProxy}" FontFamily="Consolas" FontSize="11.5" Foreground="#6D28D9" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 7. Assigned Profile (NEW) -->
+                                    <DataGridTemplateColumn Header="Profile" Width="1.1*" MinWidth="90">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#F3F4F6" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0">
+                                                    <TextBlock Text="{Binding AssignedProfile}" FontSize="11" Foreground="#374151"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 8. Status -->
+                                    <DataGridTemplateColumn Header="Trạng Thái" Width="1.4*" MinWidth="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
+                                                    <Ellipse Width="7" Height="7" Fill="{Binding StatusColor}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Status}" FontSize="12" FontWeight="Medium" Foreground="#1E293B" TextTrimming="CharacterEllipsis"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 9. Actions -->
+                                    <DataGridTemplateColumn Header="Thao Tác" Width="210">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Button Click="btnRowOpenControl_Click" Tag="{Binding Serial}" Style="{StaticResource BtnPrimary}" 
+                                                            Height="28" Padding="8,0" Margin="0,0,4,0" ToolTip="Mở cửa sổ điều khiển màn hình scrcpy">
+                                                        <StackPanel Orientation="Horizontal">
+                                                            <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,4,0" VerticalAlignment="Center"/>
+                                                            <TextBlock Text="Màn Hình" FontSize="11" FontWeight="Bold"/>
+                                                        </StackPanel>
+                                                    </Button>
+
+                                                    <Button Click="btnRowQuickBypass_Click" Tag="{Binding Serial}" Style="{StaticResource BtnOutline}" 
+                                                            Height="28" Padding="8,0" Margin="0,0,4,0" ToolTip="Chạy nhanh Shopee Bypass">
+                                                        <TextBlock Text="Bypass" FontSize="11" Foreground="#EE4D2D" FontWeight="SemiBold"/>
+                                                    </Button>
+
+                                                    <Button Click="btnRowQuickAssignProxy_Click" Tag="{Binding Serial}" Style="{StaticResource BtnOutline}" 
+                                                            Height="28" Padding="6,0" ToolTip="Gán Proxy">
+                                                        <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="#8B5CF6"/>
+                                                    </Button>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <!-- Basic Empty State -->
+                            <Grid x:Name="panelEmptyState" Background="#FFFFFF" Visibility="Collapsed">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30">
+                                    <Border Width="48" Height="48" CornerRadius="24" Background="#F1F5F9" HorizontalAlignment="Center" Margin="0,0,0,12">
+                                        <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Chưa có thiết bị nào kết nối" FontSize="14" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                                    <TextBlock Text="Vui lòng cắm cáp USB và bật chế độ 'Gỡ lỗi USB' trên điện thoại" 
+                                               FontSize="12" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                                    <Button Style="{StaticResource BtnOutline}" Click="btnRefresh_Click" Padding="14,0" Height="32" HorizontalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#2563EB"/>
+                                            <TextBlock Text="Quét Lại Thiết Bị" FontSize="12" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- ═════════════════════════════════════════════════════════════ -->
+                <!-- VIEW 2: QUẢN LÝ PROXY (PROXY & GATEWAY VIEW - CORE SECTION)   -->
+                <!-- ═════════════════════════════════════════════════════════════ -->
+                <Grid x:Name="panelProxyView" Visibility="Collapsed">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/> <!-- Proxy Toolbar (Exact User Request) -->
+                        <RowDefinition Height="*"/>    <!-- Proxy DataGrid & Empty State -->
+                    </Grid.RowDefinitions>
+
+                    <!-- Exact User Toolbar: Làm mới, Thêm Proxy, Chọn tất cả (0/0), Xóa (0), Hủy liên kết (0), Kiểm tra (0) -->
+                    <Border Grid.Row="0" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Margin="20,6,20,10" Padding="12,8">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                                <!-- 1. Làm mới -->
+                                <Button x:Name="btnProxyRefresh" Style="{StaticResource BtnOutline}" Click="btnProxyRefresh_Click" Margin="0,0,6,0" Padding="10,0" Height="32" ToolTip="Làm mới trạng thái proxy &amp; gateway">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,5,0" Foreground="#2563EB" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Làm mới" FontWeight="Medium"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- 2. Thêm Proxy -->
+                                <Button x:Name="btnProxyAdd" Style="{StaticResource BtnPrimary}" Click="btnProxyAdd_Click" Margin="0,0,8,0" Padding="12,0" Height="32" ToolTip="Nhập danh sách proxy dạng text hoặc file">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Thêm Proxy" FontWeight="SemiBold"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Border Width="1" Background="#E2E8F0" Margin="0,3,10,3"/>
+
+                                <!-- 3. Chọn tất cả (0/0) -->
+                                <CheckBox x:Name="chkSelectAllProxies" Content="Chọn tất cả (0/0)" Checked="chkSelectAllProxies_Checked" 
+                                          Unchecked="chkSelectAllProxies_Unchecked" VerticalAlignment="Center" FontWeight="SemiBold" 
+                                          Foreground="#1E293B" Margin="0,0,10,0"/>
+
+                                <!-- 4. Xóa (0) -->
+                                <Button x:Name="btnProxyDeleteSelected" Style="{StaticResource BtnDangerOutline}" Click="btnProxyDeleteSelected_Click" 
+                                        Margin="0,0,6,0" Padding="10,0" Height="32" ToolTip="Xóa các proxy đã tick chọn">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,5,0" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="txtBtnDeleteLabel" Text="Xóa (0)" FontWeight="Medium"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- 5. Hủy liên kết (0) -->
+                                <Button x:Name="btnProxyUnbindSelected" Style="{StaticResource BtnOutline}" Click="btnProxyUnbindSelected_Click" 
+                                        Margin="0,0,6,0" Padding="10,0" Height="32" ToolTip="Hủy liên kết proxy khỏi điện thoại">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE71A;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,5,0" Foreground="#E11D48" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="txtBtnUnbindLabel" Text="Hủy liên kết (0)" FontWeight="Medium"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <!-- 6. Kiểm tra (0) -->
+                                <Button x:Name="btnProxyCheckSelected" Style="{StaticResource BtnOutline}" Click="btnProxyCheckSelected_Click" 
+                                        Margin="0,0,8,0" Padding="11,0" Height="32" ToolTip="Kiểm tra độ trễ và IP ra ngoài của các proxy đã chọn">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE73E;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,5,0" Foreground="#10B981" VerticalAlignment="Center"/>
+                                        <TextBlock x:Name="txtBtnCheckLabel" Text="Kiểm tra (0)" FontWeight="Medium"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Border Width="1" Background="#E2E8F0" Margin="0,3,10,3"/>
+
+                                <!-- Quick Auto-Assign & Restart Gateway -->
+                                <Button x:Name="btnProxyAutoAssign" Style="{StaticResource BtnOutline}" Click="btnProxyAutoAssign_Click" Margin="0,0,6,0" Padding="10,0" Height="32" ToolTip="Tự động gán proxy cho các máy chưa có proxy">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE8B9;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,5,0" Foreground="#8B5CF6" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Gán Tự Động"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="btnProxyRestartGateway" Style="{StaticResource BtnOutline}" Click="btnProxyRestartGateway_Click" Padding="10,0" Height="32" ToolTip="Khởi động lại toàn bộ Local Gateway Ports">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE777;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,5,0" Foreground="#475569" VerticalAlignment="Center"/>
+                                        <TextBlock Text="Khởi Động Gateway"/>
+                                    </StackPanel>
+                                </Button>
+                            </StackPanel>
+
+                            <!-- Right: Proxy Search Filter -->
+                            <Border Grid.Column="2" Background="#FFFFFF" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6" Height="32" Width="180" Padding="8,0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBlock Grid.Column="0" Text="&#xE721;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#94A3B8" VerticalAlignment="Center" Margin="0,0,6,0"/>
+                                    <TextBox Grid.Column="1" x:Name="txtProxySearch" TextChanged="txtProxySearch_TextChanged" 
+                                             BorderThickness="0" Background="Transparent" VerticalContentAlignment="Center" FontSize="12" Foreground="#0F172A"
+                                             ToolTip="Lọc theo IP, Port hoặc Thiết bị..."/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                    </Border>
+
+                    <!-- Proxy DataGrid Table -->
+                    <Border Grid.Row="1" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Margin="20,0,20,10">
+                        <Grid>
+                            <DataGrid x:Name="dgProxies" AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                                      HeadersVisibility="Column" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#F1F5F9"
+                                      Background="#FFFFFF" RowBackground="#FFFFFF" AlternatingRowBackground="#F8FAFC"
+                                      BorderThickness="0" Foreground="#0F172A" FontSize="12.5" SelectionMode="Single"
+                                      ColumnHeaderHeight="38" RowHeight="46"
+                                      RowStyle="{StaticResource ModernDataGridRow}"
+                                      CellStyle="{StaticResource ModernDataGridCell}">
+
+                                <DataGrid.ColumnHeaderStyle>
+                                    <Style TargetType="DataGridColumnHeader">
+                                        <Setter Property="Background" Value="#F8FAFC"/>
+                                        <Setter Property="Foreground" Value="#475569"/>
+                                        <Setter Property="FontWeight" Value="SemiBold"/>
+                                        <Setter Property="FontSize" Value="11.5"/>
+                                        <Setter Property="Padding" Value="10,0"/>
+                                        <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                                        <Setter Property="BorderBrush" Value="#E2E8F0"/>
+                                    </Style>
+                                </DataGrid.ColumnHeaderStyle>
+
+                                <DataGrid.Columns>
+                                    <!-- 1. Checkbox -->
+                                    <DataGridTemplateColumn Width="42">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsSelected, UpdateSourceTrigger=PropertyChanged}" 
+                                                          HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 2. Address (Host:Port) -->
+                                    <DataGridTemplateColumn Header="Địa Chỉ Proxy (Host:Port)" Width="1.8*" MinWidth="150">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
+                                                    <TextBlock Text="{Binding Host}" FontWeight="SemiBold" FontFamily="Consolas" FontSize="12.5" Foreground="#0F172A"/>
+                                                    <TextBlock Text=":" Foreground="#94A3B8"/>
+                                                    <TextBlock Text="{Binding Port}" FontWeight="Bold" FontFamily="Consolas" FontSize="12.5" Foreground="#2563EB"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 3. Auth Creds -->
+                                    <DataGridTemplateColumn Header="Xác Thực" Width="1.2*" MinWidth="100">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding Username, TargetNullValue='Không có'}" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center" Margin="6,0"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 4. Protocol Type -->
+                                    <DataGridTemplateColumn Header="Loại" Width="80">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#EFF6FF" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0">
+                                                    <TextBlock Text="{Binding Type}" FontSize="10.5" FontWeight="SemiBold" Foreground="#2563EB"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 5. Status Pill -->
+                                    <DataGridTemplateColumn Header="Trạng Thái" Width="110">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="6,0">
+                                                    <Ellipse Width="7" Height="7" Fill="{Binding StatusColor}" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                                    <TextBlock Text="{Binding Status}" FontSize="12" FontWeight="SemiBold" Foreground="#1E293B"/>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 6. Latency ms -->
+                                    <DataGridTemplateColumn Header="Độ Trễ" Width="90">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding LatencyDisplay}" FontSize="12" FontFamily="Consolas" Foreground="#334155" VerticalAlignment="Center" Margin="6,0"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 7. Outgoing IP -->
+                                    <DataGridTemplateColumn Header="IP Ra Ngoài" Width="1.3*" MinWidth="110">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding OutgoingIp, TargetNullValue='---'}" FontFamily="Consolas" FontSize="12" Foreground="#475569" VerticalAlignment="Center" Margin="6,0"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 8. Assigned Device -->
+                                    <DataGridTemplateColumn Header="Thiết Bị Gán" Width="1.4*" MinWidth="120">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <Border Background="#F3F4F6" CornerRadius="4" Padding="6,2" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="6,0">
+                                                    <TextBlock Text="{Binding AssignedDeviceDisplay}" FontSize="11" Foreground="#374151" TextTrimming="CharacterEllipsis"/>
+                                                </Border>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 9. Local Gateway Port -->
+                                    <DataGridTemplateColumn Header="Local Gateway" Width="1.3*" MinWidth="110">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding GatewayDisplay}" FontFamily="Consolas" FontSize="11.5" Foreground="#8B5CF6" FontWeight="SemiBold" VerticalAlignment="Center" Margin="6,0"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+
+                                    <!-- 10. Actions -->
+                                    <DataGridTemplateColumn Header="Thao Tác" Width="160">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                                    <Button Click="btnProxyRowCheck_Click" Tag="{Binding}" Style="{StaticResource BtnOutline}" Height="26" Padding="6,0" Margin="0,0,4,0" ToolTip="Kiểm tra proxy này">
+                                                        <TextBlock Text="Test" FontSize="10.5"/>
+                                                    </Button>
+                                                    <Button Click="btnProxyRowAssign_Click" Tag="{Binding}" Style="{StaticResource BtnOutline}" Height="26" Padding="6,0" Margin="0,0,4,0" ToolTip="Gán vào thiết bị">
+                                                        <TextBlock Text="Gán" FontSize="10.5" Foreground="#2563EB"/>
+                                                    </Button>
+                                                    <Button Click="btnProxyRowUnassign_Click" Tag="{Binding}" Style="{StaticResource BtnOutline}" Height="26" Padding="6,0" Margin="0,0,4,0" ToolTip="Hủy gán khỏi thiết bị">
+                                                        <TextBlock Text="Hủy" FontSize="10.5" Foreground="#E11D48"/>
+                                                    </Button>
+                                                    <Button Click="btnProxyRowDelete_Click" Tag="{Binding}" Style="{StaticResource BtnOutline}" Height="26" Padding="6,0" ToolTip="Xóa proxy này">
+                                                        <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="10" Foreground="#DC2626"/>
+                                                    </Button>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
+                                </DataGrid.Columns>
+                            </DataGrid>
+
+                            <!-- Empty State for Proxies -->
+                            <Grid x:Name="panelProxyEmptyState" Background="#FFFFFF" Visibility="Collapsed">
+                                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="30">
+                                    <Border Width="48" Height="48" CornerRadius="24" Background="#F1F5F9" HorizontalAlignment="Center" Margin="0,0,0,12">
+                                        <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" FontSize="20" Foreground="#94A3B8" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    </Border>
+                                    <TextBlock Text="Danh sách proxy đang trống" FontSize="14" FontWeight="SemiBold" Foreground="#334155" HorizontalAlignment="Center" Margin="0,0,0,4"/>
+                                    <TextBlock Text="Thêm proxy dạng ip:port hoặc ip:port:user:pass để khởi chạy Local Gateway" 
+                                               FontSize="12" Foreground="#94A3B8" HorizontalAlignment="Center" Margin="0,0,0,16"/>
+                                    <Button Style="{StaticResource BtnPrimary}" Click="btnProxyAdd_Click" Padding="14,0" Height="32" HorizontalAlignment="Center">
+                                        <StackPanel Orientation="Horizontal">
+                                            <TextBlock Text="&#xE710;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center"/>
+                                            <TextBlock Text="Thêm Proxy Ngay" FontSize="12" FontWeight="SemiBold"/>
+                                        </StackPanel>
+                                    </Button>
+                                </StackPanel>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <!-- ═════════════════════════════════════════════════════════════ -->
+                <!-- VIEW 3: ĐỒNG BỘ THAO TÁC (MULTI-DEVICE SYNC VIEW)             -->
+                <!-- ═════════════════════════════════════════════════════════════ -->
+                <Grid x:Name="panelSyncView" Visibility="Collapsed">
+                    <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Margin="20,10,20,10" Padding="24">
+                        <StackPanel MaxWidth="600" HorizontalAlignment="Left">
+                            <TextBlock Text="Trung Tâm Điều Khiển Đồng Bộ (Multi-Device Sync)" FontSize="16" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
+                            <TextBlock Text="Sao chép toàn bộ thao tác vuốt, chạm, gõ phím từ thiết bị chủ (Master) sang toàn bộ thiết bị con (Slaves) trong thời gian thực." 
+                                       FontSize="12" Foreground="#64748B" TextWrapping="Wrap" Margin="0,0,0,20"/>
+
+                            <TextBlock Text="Chọn Thiết Bị Chủ (Master):" FontWeight="SemiBold" FontSize="12.5" Foreground="#334155" Margin="0,0,0,6"/>
+                            <ComboBox x:Name="cboMasterDevice" Height="34" Margin="0,0,0,16" DisplayMemberPath="DisplayName"/>
+
+                            <TextBlock Text="Phím Tắt Đồng Bộ Nhanh:" FontWeight="SemiBold" FontSize="12.5" Foreground="#334155" Margin="0,0,0,8"/>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,24">
+                                <Button Content="🏠 Phím Home" Click="btnSyncHome_Click" Style="{StaticResource BtnOutline}" Height="32" Padding="12,0" Margin="0,0,8,0"/>
+                                <Button Content="⬅️ Phím Back" Click="btnSyncBack_Click" Style="{StaticResource BtnOutline}" Height="32" Padding="12,0" Margin="0,0,8,0"/>
+                                <Button Content="📑 Đa Nhiệm (Recent)" Click="btnSyncRecent_Click" Style="{StaticResource BtnOutline}" Height="32" Padding="12,0" Margin="0,0,8,0"/>
+                                <Button Content="⚡ Bật / Tắt Màn Hình" Click="btnSyncPower_Click" Style="{StaticResource BtnOutline}" Height="32" Padding="12,0"/>
+                            </StackPanel>
+
+                            <Border Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="16">
+                                <StackPanel>
+                                    <TextBlock Text="Trạng Thái Phát Đồng Bộ:" FontWeight="SemiBold" Foreground="#334155" Margin="0,0,0,4"/>
+                                    <TextBlock x:Name="txtSyncStatus" Text="Chưa kích hoạt. Hãy chọn thiết bị chủ và bấm bắt đầu." FontSize="12" Foreground="#64748B"/>
+                                </StackPanel>
+                            </Border>
+
+                            <StackPanel Orientation="Horizontal" Margin="0,20,0,0">
+                                <Button x:Name="btnStartSync" Content="▶ Bắt Đầu Đồng Bộ" Click="btnStartSync_Click" Style="{StaticResource BtnPrimary}" Height="36" Padding="16,0" Margin="0,0,10,0"/>
+                                <Button x:Name="btnStopSync" Content="⏹ Dừng Đồng Bộ" Click="btnStopSync_Click" Style="{StaticResource BtnOutline}" Height="36" Padding="16,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
+                <!-- ═════════════════════════════════════════════════════════════ -->
+                <!-- VIEW 4: CÀI ĐẶT HỆ THỐNG (SETTINGS VIEW)                      -->
+                <!-- ═════════════════════════════════════════════════════════════ -->
+                <Grid x:Name="panelSettingsView" Visibility="Collapsed">
+                    <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Margin="20,10,20,10" Padding="24">
+                        <StackPanel MaxWidth="520" HorizontalAlignment="Left">
+                            <TextBlock Text="Cấu Hình Hệ Thống &amp; Cổng Gateway" FontSize="16" FontWeight="Bold" Foreground="#0F172A" Margin="0,0,0,6"/>
+                            <TextBlock Text="Quản lý đường dẫn toolchain ADB, port base cho Local Gateway và chu kỳ tự động" FontSize="12" Foreground="#64748B" Margin="0,0,0,20"/>
+
+                            <!-- ADB Path -->
+                            <TextBlock Text="Đường Dẫn ADB Toolchain (adb.exe):" FontWeight="SemiBold" FontSize="12" Foreground="#334155" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtSettingAdbPath" Height="32" Padding="8,0" VerticalContentAlignment="Center" Background="#F8FAFC" BorderBrush="#CBD5E1" Margin="0,0,0,14"/>
+
+                            <!-- Gateway Base Port -->
+                            <TextBlock Text="Port Base Của Local Gateway (Mỗi máy 1 port, vd: 9000..9100):" FontWeight="SemiBold" FontSize="12" Foreground="#334155" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtSettingGatewayPort" Text="9000" Height="32" Padding="8,0" VerticalContentAlignment="Center" Background="#F8FAFC" BorderBrush="#CBD5E1" Margin="0,0,0,14"/>
+
+                            <!-- Device Scan Interval -->
+                            <TextBlock Text="Chu Kỳ Quét Thiết Bị ADB (Giây):" FontWeight="SemiBold" FontSize="12" Foreground="#334155" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtSettingDevicePoll" Text="3" Height="32" Padding="8,0" VerticalContentAlignment="Center" Background="#F8FAFC" BorderBrush="#CBD5E1" Margin="0,0,0,14"/>
+
+                            <!-- Proxy Health Check Interval -->
+                            <TextBlock Text="Chu Kỳ Kiểm Tra Sức Khỏe Proxy (Phút):" FontWeight="SemiBold" FontSize="12" Foreground="#334155" Margin="0,0,0,4"/>
+                            <TextBox x:Name="txtSettingProxyCheckInterval" Text="5" Height="32" Padding="8,0" VerticalContentAlignment="Center" Background="#F8FAFC" BorderBrush="#CBD5E1" Margin="0,0,0,14"/>
+
+                            <!-- Auto Failover -->
+                            <CheckBox x:Name="chkSettingAutoFailover" Content="Tự động chuyển sang proxy dự phòng (Auto Failover) khi proxy đang dùng bị Die" 
+                                      IsChecked="True" FontWeight="Medium" Foreground="#1E293B" Margin="0,4,0,20"/>
+
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Lưu Cài Đặt" Click="btnSaveSettings_Click" Style="{StaticResource BtnPrimary}" Height="34" Padding="18,0" Margin="0,0,10,0"/>
+                                <Button Content="Khôi Phục Mặc Định" Click="btnResetSettings_Click" Style="{StaticResource BtnOutline}" Height="34" Padding="14,0"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+
             </Grid>
-        </Border>
+
+            <!-- 3. Realtime Mini Log & Footer Bar -->
+            <Border Grid.Row="3" Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="20,7">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                        <TextBlock Text="&#xE756;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="#64748B" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock x:Name="txtFooterSummary" Text="Sẵn sàng • Chưa có thiết bị kết nối" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </StackPanel>
+
+                    <TextBlock x:Name="txtVersion" Grid.Column="1" Text="v1.2.0 • Universal No-Root" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center"/>
+                </Grid>
+            </Border>
+        </Grid>
     </Grid>
 </Window>

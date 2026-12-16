@@ -39,7 +39,9 @@
 	<ItemGroup>
 		<PackageReference Include="SpicyTaco.AutoGrid" Version="1.2.29" />
 		<PackageReference Include="TqkLibrary.Adb.Runtimes" Version="33.0.2.2" />
-		<PackageReference Include="TqkLibrary.AdbDotNet" Version="1.0.0-build2022070800" />
+		<PackageReference Include="TqkLibrary.AdbDotNet" Version="1.0.36" />
+		<PackageReference Include="TqkLibrary.Scrcpy" Version="4.1.6" />
+		<PackageReference Include="TqkLibrary.Scrcpy.Wpf" Version="4.1.6" />
 		<PackageReference Include="TqkLibrary.WpfUi" Version="1.0.0-build2022050602" />
 	</ItemGroup>
 

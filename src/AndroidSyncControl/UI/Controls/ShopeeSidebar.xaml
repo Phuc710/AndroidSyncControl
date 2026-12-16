@@ -243,6 +243,37 @@
                         </StackPanel>
                     </Button>
 
+                    <!-- NEW: Inline device info card (auto-populated on connect) -->
+                    <Border x:Name="cardDeviceInfo" Visibility="Collapsed"
+                            Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1"
+                            CornerRadius="6" Margin="6,2,6,4" Padding="10,8">
+                        <StackPanel>
+                            <TextBlock x:Name="txtCardModel"   FontSize="11.5" FontWeight="SemiBold" Foreground="#1E293B" TextWrapping="Wrap"/>
+                            <TextBlock x:Name="txtCardAndroid" FontSize="10.5" Foreground="#64748B" Margin="0,2,0,0"/>
+                            <TextBlock x:Name="txtCardId"      FontSize="10"   Foreground="#94A3B8" Margin="0,1,0,0" FontFamily="Consolas"/>
+                            <Grid Margin="0,4,0,0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="*"/>
+                                </Grid.ColumnDefinitions>
+                                <!-- Battery pill -->
+                                <Border Grid.Column="0" Background="#ECFDF5" CornerRadius="4" Padding="6,2" Margin="0,0,3,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE83F;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="#10B981" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                        <TextBlock x:Name="txtCardBattery" Text="---" FontSize="11" FontWeight="SemiBold" Foreground="#10B981" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </Border>
+                                <!-- IP pill -->
+                                <Border Grid.Column="1" Background="#EFF6FF" CornerRadius="4" Padding="6,2" Margin="3,0,0,0">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE704;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="#2563EB" VerticalAlignment="Center" Margin="0,0,4,0"/>
+                                        <TextBlock x:Name="txtCardIp" Text="---" FontSize="10" FontWeight="SemiBold" Foreground="#2563EB" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    </StackPanel>
+                                </Border>
+                            </Grid>
+                        </StackPanel>
+                    </Border>
+
                     <Button x:Name="btn_fit_screen" Style="{StaticResource SidebarBtn}" Click="btn_fit_screen_Click" ToolTip="Ctrl+F">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="&#xE740;" FontFamily="Segoe MDL2 Assets" FontSize="13" Width="22" VerticalAlignment="Center" Foreground="#64748B"/>
@@ -364,6 +395,14 @@
 
                     <!-- SECTION: SYSTEM -->
                     <TextBlock Text="{DynamicResource Str.Sec.System}" Style="{StaticResource SectionLabel}"/>
+
+                    <!-- NEW: 1-Click Chiếm Quyền button (runs auto_auth_engine.py) -->
+                    <Button x:Name="btn_takeover" Style="{StaticResource SidebarBtn}" Click="btn_takeover_Click">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="🔑" FontSize="13" Width="22" VerticalAlignment="Center"/>
+                            <TextBlock Text="1-Click Chiếm Quyền" FontWeight="SemiBold" VerticalAlignment="Center" Foreground="#7C3AED"/>
+                        </StackPanel>
+                    </Button>
 
                     <Button x:Name="btn_check_update" Style="{StaticResource SidebarBtn}" HorizontalContentAlignment="Stretch" Click="btn_check_update_Click">
                         <Grid>

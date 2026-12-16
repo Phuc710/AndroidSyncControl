@@ -1,0 +1,7 @@
+{
+  "serial": "R9HR6046KPB",
+  "arch": "arm",
+  "pc_ip": "192.168.1.6",
+  "mitm_port": 8888,
+  "frida_version": "16.5.9"
+}
