@@ -39,7 +39,7 @@ AndroidSyncControl (ROOT_Shopee)/
 │   ├── 03-bypass-mechanism.md
 │   ├── 04-troubleshooting.md
 │   ├── 05-agent-learning-system.md
-│   └── 06-packaging-and-update.md      # Đặc tả quy trình Release & Update
+│   └── 08-packaging-and-update.md      # Đặc tả quy trình Release & Update
 │
 ├── VERSION                             # File SemVer phiên bản (1.0.0)
 ├── config/                             # File cấu hình mẫu
@@ -154,7 +154,7 @@ Toàn bộ hệ thống tuân thủ nghiêm ngặt nguyên tắc **Zero Hardcodi
 
 ## 6. Kiến Trúc Đóng Gói (Release) & Tự Động Cập Nhật (Update)
 
-Chi tiết toàn diện về luồng phát hành và cập nhật được quy định tại [`docs/06-packaging-and-update.md`](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/docs/06-packaging-and-update.md), vận hành dựa trên các nguyên tắc cốt lõi:
+Chi tiết toàn diện về luồng phát hành và cập nhật được quy định tại [`docs/08-packaging-and-update.md`](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/docs/08-packaging-and-update.md), vận hành dựa trên các nguyên tắc cốt lõi:
 
 1. **Bảo Tồn Dữ Liệu 3 Tầng (3-Tier Isolation Invariant)**:
    - `Program Files`: Binary tĩnh chỉ đọc (`.exe`, `.dll`, `Runtime/adb`, `Runtime/scrcpy`).
@@ -167,3 +167,48 @@ Chi tiết toàn diện về luồng phát hành và cập nhật được quy �
    - Tự động sao lưu phiên bản cũ (`.backup-<timestamp>`), giải nén bản mới, chạy `--health-check` xác thực; nếu có sự cố lập tức **tự động Rollback** về phiên bản an toàn trước đó.
 4. **Khởi Động Không Chặn (Non-Blocking Startup)**:
    - UI WPF hiển thị ngay lập tức; việc kiểm tra cập nhật (`UpdateService`) chạy ngầm trong background sau khi app đã nạp xong.
+
+---
+
+## 7. Hạ Tầng Máy Chủ L1 (L1 Host Infrastructure Engineering)
+
+Tầng nền móng **L1** quản lý phần cứng Windows Host, ảo hóa, tài nguyên CPU/RAM/GPU, lưu trữ/snapshot, cổng nội bộ, vòng đời tiến trình, cấu hình nguyên tử và giám sát thích ứng cho môi trường phát triển & QA Android (`AVD_01`).
+
+### 7.1 Danh Sách Module & Đường Dẫn Canonical
+Toàn bộ triển khai nằm tập trung trong `src/AndroidSyncControl/Infrastructure/Host/` (SSOT, không có bản sao V2):
+
+| # | Module | File Canonical | Trách Nhiệm Cốt Lõi |
+|---|---|---|---|
+| L1.1 | Host Hardware Discovery | `Discovery/HostHardwareDiscovery.cs` | Đọc RAM (`GlobalMemoryStatusEx`), CPU topology (`GetLogicalProcessorInformationEx`), GPU 64-bit VRAM (Display Class Registry); tách static cache (5 phút) và dynamic cache (1 giây). |
+| L1.2 | Hypervisor Management | `Virtualization/HypervisorCapabilityService.cs` | Kiểm tra WHPX trực tiếp qua `WinHvPlatform.dll!WHvGetCapability`, BIOS VT-x/AMD-V qua `kernel32!IsProcessorFeaturePresent(21)`, AEHD qua Registry; hỗ trợ `RunProcessAsync` chống deadlock pipe. |
+| L1.3–1.5 | CPU / RAM / GPU Scheduler | `Resources/AdaptiveResourceScheduler.cs` | Lập ngân sách động, memory admission control, host reserve, hysteresis 4%, CPU contention awareness, chọn GPU backend (`host` / `angle_indirect` / `swiftshader_indirect`). |
+| L1.6 | Storage & Snapshot | `Storage/SnapshotIntegrityManager.cs` | Streaming SHA-256 buffer 64 KB, kiểm chứng manifest + artifact (`FastMetadata`/`FullChecksum`), storage admission control theo volume thực tế, dọn dẹp file tạm an toàn. |
+| L1.7 | Network Port Allocator | `Networking/PortAllocationService.cs` | Cấp phát cặp cổng loopback (even/odd) theo `OwnerToken`, xử lý race TOCTOU bằng bounded retry và thu hồi stale lease. |
+| L1.8 | Process Lifecycle & Job Object | `Processes/InstanceLifecycleStateMachine.cs`, `Processes/WindowsJobObjectSupervisor.cs` | FSM thread-safe + circuit breaker + exponential backoff; giám sát tiến trình qua `SafeJobObjectHandle` (`KILL_ON_JOB_CLOSE`) và xác thực ownership theo `(PID, StartTimeUtc)`. |
+| L1.9 | Host Observability | `Monitoring/HostMetricsRingBuffer.cs` | Ring buffer cố định, phân biệt rõ metric `Unavailable` (`null`) thay vì giả `0.0`, tính P50/P95/P99 có ngưỡng số mẫu, và `HostDiagnosticLogBuffer` lọc severity + chống trùng lặp. |
+| L1.10 | Atomic Configuration | `Configuration/AtomicConfigStore.cs` | Envelope v2 tích hợp payload + SHA-256 trong 1 giao dịch nguyên tử, hỗ trợ migration từ JSON cũ và khôi phục tự động từ `.bak` đã xác minh. |
+| Root | Composition Controller | `HostInfrastructureController.cs` | Điều phối 9 service L1, vòng lặp giám sát thích ứng (`Idle`/`Active`/`Pressure`/`Transition`), đánh giá `HostHealthState` và coalescing sự kiện UI. |
+
+### 7.2 Production Callers & Configuration Policies
+- **Production Callers:** `Infrastructure/ApplicationBootstrapper.cs` (khởi tạo & `Shutdown()`), `App.xaml.cs` (`OnExit`), `UI/MainWindow.xaml.cs` (khởi tạo bất đồng bộ không chặn UI + `StartMonitoring()` + coalescing `Dispatcher.InvokeAsync` lên `txtFooterSummary`).
+- **Centralized Config (`%LOCALAPPDATA%\AndroidSyncControl\config\host-infrastructure.json`):** hợp nhất 5 policy có `Validate()`: `ResourcePolicyConfig`, `StoragePolicyConfig`, `ProcessLifecyclePolicy`, `PortAllocationPolicy`, và `ObservabilityPolicyConfig`.
+
+### 7.3 Lệnh Build & Kiểm Thử Chuẩn (.NET 8 SDK)
+```powershell
+$env:DOTNET_ROOT = "$env:LOCALAPPDATA\Microsoft\dotnet"
+$env:PATH = "$env:DOTNET_ROOT;$env:PATH"
+dotnet build AndroidSyncControl.sln -c Release --no-restore
+dotnet test tests\AndroidSyncControl.Tests\AndroidSyncControl.Tests.csproj -c Release --no-build
+```
+
+### 7.4 Benchmark Đã Xác Minh (Release Build — AMD Ryzen 5 5625U, 6P/12L, 7.36 GB RAM)
+- **Cold Init (`N=10`):** Median `3.05 ms`, P95 `10.64 ms` (giảm từ `3,953.41 ms` trước khi bỏ PowerShell/CIM).
+- **Warm Init (`N=10`):** Median `0.81 ms`, P95 `0.93 ms`.
+- **Hardware Cache Hit:** `0.09 µs` | **Admission Eval:** `0.098 ms` | **Concurrent Eval Throughput:** `16,053 ops/sec`.
+- **Dynamic Telemetry Tick:** `4 µs`, cấp phát `3,036 bytes/cycle` | **Idle CPU Overhead:** `0.222%`.
+- **Monitoring Shutdown:** `0.21–0.27 ms` | **Handle/Thread Stability (5 cycles):** `654 -> 654` handles, `38 -> 38` threads.
+- **Streaming SHA-256 (32 MB):** `114–161 ms`, managed allocation `< 1 MB`.
+
+### 7.5 Điều Kiện Phần Cứng & Giới Hạn Hiện Tại
+- **Yêu cầu chạy Live AVD:** Cần tối thiểu `>= 4 GB` RAM vật lý khả dụng (đáp ứng `MinGuestRamMb + HostReserve + Overhead`) và bật **Windows Hypervisor Platform (WHPX)** (khuyến nghị thay cho AEHD EOL `2026-12-31`).
+- **Giới hạn hiện tại:** CPU % và Frame Time trả về `MetricAvailability.Unavailable` (`null`) cho đến khi nối sensor hệ thống & compositor L2 ở Phase 02. Live AVD trên máy dev hiện tại đang `BLOCKED` bởi Admission Control do RAM trống thực tế chỉ còn `~405–503 MB` và WHPX chưa kích hoạt.

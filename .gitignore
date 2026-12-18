@@ -28,7 +28,7 @@ Desktop.ini
 .DS_Store
 
 # Generated / runtime data (large, reproducible)
-AntiDetectEmulator/runtime/
+emulator/runtime/
 emulator/runtime/
 **/gadget_patch/
 **/target/

@@ -76,6 +76,7 @@ namespace AndroidSyncControl
         {
             try
             {
+                ApplicationBootstrapper.Shutdown();
                 File.AppendAllText(AppPaths.GetLogFilePath("app.log"),
                     $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] [App] Application.OnExit fired! ExitCode={e.ApplicationExitCode}\r\n");
             }

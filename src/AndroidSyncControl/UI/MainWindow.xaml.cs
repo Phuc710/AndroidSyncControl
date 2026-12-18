@@ -4,12 +4,15 @@ using System.Collections.ObjectModel;
 using System.ComponentModel;
 using System.IO;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
 using Microsoft.Win32;
 using AndroidSyncControl.DataClass;
+using AndroidSyncControl.Infrastructure;
+using AndroidSyncControl.Infrastructure.Host;
 using AndroidSyncControl.Services.Adb;
 using AndroidSyncControl.Services.Device;
 using AndroidSyncControl.Services.Proxy;
@@ -32,6 +35,10 @@ namespace AndroidSyncControl.UI
         private readonly SettingsViewModel _settingsVM = new();
 
         private DeviceControlWindow? _controlWindow;
+        private CancellationTokenSource? _hostInitCts;
+        private volatile HostInfrastructureStatusSnapshot? _pendingHostStatus;
+        private int _uiHostStatusQueued;
+        private string? _lastRenderedHostSummary;
         private bool _isRefreshing = false;
         private bool _isBatchOperating = false;
         private bool _isSyncActive = false;
@@ -93,6 +100,29 @@ namespace AndroidSyncControl.UI
             DeviceConnectionSupervisor.Instance.AttachedDevicesChanged += OnSupervisorAttachedDevicesChanged;
             DeviceConnectionSupervisor.Instance.Start();
 
+            // Non-blocking L1 Host Infrastructure initialization off the UI thread
+            var hostCtrl = ApplicationBootstrapper.HostController;
+            if (hostCtrl is not null)
+            {
+                hostCtrl.StatusChanged += OnHostInfrastructureStatusChanged;
+                _hostInitCts = new CancellationTokenSource();
+                var ct = _hostInitCts.Token;
+                _ = Task.Run(async () =>
+                {
+                    try
+                    {
+                        await hostCtrl.InitializeAsync(ct).ConfigureAwait(false);
+                        if (!ct.IsCancellationRequested)
+                            hostCtrl.StartMonitoring();
+                    }
+                    catch (OperationCanceledException) { }
+                    catch (Exception ex)
+                    {
+                        await Dispatcher.InvokeAsync(() => txtFooterSummary.Text = $"[L1 Host: Error] {ex.Message}");
+                    }
+                }, ct);
+            }
+
             LoadSettingsToUi();
             UpdateProxyToolbarBadges();
             UpdateProxyEmptyState();
@@ -100,9 +130,35 @@ namespace AndroidSyncControl.UI
             await RefreshDeviceListAsync();
         }
 
+        private void OnHostInfrastructureStatusChanged(HostInfrastructureStatusSnapshot snap)
+        {
+            // Coalesce burst notifications into a single WPF Dispatcher pass (no redundant UI rendering)
+            _pendingHostStatus = snap;
+            if (Interlocked.Exchange(ref _uiHostStatusQueued, 1) != 0)
+                return;
+
+            Dispatcher.InvokeAsync(() =>
+            {
+                Interlocked.Exchange(ref _uiHostStatusQueued, 0);
+                var latest = _pendingHostStatus;
+                if (latest is null || string.Equals(latest.SummaryText, _lastRenderedHostSummary, StringComparison.Ordinal))
+                    return;
+
+                _lastRenderedHostSummary = latest.SummaryText;
+                txtFooterSummary.Text = latest.SummaryText;
+            });
+        }
+
         private void MainWindow_Closed(object? sender, EventArgs e)
         {
             DeviceConnectionSupervisor.Instance.AttachedDevicesChanged -= OnSupervisorAttachedDevicesChanged;
+
+            if (ApplicationBootstrapper.HostController is not null)
+                ApplicationBootstrapper.HostController.StatusChanged -= OnHostInfrastructureStatusChanged;
+
+            _hostInitCts?.Cancel();
+            _hostInitCts?.Dispose();
+            _hostInitCts = null;
 
             if (_controlWindow != null && _controlWindow.IsLoaded)
             {

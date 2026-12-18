@@ -1,6 +1,7 @@
 using System;
 using System.IO;
 using System.Windows;
+using AndroidSyncControl.Infrastructure.Host;
 using AndroidSyncControl.Localization;
 using AndroidSyncControl.Themes;
 using AndroidSyncControl.Update;
@@ -10,6 +11,7 @@ namespace AndroidSyncControl.Infrastructure
     public static class ApplicationBootstrapper
     {
         public static bool IsHealthCheckMode { get; private set; }
+        public static HostInfrastructureController? HostController { get; private set; }
 
         public static bool Run(string[] args)
         {
@@ -34,7 +36,22 @@ namespace AndroidSyncControl.Infrastructure
             }
 
             InitializeConfiguration();
+            InitializeHostInfrastructure();
             return true;
+        }
+
+        public static void InitializeHostInfrastructure()
+        {
+            if (HostController is not null) return;
+            string configPath = Path.Combine(AppPaths.ConfigDir, "host-infrastructure.json");
+            HostController = new HostInfrastructureController(configPath, AppPaths.DataDir);
+        }
+
+        public static void Shutdown()
+        {
+            var ctrl = HostController;
+            HostController = null;
+            ctrl?.Dispose();
         }
 
         public static void InitializePaths()
@@ -69,6 +86,7 @@ namespace AndroidSyncControl.Infrastructure
             {
                 try
                 {
+                    Shutdown();
                     File.AppendAllText(appLog,
                         $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss.fff}] [App] ProcessExit triggered\r\n");
                 }

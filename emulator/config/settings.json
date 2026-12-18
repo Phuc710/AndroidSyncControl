@@ -1,0 +1,160 @@
+{
+  "paths": {
+    "canonical_adb": "../tools/android/adb/adb.exe",
+    "profiles_dir": "profiles",
+    "repos_dir": "../third_party",
+    "sdk_search_candidates": [
+      "runtime\\android_sdk",
+      "%ANDROID_HOME%",
+      "%ANDROID_SDK_ROOT%",
+      "%LOCALAPPDATA%\\Android\\Sdk",
+      "C:\\Android\\Sdk"
+    ],
+    "avd_home": "runtime\\avd_home",
+    "obs_search_candidates": [
+      "C:\\Program Files\\obs-studio\\bin\\64bit\\obs64.exe"
+    ]
+  },
+  "avd_defaults": {
+    "system_image": "system-images;android-34;google_apis_playstore;x86_64",
+    "device_profile": "pixel_7",
+    "master_profile": "real_redmi_note13_sapphire",
+    "master_avd": "AVD_01",
+    "master_snapshot": "clean_ready",
+    "default_serial": "emulator-5554",
+    "custom_kernel_path": "",
+    "width": 1080,
+    "height": 2400,
+    "dpi": 440,
+    "ram_mb": 4096,
+    "cpu_cores": 4,
+    "storage_mb": 8192,
+    "data_partition_size": "12G",
+    "locale": "vi-VN",
+    "timezone": "Asia/Ho_Chi_Minh",
+    "target_packages": [
+      "com.shopee.vn"
+    ],
+    "gpu_mode": "angle_indirect",
+    "camera_back": "emulated",
+    "camera_front": "emulated",
+    "advanced_features": {
+      "Vulkan": "off",
+      "GLDirectMem": "on",
+      "HostComposition": "on",
+      "VirtioGpuNext": "off"
+    }
+  },
+  "antidetect": {
+    "remote_profile_path": "/data/adb/antidetect/current_profile.json",
+    "cpufreq_module_dir": "/data/adb/modules/antidetect_cpu",
+    "gpu_module_dir": "/data/adb/modules/antidetect_gpu",
+    "ssaid_xml_path": "/data/system/users/0/settings_ssaid.xml",
+    "susfs_path_file": "/data/adb/susfs4ksu/sus_path.txt",
+    "susfs_redirect_file": "/data/adb/susfs4ksu/sus_redirect.txt",
+    "battery_sysfs_parent": "/sys/devices/platform/GFSH0001:00/power_supply",
+    "adb_debug_ports_hex": [
+      "15B2",
+      "15B3",
+      "13AD",
+      "69A2"
+    ],
+    "delete_props": [
+      "ro.kernel.qemu",
+      "ro.boot.qemu",
+      "ro.boot.qemu.avd_name",
+      "ro.boot.qemu.adb.pubkey",
+      "ro.boot.qemu.gltransport.name",
+      "ro.boot.qemu.vsync",
+      "ro.boot.qemu.cpuvulkan.version",
+      "qemu.hw.mainkeys",
+      "qemu.sf.lcd_density",
+      "ro.hardware.gralloc",
+      "service.adb.tcp.port"
+    ],
+    "anti_emulator_props": {
+      "ro.debuggable": "0",
+      "ro.secure": "1",
+      "ro.build.tags": "release-keys",
+      "ro.build.type": "user",
+      "ro.boot.flash.locked": "1",
+      "ro.boot.verifiedbootstate": "green",
+      "ro.boot.vbmeta.device_state": "locked",
+      "persist.sys.usb.config": "none",
+      "sys.usb.state": "mtp",
+      "sys.usb.config": "mtp"
+    },
+    "vn_carriers": [
+      { "alpha": "Viettel", "numeric": "45204", "iso": "vn", "network_type": "LTE" },
+      { "alpha": "VINAPHONE", "numeric": "45202", "iso": "vn", "network_type": "LTE" },
+      { "alpha": "MobiFone", "numeric": "45201", "iso": "vn", "network_type": "LTE" }
+    ],
+    "susfs_redirect_paths": [
+      { "target": "/dev/goldfish_address_space", "replacement": "/dev/gpu_as0", "uid_scheme": 2 },
+      { "target": "/dev/goldfish_pipe_dprctd", "replacement": "/dev/gpu_bridge0", "uid_scheme": 2 },
+      { "target": "/dev/goldfish_sync", "replacement": "/dev/sync_fence0", "uid_scheme": 2 }
+    ],
+    "susfs_hidden_paths": [
+      "/dev/qemu_pipe",
+      "/dev/socket/qemud",
+      "/sys/qemu_trace",
+      "/system/lib/libc_malloc_debug_qemu.so",
+      "/system/bin/qemu-props",
+      "/vendor/bin/qemu-props",
+      "/vendor/lib64/hw/vulkan.ranchu.so",
+      "/vendor/lib64/hw/mapper.ranchu.so",
+      "/vendor/lib64/hw/android.hardware.audio@7.1-impl.ranchu.so",
+      "/vendor/lib64/hw/android.hardware.sensors@2.1-impl.ranchu.so",
+      "/data/local/tmp/frida-server"
+    ],
+    "forbidden_strings": [
+      "goldfish",
+      "ranchu",
+      "generic",
+      "swiftshader",
+      "emulator",
+      "vbox",
+      "sdk_gphone"
+    ],
+    "forbidden_gpu_strings": [
+      "nvidia",
+      "geforce",
+      "rtx",
+      "gtx",
+      "radeon",
+      "amd",
+      "intel",
+      "llvmpipe",
+      "mesa",
+      "virgl",
+      "translator",
+      "swiftshader",
+      "ranchu",
+      "goldfish",
+      "emulator"
+    ],
+    "cleanup_packages": [
+      "com.shopee.vn",
+      "com.google.android.gms"
+    ],
+    "cleanup_paths": [
+      "/sdcard/.shopee",
+      "/sdcard/Android/data/com.shopee.vn",
+      "/sdcard/.turing.dat"
+    ]
+  },
+  "sensor_battery": {
+    "sensor_interval_min_sec": 0.05,
+    "sensor_interval_max_sec": 0.08,
+    "battery_start_min": 48,
+    "battery_start_max": 86,
+    "battery_drain_interval_sec": 240,
+    "battery_low_threshold": 18,
+    "battery_charge_target": 85
+  },
+  "timeouts": {
+    "adb_command_sec": 15,
+    "boot_wait_sec": 120
+  }
+}
+
