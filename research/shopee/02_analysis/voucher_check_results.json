@@ -1,0 +1,78 @@
+{
+  "checked_at": "2026-12-06T21:51:56+0700",
+  "used_keys": [
+    "x-csrftoken",
+    "Cookie"
+  ],
+  "results": [
+    {
+      "code": "NEWUSERIZB6NZ5",
+      "url": "https://shopee.vn/api/v2/voucher_wallet/validate_platform_voucher_by_voucher_code",
+      "status": 403,
+      "response": {
+        "is_customized": false,
+        "is_login": true,
+        "action_type": 2,
+        "error": 90309999,
+        "tracking_id": "602a1709a47-bb19-47ef-a32f-9c5f5dd448e7",
+        "redirect_to_error_page": true
+      }
+    },
+    {
+      "code": "NEWUSERIZB6NZ5",
+      "url": "https://shopee.vn/api/v2/voucher_wallet/claim_and_validate_voucher_by_code",
+      "status": 200,
+      "response": {
+        "data": null,
+        "error": 19,
+        "error_msg": "Failed to authenticate"
+      }
+    },
+    {
+      "code": "100KHSDECW1KG9CL",
+      "url": "https://shopee.vn/api/v2/voucher_wallet/validate_platform_voucher_by_voucher_code",
+      "status": 403,
+      "response": {
+        "is_customized": false,
+        "is_login": true,
+        "action_type": 2,
+        "error": 90309999,
+        "tracking_id": "8660a2d091c-aae7-495a-b443-a064101b82bc",
+        "redirect_to_error_page": true
+      }
+    },
+    {
+      "code": "100KHSDECW1KG9CL",
+      "url": "https://shopee.vn/api/v2/voucher_wallet/claim_and_validate_voucher_by_code",
+      "status": 200,
+      "response": {
+        "data": null,
+        "error": 19,
+        "error_msg": "Failed to authenticate"
+      }
+    },
+    {
+      "code": "100KHSOCTW4TYGQ9",
+      "url": "https://shopee.vn/api/v2/voucher_wallet/validate_platform_voucher_by_voucher_code",
+      "status": 403,
+      "response": {
+        "is_customized": false,
+        "is_login": true,
+        "action_type": 2,
+        "error": 90309999,
+        "tracking_id": "157f7b910f1-4655-4a48-bfd0-1118e62c9858",
+        "redirect_to_error_page": true
+      }
+    },
+    {
+      "code": "100KHSOCTW4TYGQ9",
+      "url": "https://shopee.vn/api/v2/voucher_wallet/claim_and_validate_voucher_by_code",
+      "status": 200,
+      "response": {
+        "data": null,
+        "error": 19,
+        "error_msg": "Failed to authenticate"
+      }
+    }
+  ]
+}

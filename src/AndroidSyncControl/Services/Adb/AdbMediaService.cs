@@ -1,24 +1,31 @@
 using System;
 using System.IO;
+using System.Text.RegularExpressions;
 using System.Threading.Tasks;
+using AndroidSyncControl.Infrastructure;
 
 namespace AndroidSyncControl.Services.Adb
 {
     /// <summary>
-    /// Service for media operations (screencap, file pull/push, storage cleanup).
+    /// Canonical service for media &amp; file transfer operations (screencap, pull/push, remote cleanup).
     /// </summary>
     public static class AdbMediaService
     {
-        public static async Task TakeScreenshotAsync(string deviceId, string saveDir)
+        public static async Task<string> TakeScreenshotAsync(string deviceId, string? saveDir = null)
         {
-            if (!Directory.Exists(saveDir)) Directory.CreateDirectory(saveDir);
-            string fileName = $"shot_{DateTime.Now:yyyyMMdd_HHmmss}.png";
-            string localPath = Path.Combine(saveDir, fileName);
-            string remotePath = $"/sdcard/{fileName}";
+            ArgumentException.ThrowIfNullOrWhiteSpace(deviceId);
+            string targetDir = string.IsNullOrWhiteSpace(saveDir) ? AppPaths.ScreenshotsDir : saveDir;
+            Directory.CreateDirectory(targetDir);
+
+            string safeSerial = Regex.Replace(deviceId, @"[^A-Za-z0-9_.-]", "_");
+            string fileName = $"Screen_{safeSerial}_{DateTime.Now:yyyyMMdd_HHmmss_fff}.png";
+            string localPath = Path.Combine(targetDir, fileName);
+            string remotePath = $"/sdcard/asc_shot_{safeSerial}.png";
 
             await AdbExecutor.RunAdbAsync(deviceId, $"shell screencap -p {remotePath}");
             await AdbExecutor.RunAdbAsync(deviceId, $"pull {remotePath} \"{localPath}\"");
-            await AdbExecutor.RunAdbAsync(deviceId, $"shell rm {remotePath}");
+            await AdbExecutor.RunAdbAsync(deviceId, $"shell rm -f {remotePath}");
+            return localPath;
         }
 
         public static async Task PullAsync(string deviceId, string remotePath, string localPath, int timeoutMs = 60000)

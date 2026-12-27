@@ -1,0 +1,24 @@
+{
+  "name": "AOSP_DEVELOPMENT",
+  "tier": "AOSP_DEVELOPMENT",
+  "purpose": "Isolated AOSP development and authorized system debugging (separate from Google Play)",
+  "device_profile": "pixel_7",
+  "api_level": 34,
+  "tag": "default",
+  "abi": "auto",
+  "ram_mb": 2048,
+  "vcpu": 2,
+  "vm_heap_mb": 384,
+  "data_partition_mb": 6144,
+  "display_width": 1080,
+  "display_height": 2400,
+  "display_density": 420,
+  "gpu_mode": "auto",
+  "audio": false,
+  "keyboard": true,
+  "snapshot": true,
+  "camera": false,
+  "network": "standard",
+  "play_store": false
+}
+

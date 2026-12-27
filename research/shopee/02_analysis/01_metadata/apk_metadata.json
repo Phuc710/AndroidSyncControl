@@ -1,0 +1,12 @@
+{
+  "apk_file": "shopee_base_original.apk",
+  "sha256": "d4c61870572fae57616ee42359862fcca725e5aca156b2c078f56c1ba12e95cd",
+  "file_size_mb": 70.57,
+  "package_name": "com.amphoras.hidemyroot",
+  "version_string": "3.85.27",
+  "dex_count": 16,
+  "dex_total_size_mb": 78.69,
+  "native_lib_count": 0,
+  "asset_count": 370,
+  "total_files": 6178
+}

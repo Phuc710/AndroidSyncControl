@@ -1,0 +1,24 @@
+{
+  "name": "LIGHT",
+  "tier": "LIGHT",
+  "purpose": "Minimal resource consumption profile",
+  "device_profile": "pixel_7",
+  "api_level": 34,
+  "tag": "google_apis",
+  "abi": "auto",
+  "ram_mb": 1536,
+  "vcpu": 2,
+  "vm_heap_mb": 256,
+  "data_partition_mb": 4096,
+  "display_width": 720,
+  "display_height": 1560,
+  "display_density": 320,
+  "gpu_mode": "auto",
+  "audio": false,
+  "keyboard": true,
+  "snapshot": true,
+  "camera": false,
+  "network": "standard",
+  "play_store": false
+}
+

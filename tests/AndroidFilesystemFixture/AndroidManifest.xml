@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.androidsynccontrol.qa.storage">
+
+    <!-- Strictly respects Android Scoped Storage; zero external storage bypass permissions -->
+    <application
+        android:allowBackup="false"
+        android:label="AndroidSyncControl Filesystem QA Fixture">
+
+        <service
+            android:name=".BoundedStorageProbeService"
+            android:exported="false" />
+    </application>
+</manifest>
+

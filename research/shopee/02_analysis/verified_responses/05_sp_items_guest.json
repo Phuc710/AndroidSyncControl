@@ -1,0 +1,21 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://live.shopee.vn/api/v1/session/44460983/sp_items?limit=20&item_no=0&reverse=false&from_source=0",
+    "headers": {
+      "X-Livestreaming-Auth": "ls_android_v1_10001_1795704871_59ccd57e-8c20-49ea-81a6-f6f1287429bf|fE15/YFYaW0bxdA3EWdw9P05YwXwjgrIjCT4IwkRnEc=",
+      "time-type": "1795704871_1",
+      "User-Agent": "okhttp/4.9.3"
+    },
+    "body": null
+  },
+  "response_status": 403,
+  "response_body": {
+    "is_customized": false,
+    "is_login": false,
+    "action_type": 2,
+    "error": 90309999,
+    "tracking_id": "1866f479108-bcaa-46ed-954f-eec546171759",
+    "redirect_to_error_page": true
+  }
+}

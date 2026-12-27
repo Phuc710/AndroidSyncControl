@@ -26,3 +26,16 @@ debug_scrcpy.log
 Thumbs.db
 Desktop.ini
 .DS_Store
+
+# Generated / runtime data (large, reproducible)
+research/antidetect_emulator/runtime/
+**/gadget_patch/
+**/target/
+*.apk
+*.xapk
+*.apks
+scrcpy_otg_*
+
+# Secrets / account dumps
+registered_accounts.txt
+claimed_devices.txt

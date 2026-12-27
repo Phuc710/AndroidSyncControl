@@ -1,0 +1,23 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "https://live.shopee.vn/api/v1/session/44460983/ranking_entry?host_id=5409876366",
+    "headers": {
+      "X-Livestreaming-Auth": "ls_android_v1_10001_1795704874_3b430a5d-32f3-4525-8f83-40976af50bff|prJL+ZlzOrP2N8N9L9O4MBnhJNFKarg8qbiV6qfgKYk=",
+      "time-type": "1795704874_1",
+      "User-Agent": "okhttp/4.9.3"
+    },
+    "body": null
+  },
+  "response_status": 200,
+  "response_body": {
+    "err_code": 0,
+    "err_msg": "thành công",
+    "data": {
+      "ranking": 0,
+      "leaderboard_type": 0,
+      "track_id": 0,
+      "show_campaign_tab": false
+    }
+  }
+}

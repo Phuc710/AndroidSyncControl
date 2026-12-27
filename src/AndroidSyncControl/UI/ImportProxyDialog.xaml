@@ -1,0 +1,47 @@
+<Window x:Class="AndroidSyncControl.UI.ImportProxyDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Thêm Danh Sách Proxy" 
+        Height="460" Width="520"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#FFFFFF"
+        FontFamily="Segoe UI" FontSize="13">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,12">
+            <TextBlock Text="Nhập Danh Sách Proxy" FontSize="16" FontWeight="Bold" Foreground="#0F172A"/>
+            <TextBlock Text="Dán danh sách proxy (1 dòng = 1 proxy). Hỗ trợ định dạng: ip:port hoặc ip:port:user:pass" 
+                       FontSize="11.5" Foreground="#64748B" Margin="0,4,0,0"/>
+        </StackPanel>
+
+        <!-- Proxy List Input Textbox -->
+        <TextBox Grid.Row="1" x:Name="txtProxyInput" AcceptsReturn="True" VerticalScrollBarVisibility="Auto"
+                 FontFamily="Consolas" FontSize="12.5" Padding="10" Background="#F8FAFC" BorderBrush="#CBD5E1"
+                 BorderThickness="1" Foreground="#0F172A"/>
+
+        <!-- File import row -->
+        <Grid Grid.Row="2" Margin="0,10,0,16">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <TextBlock x:Name="txtImportCount" Text="0 proxy được nhận diện" FontSize="12" Foreground="#64748B" VerticalAlignment="Center"/>
+            <Button Grid.Column="1" Content="📁 Nhập từ file .txt" Click="btnImportFile_Click" Padding="10,4" Background="#F1F5F9" BorderBrush="#CBD5E1" Cursor="Hand"/>
+        </Grid>
+
+        <!-- Action buttons -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Hủy" Click="btnCancel_Click" Width="80" Height="32" Margin="0,0,8,0" Background="#F1F5F9" BorderBrush="#CBD5E1" Cursor="Hand"/>
+            <Button Content="Thêm Vào Danh Sách" Click="btnAdd_Click" Width="150" Height="32" Background="#2563EB" Foreground="#FFFFFF" FontWeight="SemiBold" BorderThickness="0" Cursor="Hand"/>
+        </StackPanel>
+    </Grid>
+</Window>

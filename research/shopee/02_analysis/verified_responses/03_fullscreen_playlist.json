@@ -1,0 +1,140 @@
+{
+  "request": {
+    "method": "POST",
+    "url": "https://live.shopee.vn/api/v1/full_screen/playlist",
+    "headers": {
+      "X-Livestreaming-Auth": "ls_android_v1_10001_1795704869_7e985315-571d-47f0-b7be-18217370fe07|XMBL93S7HYZ8A2a5vvVfg6VIFvbN7smL6TFqm9AUesM=",
+      "time-type": "1795704869_1",
+      "User-Agent": "okhttp/4.9.3",
+      "Content-Type": "application/json;charset=UTF-8"
+    },
+    "body": {
+      "ctx_id": "test-123",
+      "device_id": "test-device",
+      "page_no": 1,
+      "source": "content_merge_tab"
+    }
+  },
+  "response_status": 200,
+  "response_body": {
+    "err_code": 0,
+    "err_msg": "thành công",
+    "data": {
+      "next_offset": 10,
+      "has_more": true,
+      "next_interval": 60000,
+      "cached": false,
+      "timestamp": 1795704871482,
+      "list": [
+        {
+          "item_id": "44460983",
+          "item_type": 1,
+          "item": "{\"session_id\":44460983,\"uid\":5409876366,\"shop_id\":1834646529,\"room_id\":4042182773851146,\"username\":\"ShopeeLivePlus\",\"avatar\":\"vn-11134233-81ztc-mqx3xrk4yscs94\",\"title\":\"SĂN SALE HÀNG MỚI - DEAL NGẬP TRÀN\",\"cover\":\"vn-11134104-81ztc-mvxv5c8348p2d6\",\"share_url\":\"https://live.shopee.vn/share?from=live\\u0026session=44460983\",\"endpage_url\":\"https://live.shopee.vn/live-end\"}",
+          "recommendation": {
+            "recommendation_algorithm": "QUE:STREAM-BACKUP-CCU,QUES:STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-BACKUP-CCU",
+            "recommendation_info": "QUE:STREAM-BACKUP-CCU,QUES:STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-BACKUP-CCU,QLVS:1|2,RNK:urank_livestream_global_rank_calib_v1_final:{SCORE:0.0000000003359508188795619},RuleScore:0.0000000003359508188795619,REQID:b11ba3af612f1efa6c4d41a75eebdc00,EXTRA:RULES@155-598|345-1975|345-2888|490-3185##CHAN@RCMD##dispatch@org,SCENE:livestream_live_tab,UAF:0,RNKMOD:cvr=0.00000025543005222061765|h_aov_usd_id=6.989296913146973|i_price_usd_v2=1.13587|ads_cvr_mcb=0.00000016667420226212927|ictr=0.0007109584170393646|wd60=0.03710894286632538|wd30=0.06576091051101685|wd10=0.3571661412715912,CHAN:RCMD,STIME:1795704871469,FORMULA2:pid_ads2_l1=0&pid_cs=-15.56166&pid_ts=4.835537&pid_tier=-9.983242&pid_ads2=-6.528647,HOSTID:5409876366,BND:livestream_live_tab,TAB:NON,BG:default,recsrc:org,prctyp:0,dispatch:org,ent:28,mxgenply:beam-search1,mxgenidx:0,mixfix:0,PIN:0",
+            "recommendation_ext": {
+              "is_boost": false,
+              "product_reason": {
+                "has_recommend_reason": false
+              },
+              "ads_reason": {}
+            },
+            "recommendation_reason": "[]",
+            "video_recommendation_info": ""
+          }
+        },
+        {
+          "item_id": "44479409",
+          "item_type": 1,
+          "item": "{\"session_id\":44479409,\"uid\":1368585934,\"shop_id\":1367869475,\"room_id\":3140164895037441,\"username\":\"Shopee Idol VN Official\",\"avatar\":\"vn-11134004-7ras8-m0ms8a9ehzvx5d\",\"title\":\"VOUCHER 23% - SALE TO THÁNG 11, MẸE MUA KHÔNG LO\",\"cover\":\"vn-11134104-81ztc-mvzxksrqornn63\",\"share_url\":\"https://live.shopee.vn/share?from=live\\u0026session=44479409\",\"endpage_url\":\"https://live.shopee.vn/live-end\"}",
+          "recommendation": {
+            "recommendation_algorithm": "QUE:STREAM-BACKUP-CCU,QUES:STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-BACKUP-CCU",
+            "recommendation_info": "QUE:STREAM-BACKUP-CCU,QUES:STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-BACKUP-CCU,QLVS:1|2,RNK:urank_livestream_global_rank_calib_v1_final:{SCORE:0.00000000031780087431167225},RuleScore:0.00000000031780087431167225,REQID:b11ba3af612f1efa6c4d41a75eebdc00,EXTRA:RULES@155-598|345-1975|345-2888|490-3185##CHAN@RCMD##dispatch@org,SCENE:livestream_live_tab,UAF:0,RNKMOD:cvr=0.0000006137521495475085|h_aov_usd_id=10.167013168334961|i_price_usd_v2=42.02879|ads_cvr_mcb=0.00000037270531549893354|ictr=0.0008328111725859344|wd60=0.044409334659576416|wd30=0.07365859299898148|wd10=0.28637784719467163,CHAN:RCMD,STIME:1795704871469,FORMULA2:pid_ads2_l1=0&pid_cs=-15.56166&pid_ts=4.835537&pid_tier=-9.983242&pid_ads2=-6.528647,HOSTID:1368585934,BND:livestream_live_tab,TAB:NON,BG:default,recsrc:org,prctyp:0,dispatch:org,ent:28,mxgenply:beam-search1,mxgenidx:0,mixfix:0,PIN:0",
+            "recommendation_ext": {
+              "is_boost": false,
+              "product_reason": {
+                "has_recommend_reason": false
+              },
+              "ads_reason": {}
+            },
+            "recommendation_reason": "[]",
+            "video_recommendation_info": ""
+          }
+        },
+        {
+          "item_id": "44492908",
+          "item_type": 1,
+          "item": "{\"session_id\":44492908,\"uid\":584870092,\"shop_id\":584850507,\"room_id\":1649442817134592,\"username\":\"Shopee Global\",\"avatar\":\"vn-11134004-820l4-mf2iyzxkc2ks28\",\"title\":\"VOUCHER 25% I HÀNG QUỐC TẾ LIVE_NGÀY 26.11_SM631\",\"cover\":\"vn-11134104-81ztc-mvzd7evqjw96bb\",\"share_url\":\"https://live.shopee.vn/share?from=live\\u0026session=44492908\",\"endpage_url\":\"https://live.shopee.vn/live-end\"}",
+          "recommendation": {
+            "recommendation_algorithm": "QUE:STREAM-SUPPORT-VIEW,QUES:STREAM-SUPPORT-VIEW|STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-SUPPORT-VIEW",
+            "recommendation_info": "QUE:STREAM-SUPPORT-VIEW,QUES:STREAM-SUPPORT-VIEW|STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-SUPPORT-VIEW,QLVS:1|1|2,RNK:urank_livestream_global_rank_calib_v1_final:{SCORE:0.0000000003029498899182787},RuleScore:0.0000000003029498899182787,REQID:b11ba3af612f1efa6c4d41a75eebdc00,EXTRA:RULES@155-598|472-709|345-1975|345-2888|490-3185##CHAN@RCMD##dispatch@org,SCENE:livestream_live_tab,UAF:0,RNKMOD:cvr=0.0000004912316740046663|h_aov_usd_id=8.875592231750488|i_price_usd_v2=22.32654|ads_cvr_mcb=0.00000015331957001762932|ictr=0.0006718995457049459|wd60=0.0298675075173378|wd30=0.08845236152410507|wd10=0.40898531675338745,CHAN:RCMD,STIME:1795704871469,FORMULA2:pid_ads2_l1=0&pid_cs=-15.56166&pid_ts=4.835537&pid_tier=-9.983242&pid_ads2=-6.528647,HOSTID:584870092,BND:livestream_live_tab,TAB:NON,BG:default,recsrc:org,prctyp:0,dispatch:org,ent:28,mxgenply:beam-search1,mxgenidx:0,mixfix:0,PIN:0",
+            "recommendation_ext": {
+              "is_boost": false,
+              "product_reason": {
+                "has_recommend_reason": false
+              },
+              "ads_reason": {}
+            },
+            "recommendation_reason": "[]",
+            "video_recommendation_info": ""
+          }
+        },
+        {
+          "item_id": "44478784",
+          "item_type": 1,
+          "item": "{\"session_id\":44478784,\"uid\":71011096,\"shop_id\":71009635,\"room_id\":1033997180554791,\"username\":\"adidas Official Store\",\"avatar\":\"c918d19742ff2a678ea12bd3ab0aff8c\",\"title\":\"adidas: BLACK FRIDAY SALE\",\"cover\":\"vn-11134104-81ztc-muzs6y51an0l47\",\"share_url\":\"https://live.shopee.vn/share?from=live\\u0026session=44478784\",\"endpage_url\":\"https://live.shopee.vn/live-end\"}",
+          "recommendation": {
+            "recommendation_algorithm": "QUE:STREAM-SUPPORT-VIEW,QUES:STREAM-SUPPORT-VIEW|STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-SUPPORT-VIEW",
+            "recommendation_info": "QUE:STREAM-SUPPORT-VIEW,QUES:STREAM-SUPPORT-VIEW|STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-SUPPORT-VIEW,QLVS:1|1|2,RNK:urank_livestream_global_rank_calib_v1_final:{SCORE:0.00000000027401351448947556},RuleScore:0.00000000027401351448947556,REQID:b11ba3af612f1efa6c4d41a75eebdc00,EXTRA:RULES@155-598|472-709|345-1975|345-2888|490-3185##CHAN@RCMD##dispatch@org,SCENE:livestream_live_tab,UAF:0,RNKMOD:cvr=0.00000017432978438591817|h_aov_usd_id=45.239261627197266|i_price_usd_v2=21.3203|ads_cvr_mcb=0.0000001844957708385664|ictr=0.0007615734473802149|wd60=0.036894120275974274|wd30=0.07000944018363953|wd10=0.3109714686870575,CHAN:RCMD,STIME:1795704871469,FORMULA2:pid_ads2_l1=0&pid_cs=-15.56166&pid_ts=4.835537&pid_tier=-9.983242&pid_ads2=-6.528647,HOSTID:71011096,BND:livestream_live_tab,TAB:NON,BG:default,recsrc:org,prctyp:0,dispatch:org,ent:28,mxgenply:beam-search1,mxgenidx:0,mixfix:0,PIN:0",
+            "recommendation_ext": {
+              "is_boost": false,
+              "product_reason": {
+                "has_recommend_reason": false
+              },
+              "ads_reason": {}
+            },
+            "recommendation_reason": "[]",
+            "video_recommendation_info": ""
+          }
+        },
+        {
+          "item_id": "44453433",
+          "item_type": 1,
+          "item": "{\"session_id\":44453433,\"uid\":7228547782,\"shop_id\":1771610789,\"room_id\":3992424629469213,\"username\":\"Teddy Tạp Hoá\",\"avatar\":\"vn-11134233-81ztc-mowhncf6xx4x1e\",\"title\":\"SĂN SALE CÙNG TEDDY NHA!!!\",\"cover\":\"vn-11134104-81ztc-mtmqjqoezqpy6f\",\"share_url\":\"https://live.shopee.vn/share?from=live\\u0026session=44453433\",\"endpage_url\":\"https://live.shopee.vn/live-end\"}",
+          "recommendation": {
+            "recommendation_algorithm": "QUE:STREAM-BACKUP-CCU,QUES:STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-BACKUP-CCU",
+            "recommendation_info": "QUE:STREAM-BACKUP-CCU,QUES:STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-BACKUP-CCU,QLVS:1|2,RNK:urank_livestream_global_rank_calib_v1_final:{SCORE:0.00000000023912472847855484},RuleScore:0.00000000023912472847855484,REQID:b11ba3af612f1efa6c4d41a75eebdc00,EXTRA:RULES@155-598|345-1975|345-2888|490-3185##CHAN@RCMD##dispatch@org,SCENE:livestream_live_tab,UAF:0,RNKMOD:cvr=0.000005406748641689774|h_aov_usd_id=8.90489387512207|i_price_usd_v2=0.03876|ads_cvr_mcb=0.000002273700965815806|ictr=0.0019498256500810383|wd60=0.03525572270154953|wd30=0.05439617857336998|wd10=0.26106390357017517,CHAN:RCMD,STIME:1795704871469,FORMULA2:pid_ads2_l1=0&pid_cs=-15.56166&pid_ts=4.835537&pid_tier=-9.983242&pid_ads2=-6.528647,HOSTID:7228547782,BND:livestream_live_tab,TAB:NON,BG:default,recsrc:org,prctyp:0,dispatch:org,ent:28,mxgenply:beam-search1,mxgenidx:0,mixfix:0,PIN:0",
+            "recommendation_ext": {
+              "is_boost": false,
+              "product_reason": {
+                "has_recommend_reason": false
+              },
+              "ads_reason": {}
+            },
+            "recommendation_reason": "[]",
+            "video_recommendation_info": ""
+          }
+        },
+        {
+          "item_id": "44445525",
+          "item_type": 1,
+          "item": "{\"session_id\":44445525,\"uid\":175755891,\"shop_id\":175753395,\"room_id\":847158158842380,\"username\":\"Cocoon Vietnam Chính Hãng\",\"avatar\":\"26ced3b3074c7c0c2d53ec8065731bd9\",\"title\":\"26/11 SĂN SALE CÙNG COCOON\",\"cover\":\"1602b63fe68077c499880c31bd53b150\",\"share_url\":\"https://live.shopee.vn/share?from=live\\u0026session=44445525\",\"endpage_url\":\"https://live.shopee.vn/live-end\"}",
+          "recommendation": {
+            "recommendation_algorithm": "QUE:STREAM-BACKUP-CCU,QUES:STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-BACKUP-CCU",
+            "recommendation_info": "QUE:STREAM-BACKUP-CCU,QUES:STREAM-BACKUP-CCU|STREAM-BACKUP,QUESEXC:STREAM-BACKUP-CCU,QLVS:1|2,RNK:urank_livestream_global_rank_calib_v1_final:{SCORE:0.0000000002278334790493515},RuleScore:0.0000000002278334790493515,REQID:b11ba3af612f1efa6c4d41a75eebdc00,EXTRA:RULES@155-598|345-1975|345-2888|490-3185##CHAN@RCMD##dispatch@org,SCENE:livestream_live_tab,UAF:0,RNKMOD:cvr=0.0000005250767003417423|h_aov_usd_id=9.675101280212402|i_price_usd_v2=13.9423|ads_cvr_mcb=0.00000040165448069728885|ictr=0.0005429204669781029|wd60=0.03637471795082092|wd30=0.06095515936613083|wd10=0.25318020582199097,CHAN:RCMD,STIME:1795704871469,FORMULA2:pid_ads2_l1=0&pid_cs=-15.56166&pid_ts=4.835537&pid_tier=-9.983242&pid_ads2=-6.528647,HOSTID:175755891,BND:livestream_live_tab,TAB:NON,BG:default,recsrc:org,prctyp:0,dispatch:org,ent:28,mxgenply:beam-search1,mxgenidx:0,mixfix:0,PIN:0",
+            "recommendation_ext": {
+              "is_boost": false,
+              "product_reason": {
+                "has_recommend_reason": false
+              },
+              "ads_reason": {}
+            },
+            "recommendation_reason": "[]",
+            "video_recommendation_info": ""
+          }
+        }
+      ]
+    }
+  }
+}

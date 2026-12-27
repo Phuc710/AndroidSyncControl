@@ -29,7 +29,7 @@ namespace AndroidSyncControl.Localization
         /// Raised after the language has been applied so code-behind strings
         /// (theme tooltip, dialogs) can be refreshed.
         /// </summary>
-        public static event Action LanguageChanged;
+        public static event Action? LanguageChanged;
 
         /// <summary>The languages offered in the title-bar dropdown (native names).</summary>
         public static IReadOnlyList<LanguageItem> Items { get; } = new[]

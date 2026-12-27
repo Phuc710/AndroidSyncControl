@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Media;
 using AndroidSyncControl.Localization;
-using AndroidSyncControl.UI.Helpers;
+using AndroidSyncControl.Services.Device;
 
 namespace AndroidSyncControl.UI
 {
@@ -25,7 +25,7 @@ namespace AndroidSyncControl.UI
             SetBusy(true, "Đang kiểm tra cấu hình proxy...");
             try
             {
-                string proxy = await ShopeeBypassService.CheckDeviceProxyAsync(_deviceId);
+                string proxy = await DeviceNetworkService.CheckDeviceProxyAsync(_deviceId);
                 UpdateProxyStateUI(proxy);
             }
             catch (Exception ex)
@@ -110,7 +110,7 @@ namespace AndroidSyncControl.UI
 
             try
             {
-                await ShopeeBypassService.SetProxyAsync(_deviceId, proxyTarget);
+                await DeviceNetworkService.SetProxyAsync(_deviceId, proxyTarget);
                 await LoadCurrentProxyAsync();
                 txtFeedback.Text = $"Đã áp dụng proxy {proxyTarget} thành công ✓";
                 txtFeedback.Foreground = new SolidColorBrush(Color.FromRgb(0x16, 0xA3, 0x4A));
@@ -131,7 +131,7 @@ namespace AndroidSyncControl.UI
             SetBusy(true, "Đang tắt proxy...");
             try
             {
-                await ShopeeBypassService.SetProxyAsync(_deviceId, string.Empty);
+                await DeviceNetworkService.SetProxyAsync(_deviceId, string.Empty);
                 txtHost.Text = string.Empty;
                 txtPort.Text = string.Empty;
                 await LoadCurrentProxyAsync();
@@ -154,7 +154,7 @@ namespace AndroidSyncControl.UI
             SetBusy(true, LanguageManager.GetString("Str.Proxy.Testing"));
             try
             {
-                var result = await ShopeeBypassService.TestDeviceNetworkAsync(_deviceId);
+                var result = await DeviceNetworkService.TestDeviceNetworkAsync(_deviceId);
                 if (result.Success)
                 {
                     txtFeedback.Text = string.Format(LanguageManager.GetString("Str.Proxy.TestSuccess"), result.Message);

@@ -12,14 +12,14 @@ namespace AndroidSyncControl.Tests
 
         private string FindLocalizationFile(string fileName)
         {
-            string current = Directory.GetCurrentDirectory();
+            string? current = Directory.GetCurrentDirectory();
             while (current != null && !File.Exists(Path.Combine(current, "AndroidSyncControl.sln")))
             {
                 current = Directory.GetParent(current)?.FullName;
             }
 
             Assert.NotNull(current);
-            string filePath = Path.Combine(current, "src", "AndroidSyncControl", "Localization", fileName);
+            string filePath = Path.Combine(current!, "src", "AndroidSyncControl", "Localization", fileName);
             Assert.True(File.Exists(filePath), $"File not found: {filePath}");
             return filePath;
         }
@@ -66,7 +66,7 @@ namespace AndroidSyncControl.Tests
         [InlineData("Str.Connect.NoDevice")]
         [InlineData("Str.Action.Info")]
         [InlineData("Str.Action.Proxy")]
-        [InlineData("Str.Action.BypassShopee")]
+        [InlineData("Str.Action.InstallApk")]
         [InlineData("Str.Update.Title")]
         [InlineData("Str.Update.Available")]
         [InlineData("Str.Status.Ready")]
@@ -74,15 +74,15 @@ namespace AndroidSyncControl.Tests
         [InlineData("Str.Status.Capturing")]
         [InlineData("Str.Status.Rebooting")]
         [InlineData("Str.Status.Installing")]
-        [InlineData("Str.Status.OpeningShopee")]
+        [InlineData("Str.Action.AdbShell")]
         [InlineData("Str.Status.RotatingIp")]
         [InlineData("Str.Status.ProxyCleared")]
         [InlineData("Str.Dialog.RebootConfirm")]
         [InlineData("Str.Dialog.ProxyEmptyPrompt")]
         [InlineData("Str.Dialog.ProxyCurrentPrompt")]
         [InlineData("Str.Dialog.Apply")]
-        [InlineData("Str.Bypass.Step1")]
-        [InlineData("Str.Bypass.Done")]
+        [InlineData("Str.Action.FitScreen")]
+        [InlineData("Str.Action.Screenshot")]
         [InlineData("Str.Nav.Recent")]
         public void Localization_CoreKeys_ExistInBothDictionaries(string key)
         {

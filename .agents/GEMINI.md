@@ -22,13 +22,17 @@ ROOT_Shopee/
 │   │   ├── 02-adb-telemetry-safety.md    # Bề mặt phát hiện Shopee & quy chuẩn an toàn ADB
 │   │   ├── 03-keeprule.md                # Bộ Keeprules bất biến KR-01 đến KR-08
 │   │   ├── 04-senior-code-standards.md   # Chuẩn kỹ sư SC-11 Verified Knowledge & Workflow
+│   │   ├── 05-zero-hardcoding-and-intelligent-routing.md
+│   │   ├── 06-anti-fraud-behavioral.md   # SC-13 Behavioral Anti-Fraud & Humanized Execution
+│   │   ├── 07-shopee-four-tier-antidetect.md # Bộ khung 4 tầng chống gian lận Shopee M02/D02/L01/M04
 │   │   └── INTELLIGENT EXECUTION.md      # Chuẩn SC-12 Intelligent Decision & Real-World Execution
 │   └── skills/
-│       ├── shopee-bypass-engine/       # Điều phối pipeline bypass M02/D02/L01
-│       ├── scrcpy-wpf-embed/           # Kỹ thuật nhúng HWND SDL2 & tuning video encoder
-│       ├── adb-toolchain-manager/      # Quản trị single canonical daemon & reaper
-│       ├── adb-fingerprint/            # (Reference) Shell script reset device fingerprint
-│       └── xposed-setup/               # (Root route) Cẩm nang TWRP/Magisk/LSPosed
+│       ├── shopee-bypass-engine/         # Điều phối pipeline bypass M02/D02/L01
+│       ├── shopee-four-tier-antidetect/  # Cẩm nang 4 tầng lột xác thiết bị & mutation
+│       ├── scrcpy-wpf-embed/             # Kỹ thuật nhúng HWND SDL2 & tuning video encoder
+│       ├── adb-toolchain-manager/        # Quản trị single canonical daemon & reaper
+│       ├── adb-fingerprint/              # (Reference) Shell script reset device fingerprint
+│       └── xposed-setup/                 # (Root route) Cẩm nang TWRP/Magisk/LSPosed
 ├── src/
 │   └── AndroidSyncControl/             # C# WPF Native Desktop Application
 │       ├── Agent/                      # Subsystem tự học & thực thi thông minh (SC-11 & SC-12)
