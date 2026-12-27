@@ -1,6 +1,6 @@
 # 🔧 Cẩm Nang Xử Lý Sự Cố (Troubleshooting Guide)
 
-Tài liệu này tổng hợp toàn bộ các tình huống lỗi thường gặp trong quá trình kết nối và vận hành **ShopeeControl**, kèm theo nguyên nhân và phương án khắc phục nhanh.
+Tài liệu này tổng hợp toàn bộ các tình huống lỗi thường gặp trong quá trình kết nối và vận hành **AndroidSyncControl**, kèm theo nguyên nhân và phương án khắc phục nhanh.
 
 ---
 
@@ -93,4 +93,4 @@ Tài liệu này tổng hợp toàn bộ các tình huống lỗi thường gặ
 - **Cách khắc phục**:
   1. Vuốt thanh thông báo trên điện thoại xuống, **tắt Wi-Fi**.
   2. **Bật Dữ liệu di động (4G)**.
-  3. Bấm lại nút **"Đổi IP (4G)"** trên giao diện ShopeeControl.
+  3. Bấm lại nút **"Đổi IP (4G)"** trên giao diện AndroidSyncControl.

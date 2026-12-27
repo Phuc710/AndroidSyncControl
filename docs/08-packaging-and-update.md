@@ -38,7 +38,7 @@ AGENT KNOWLEDGE (Persistent Historical Intelligence)
 ```
 
 > [!IMPORTANT]
-> **INVARIANT BẤT BIẾN:** Installer ([setup.nsi](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/installer/setup.nsi)) và Update Engine ([AndroidSyncControl.Updater](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl.Updater/UpdateEngine.cs)) **TUYỆT ĐỐI KHÔNG ĐƯỢC PHÉP XOÁ HOẶC GHI ĐÈ** thư mục `%LOCALAPPDATA%\AndroidSyncControl\agent-data\`. Toàn bộ Playbook, Experience và Lesson học được của Agent phải tồn tại vĩnh viễn qua mọi chu kỳ cài đặt và cập nhật.
+> **INVARIANT BẤT BIẾN:** Installer ([setup.nsi](installer/setup.nsi)) và Update Engine ([AndroidSyncControl.Updater](src/AndroidSyncControl.Updater/UpdateEngine.cs)) **TUYỆT ĐỐI KHÔNG ĐƯỢC PHÉP XOÁ HOẶC GHI ĐÈ** thư mục dữ liệu người dùng tại `%LOCALAPPDATA%\AndroidSyncControl\`.
 
 ---
 
@@ -118,7 +118,7 @@ Manifest phục vụ cơ chế update qua CDN hoặc GitHub Releases:
       "Production packaging pipeline release v1.0.0",
       "Independent rollback-capable update engine (AndroidSyncControl.Updater)",
       "3-tier persistent data isolation (App vs LocalAppData vs Agent-Data)",
-      "Universal Android mirroring and automated bypass engine"
+      "Universal Android screen mirroring and ADB device control suite"
     ]
   },
   "minimumSupportedVersion": "1.0.0"

@@ -115,12 +115,12 @@ namespace AndroidSyncControl.UI.ViewModels
 
             try
             {
-                var serials = await ShopeeBypassService.GetAllConnectedDevicesAsync();
+                var serials = await DeviceTelemetryService.GetAllConnectedDevicesAsync();
 
                 var tasks = serials.Select(async s =>
                 {
-                    string model = await ShopeeBypassService.GetDeviceModelAsync(s);
-                    string androidVer = await ShopeeBypassService.GetAndroidVersionAsync(s);
+                    string model = await DeviceTelemetryService.GetDeviceModelAsync(s);
+                    string androidVer = await DeviceTelemetryService.GetAndroidVersionAsync(s);
                     string mobileIp = await DeviceNetworkService.GetCurrentMobileIpAsync(s);
                     bool hasMobile = !string.IsNullOrEmpty(mobileIp);
                     string netType = hasMobile ? "4G Cellular" : "WiFi / LAN";

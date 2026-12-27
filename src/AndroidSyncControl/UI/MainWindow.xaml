@@ -59,7 +59,7 @@
             </Setter>
         </Style>
 
-        <!-- Orange Action Button (Shopee Bypass) -->
+        <!-- Orange Action Button -->
         <Style x:Key="BtnOrange" TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
             <Setter Property="Background" Value="#EE4D2D"/>
             <Setter Property="BorderBrush" Value="#EE4D2D"/>
@@ -349,33 +349,19 @@
 
                     <!-- Header Quick Actions -->
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button x:Name="btnHeaderTakeover" Style="{StaticResource BtnPrimary}" Click="btnHeaderTakeover_Click" Margin="0,0,8,0" Padding="14,0" Height="32" ToolTip="1-Click Chiếm Quyền &amp; Mở Màn Hình Điều Khiển">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="⚡" FontSize="13" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#FFFFFF"/>
-                                <TextBlock Text="Chiếm Quyền (1-Click)" FontWeight="Bold"/>
-                            </StackPanel>
-                        </Button>
-
-                        <Button x:Name="btnHeaderRefresh" Style="{StaticResource BtnOutline}" Click="btnRefresh_Click" Margin="0,0,8,0" Padding="12,0" Height="32">
+                        <Button x:Name="btnHeaderRefresh" Style="{StaticResource BtnOutline}" Click="btnRefresh_Click" Padding="12,0" Height="32">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#2563EB"/>
                                 <TextBlock Text="Làm Mới"/>
-                            </StackPanel>
-                        </Button>
-
-                        <Button x:Name="btnHeaderBypassAll" Style="{StaticResource BtnOrange}" Click="btnBatchBypass_Click" Padding="12,0" Height="32" ToolTip="Chạy quy trình Bypass Shopee trên toàn bộ máy đã chọn">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#FFFFFF"/>
-                                <TextBlock Text="Bypass Tất Cả"/>
                             </StackPanel>
                         </Button>
                     </StackPanel>
                 </Grid>
             </Border>
 
-            <!-- 1. Metric Stats Cards Ribbon (5 Cards) -->
+            <!-- 1. Metric Stats Cards Ribbon (4 Cards) -->
             <Border Grid.Row="1" Background="#F8FAFC" Padding="20,12,20,6">
-                <UniformGrid Columns="5">
+                <UniformGrid Columns="4">
                     <!-- Card 1: Total Devices -->
                     <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,6,0">
                         <Grid>
@@ -447,22 +433,6 @@
                         </Grid>
                     </Border>
 
-                    <!-- Card 5: Bypass Engine -->
-                    <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="6,0,0,0">
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="Auto"/>
-                            </Grid.ColumnDefinitions>
-                            <StackPanel Grid.Column="0">
-                                <TextBlock Text="CƠ CHẾ BYPASS" FontSize="10" FontWeight="Bold" Foreground="#64748B"/>
-                                <TextBlock Text="Universal No-Root" FontSize="14.5" FontWeight="Bold" Foreground="#EE4D2D" Margin="0,3,0,0"/>
-                            </StackPanel>
-                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="16" Background="#FFF7ED" VerticalAlignment="Center">
-                                <TextBlock Text="&#xEA18;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#EE4D2D" HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                            </Border>
-                        </Grid>
-                    </Border>
                 </UniformGrid>
             </Border>
 
@@ -499,35 +469,11 @@
 
                                 <Border Width="1" Background="#E2E8F0" Margin="0,3,10,3"/>
 
-                                <!-- Batch Bypass -->
-                                <Button x:Name="btnBatchBypass" Style="{StaticResource BtnOrange}" Click="btnBatchBypass_Click" Margin="0,0,6,0" Padding="11,0" Height="32">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#FFFFFF" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Bypass Đã Chọn" FontWeight="SemiBold"/>
-                                    </StackPanel>
-                                </Button>
-
                                 <!-- Rotate IP 4G -->
                                 <Button x:Name="btnBatchRotateIp" Style="{StaticResource BtnOutline}" Click="btnBatchRotateIp_Click" Margin="0,0,6,0" Padding="10,0" Height="32">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE709;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#2563EB" VerticalAlignment="Center"/>
                                         <TextBlock Text="Xoay IP 4G"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <!-- Open Shopee -->
-                                <Button x:Name="btnBatchOpenShopee" Style="{StaticResource BtnOutline}" Click="btnBatchOpenShopee_Click" Margin="0,0,6,0" Padding="10,0" Height="32">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#EE4D2D" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Mở Shopee"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <!-- Clear Cache -->
-                                <Button x:Name="btnBatchClearShopee" Style="{StaticResource BtnOutline}" Click="btnBatchClearShopee_Click" Margin="0,0,6,0" Padding="10,0" Height="32">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#E11D48" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Xóa Cache"/>
                                     </StackPanel>
                                 </Button>
 
@@ -607,10 +553,7 @@
                                 <DataGrid.ContextMenu>
                                     <ContextMenu>
                                         <MenuItem Header="Mở Điều Khiển Màn Hình" Click="mnuRowOpenControl_Click" FontWeight="Bold"/>
-                                        <MenuItem Header="Chạy Shopee Bypass" Click="mnuRowQuickBypass_Click"/>
                                         <MenuItem Header="Xoay IP 4G (Airplane Mode)" Click="mnuRowRotateIp_Click"/>
-                                        <MenuItem Header="Mở Ứng Dụng Shopee" Click="mnuRowOpenShopee_Click"/>
-                                        <MenuItem Header="Xóa Dữ Liệu / Cache Shopee" Click="mnuRowClearCache_Click"/>
                                         <Separator/>
                                         <MenuItem Header="Gán Proxy Tự Động (Ngon Nhất)" Click="mnuRowAssignBestProxy_Click"/>
                                         <MenuItem Header="Chọn Proxy Cụ Thể..." Click="mnuRowSelectProxy_Click"/>
@@ -715,7 +658,7 @@
                                     </DataGridTemplateColumn>
 
                                     <!-- 9. Actions -->
-                                    <DataGridTemplateColumn Header="Thao Tác" Width="210">
+                                    <DataGridTemplateColumn Header="Thao Tác" Width="150">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -725,11 +668,6 @@
                                                             <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,4,0" VerticalAlignment="Center"/>
                                                             <TextBlock Text="Màn Hình" FontSize="11" FontWeight="Bold"/>
                                                         </StackPanel>
-                                                    </Button>
-
-                                                    <Button Click="btnRowQuickBypass_Click" Tag="{Binding Serial}" Style="{StaticResource BtnOutline}" 
-                                                            Height="28" Padding="8,0" Margin="0,0,4,0" ToolTip="Chạy nhanh Shopee Bypass">
-                                                        <TextBlock Text="Bypass" FontSize="11" Foreground="#EE4D2D" FontWeight="SemiBold"/>
                                                     </Button>
 
                                                     <Button Click="btnRowQuickAssignProxy_Click" Tag="{Binding Serial}" Style="{StaticResource BtnOutline}" 

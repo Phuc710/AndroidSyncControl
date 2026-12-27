@@ -7,6 +7,7 @@ using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
 using AndroidSyncControl.Localization;
+using AndroidSyncControl.Services.Adb;
 using AndroidSyncControl.UI.Helpers;
 
 namespace AndroidSyncControl.UI
@@ -152,7 +153,7 @@ namespace AndroidSyncControl.UI
 
             try
             {
-                string output = await ShopeeBypassService.RunAdbAsync(_deviceId, adbArg, 180000);
+                string output = await AdbExecutor.RunAdbAsync(_deviceId, adbArg, 180000);
                 sw.Stop();
 
                 if (string.IsNullOrWhiteSpace(output))
@@ -223,7 +224,7 @@ namespace AndroidSyncControl.UI
                 Process.Start(new ProcessStartInfo
                 {
                     FileName = "cmd.exe",
-                    Arguments = $"/k \"title [ROOT_Shopee] ADB Shell [{_deviceId}] && echo ======================================== && echo [ROOT_Shopee] ADB Shell - Device: {_deviceId} && echo ======================================== && \"{adbExe}\" {devArg}shell\"",
+                    Arguments = $"/k \"title [AndroidSyncControl] ADB Shell [{_deviceId}] && echo ======================================== && echo [AndroidSyncControl] ADB Shell - Device: {_deviceId} && echo ======================================== && \"{adbExe}\" {devArg}shell\"",
                     WorkingDirectory = baseDir,
                     UseShellExecute = true
                 });

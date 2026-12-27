@@ -35,7 +35,6 @@
     <sys:String x:Key="Str.Sec.Clipboard">PASTE</sys:String>
     <sys:String x:Key="Str.Sec.Files">FILES</sys:String>
     <sys:String x:Key="Str.Sec.Network">NETWORK</sys:String>
-    <sys:String x:Key="Str.Sec.Shopee">SHOPEE</sys:String>
     <sys:String x:Key="Str.Sec.System">SYSTEM</sys:String>
 
     <!-- ================= Sidebar Actions ================= -->
@@ -46,12 +45,9 @@
     <sys:String x:Key="Str.Action.Screenshot">Screenshot</sys:String>
     <sys:String x:Key="Str.Action.Send">Send</sys:String>
     <sys:String x:Key="Str.Action.InstallApk">Install APK</sys:String>
-    <sys:String x:Key="Str.Action.BackupRestore">Backup / Restore</sys:String>
     <sys:String x:Key="Str.Action.Proxy">Proxy</sys:String>
     <sys:String x:Key="Str.Action.AdbShell">ADB Shell</sys:String>
     <sys:String x:Key="Str.Action.RotateIp">Rotate IP (4G)</sys:String>
-    <sys:String x:Key="Str.Action.OpenShopee">Open Shopee</sys:String>
-    <sys:String x:Key="Str.Action.BypassShopee">Bypass Shopee</sys:String>
     <sys:String x:Key="Str.Action.CheckUpdate">Check Update</sys:String>
 
     <!-- ================= Status Messages ================= -->
@@ -68,7 +64,6 @@
     <sys:String x:Key="Str.Status.InstallingApk">Installing {0} ({1:F1} MB)...</sys:String>
     <sys:String x:Key="Str.Status.InstallSuccess">Install succeeded ✓</sys:String>
     <sys:String x:Key="Str.Status.InstallFailed">Install failed: {0}</sys:String>
-    <sys:String x:Key="Str.Status.OpeningShopee">Opening Shopee...</sys:String>
     <sys:String x:Key="Str.Status.RotatingIp">Rotating IP...</sys:String>
     <sys:String x:Key="Str.Status.ProxyCleared">Proxy cleared ✓</sys:String>
     <sys:String x:Key="Str.Status.AdbShellOpening">Opening ADB Shell...</sys:String>
@@ -93,22 +88,6 @@
     <sys:String x:Key="Str.Proxy.TestSuccess">Current IP: {0}</sys:String>
     <sys:String x:Key="Str.Proxy.TestFailed">Cannot connect to internet via this proxy</sys:String>
 
-    <!-- ================= Backup / Restore Dialog ================= -->
-    <sys:String x:Key="Str.Backup.Title">Shopee Backup &amp; Restore</sys:String>
-    <sys:String x:Key="Str.Backup.Desc">Manage backups of Shopee session, account and application data on device.</sys:String>
-    <sys:String x:Key="Str.Backup.CreateBtn">Create New Backup</sys:String>
-    <sys:String x:Key="Str.Backup.ExistingBackups">Saved Backups</sys:String>
-    <sys:String x:Key="Str.Backup.RestoreBtn">Restore</sys:String>
-    <sys:String x:Key="Str.Backup.DeleteBtn">Delete</sys:String>
-    <sys:String x:Key="Str.Backup.OpenFolder">Open Folder</sys:String>
-    <sys:String x:Key="Str.Backup.BackingUp">Backing up Shopee data...</sys:String>
-    <sys:String x:Key="Str.Backup.Restoring">Restoring data to device...</sys:String>
-    <sys:String x:Key="Str.Backup.Success">Backup completed ✓</sys:String>
-    <sys:String x:Key="Str.Backup.RestoreSuccess">Restore completed ✓ Data &amp; SSAID restored.</sys:String>
-    <sys:String x:Key="Str.Backup.NoBackups">No backups found. Click 'Create New Backup' to save current session.</sys:String>
-    <sys:String x:Key="Str.Backup.ConfirmRestore">Are you sure you want to restore this backup?&#x0A;Current Shopee data on device will be replaced.</sys:String>
-    <sys:String x:Key="Str.Backup.ConfirmDelete">Do you want to delete this backup?</sys:String>
-
     <!-- ================= ADB Smart Console ================= -->
     <sys:String x:Key="Str.Adb.Title">ADB Smart Console &amp; Automation</sys:String>
     <sys:String x:Key="Str.Adb.Subtitle">Execute shell commands and automation scripts on Android device</sys:String>
@@ -119,17 +98,6 @@
     <sys:String x:Key="Str.Adb.PresetLabel">Quick Presets &amp; Scripts:</sys:String>
     <sys:String x:Key="Str.Adb.Running">Executing shell command...</sys:String>
     <sys:String x:Key="Str.Adb.Completed">Command completed ✓</sys:String>
-
-    <!-- ================= Shopee Bypass Steps ================= -->
-    <sys:String x:Key="Str.Bypass.Step1">[1/8] Clearing Shopee session...</sys:String>
-    <sys:String x:Key="Str.Bypass.Step2">[2/8] Rotating Android ID...</sys:String>
-    <sys:String x:Key="Str.Bypass.Step3">[3/8] Resetting Google Ads ID...</sys:String>
-    <sys:String x:Key="Str.Bypass.Step4">[4/8] Clearing GSF ID...</sys:String>
-    <sys:String x:Key="Str.Bypass.Step5">[5/8] Removing account tokens...</sys:String>
-    <sys:String x:Key="Str.Bypass.Step6">[6/8] Disconnecting network...</sys:String>
-    <sys:String x:Key="Str.Bypass.Step7">[7/8] Waiting for new IP...</sys:String>
-    <sys:String x:Key="Str.Bypass.Step8">[8/8] Launching Shopee...</sys:String>
-    <sys:String x:Key="Str.Bypass.Done">Bypass completed ✓</sys:String>
 
     <!-- ================= Android Navigation Tooltips ================= -->
     <sys:String x:Key="Str.Nav.Recent">Recent Apps</sys:String>

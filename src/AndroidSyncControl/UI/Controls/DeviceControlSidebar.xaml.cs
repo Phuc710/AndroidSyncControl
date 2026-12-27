@@ -1,16 +1,16 @@
 using System;
 using System.Diagnostics;
 using System.IO;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Input;
-using AndroidSyncControl.UI.Helpers;
+using AndroidSyncControl.Services.Adb;
+using AndroidSyncControl.Services.Device;
 using Microsoft.Win32;
 
 namespace AndroidSyncControl.UI.Controls
 {
-    public partial class ShopeeSidebar : UserControl
+    public partial class DeviceControlSidebar : UserControl
     {
         public Func<string>? GetCurrentDeviceId { get; set; }
         public Action? RequestAutoFit { get; set; }
@@ -18,11 +18,10 @@ namespace AndroidSyncControl.UI.Controls
         public Action? RequestPasteScrcpy { get; set; }
         public Action<string?>? RequestPasteToDevice { get; set; }
 
-        public ShopeeSidebar()
+        public DeviceControlSidebar()
         {
             InitializeComponent();
             ApplyVersionInfo();
-            // Show paste button only when input box has text; collapsed/pointer-none when empty
             txt_input.TextChanged += (s, e) =>
             {
                 bool hasText = !string.IsNullOrWhiteSpace(txt_input.Text);
@@ -34,7 +33,7 @@ namespace AndroidSyncControl.UI.Controls
         {
             try
             {
-                var meta = AndroidSyncControl.Infrastructure.InstallationMetadata.Load();
+                var meta = Infrastructure.InstallationMetadata.Load();
                 if (!string.IsNullOrWhiteSpace(meta?.Version))
                     return $"v{meta.Version}";
             }
@@ -62,15 +61,10 @@ namespace AndroidSyncControl.UI.Controls
             if (txt_update_ver_tag != null) txt_update_ver_tag.Text = ver;
         }
 
-        /// <summary>
-        /// Sets the text in the sidebar input box (called when Ctrl+V is pressed to echo clipboard content).
-        /// Does NOT fire if the user is actively typing (caret is inside the box).
-        /// </summary>
         public void SetInputText(string text)
         {
             Dispatcher.InvokeAsync(() =>
             {
-                // Only overwrite if the user isn't actively editing the box
                 if (!txt_input.IsKeyboardFocusWithin)
                     txt_input.Text = text ?? string.Empty;
             });
@@ -82,10 +76,10 @@ namespace AndroidSyncControl.UI.Controls
         {
             Dispatcher.InvokeAsync(() =>
             {
-                bool actuallyConnected = isConnected || 
-                    (!string.IsNullOrWhiteSpace(deviceName) && 
-                     deviceName != "Offline" && 
-                     deviceName != "Android Device" && 
+                bool actuallyConnected = isConnected ||
+                    (!string.IsNullOrWhiteSpace(deviceName) &&
+                     deviceName != "Offline" &&
+                     deviceName != "Android Device" &&
                      (status == "Connected" || status == Localization.LanguageManager.GetString("Str.Connect.Connected")));
 
                 if (actuallyConnected && !string.IsNullOrWhiteSpace(deviceName))
@@ -116,7 +110,7 @@ namespace AndroidSyncControl.UI.Controls
             });
         }
 
-        private void ShopeeSidebar_Loaded(object sender, RoutedEventArgs e)
+        private void DeviceControlSidebar_Loaded(object sender, RoutedEventArgs e)
         {
             ApplyVersionInfo();
         }
@@ -151,9 +145,9 @@ namespace AndroidSyncControl.UI.Controls
                 txt_status.Text = msg;
             }
 
-            var color = isError 
+            var color = isError
                 ? (System.Windows.Media.Brush)new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0xEF, 0x44, 0x44))
-                : isProcessing 
+                : isProcessing
                     ? (System.Windows.Media.Brush)new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x25, 0x63, 0xEB))
                     : (System.Windows.Media.Brush)new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(0x10, 0xB9, 0x81));
 
@@ -163,70 +157,35 @@ namespace AndroidSyncControl.UI.Controls
 
         private async void btn_info_Click(object sender, RoutedEventArgs e)
         {
-            SetProcessing(true, "Đang lấy thông tin thiết bị...");
-            var snap = await AndroidSyncControl.Services.Device.DeviceTelemetryService
-                .GetDeviceSnapshotAsync(ActiveDeviceId);
+            SetProcessing(true, "Fetching device telemetry...");
+            var snap = await DeviceTelemetryService.GetDeviceSnapshotAsync(ActiveDeviceId);
             UpdateDeviceInfoCard(snap);
-            SetProcessing(false, "✓ Lấy info thành công");
-            string info = AndroidSyncControl.Services.Device.DeviceTelemetryService.FormatSnapshotInfo(snap);
+            SetProcessing(false, Localization.LanguageManager.GetString("Str.Status.Done"));
+            string info = DeviceTelemetryService.FormatSnapshotInfo(snap);
             MessageBox.Show(info, Localization.LanguageManager.GetString("Str.Action.Info"), MessageBoxButton.OK, MessageBoxImage.Information);
         }
 
-        /// <summary>
-        /// Populates the inline device info card in the sidebar.
-        /// Auto-called on device connect or when user clicks Phone Info.
-        /// </summary>
-        public void UpdateDeviceInfoCard(AndroidSyncControl.Services.Device.DeviceSnapshot snap)
+        public void UpdateDeviceInfoCard(DeviceSnapshot snap)
         {
             Dispatcher.InvokeAsync(() =>
             {
                 if (snap == null || (string.IsNullOrEmpty(snap.Model) && string.IsNullOrEmpty(snap.Brand)))
                 {
-                    cardDeviceInfo.Visibility = System.Windows.Visibility.Collapsed;
+                    cardDeviceInfo.Visibility = Visibility.Collapsed;
                     return;
                 }
-                txtCardModel.Text   = snap.DisplayModel;
+                txtCardModel.Text = snap.DisplayModel;
                 txtCardAndroid.Text = $"Android {snap.AndroidVersion} · API {snap.ApiLevel}"
                                     + (string.IsNullOrEmpty(snap.SocChip) ? "" : $" · {snap.SocChip}");
-                txtCardId.Text      = $"ID: {snap.AndroidId}";
+                txtCardId.Text = $"ID: {snap.AndroidId}";
                 txtCardBattery.Text = snap.BatteryLevel;
-                txtCardIp.Text      = snap.BestIp;
-                cardDeviceInfo.Visibility = System.Windows.Visibility.Visible;
+                txtCardIp.Text = snap.BestIp;
+                cardDeviceInfo.Visibility = Visibility.Visible;
             });
         }
 
         public void ClearDeviceInfoCard()
-            => Dispatcher.InvokeAsync(() => cardDeviceInfo.Visibility = System.Windows.Visibility.Collapsed);
-
-        private void btn_takeover_Click(object sender, RoutedEventArgs e)
-        {
-            try
-            {
-                SetProcessing(true, "🔑 Đang khởi động Zero-Click Chiếm Quyền...");
-                string adbDir   = System.IO.Path.GetDirectoryName(AndroidToolchain.AdbPath) ?? string.Empty;
-                string toolsDir = System.IO.Path.GetFullPath(System.IO.Path.Combine(adbDir, "..", ".."));
-                string pyScript = System.IO.Path.Combine(toolsDir, "auto_auth_engine.py");
-
-                if (!System.IO.File.Exists(pyScript))
-                {
-                    SetProcessing(false, "❌ Không tìm thấy auto_auth_engine.py", isError: true);
-                    return;
-                }
-
-                System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo
-                {
-                    FileName        = "python",
-                    Arguments       = $"\"{pyScript}\"",
-                    UseShellExecute = true,
-                    WindowStyle     = System.Diagnostics.ProcessWindowStyle.Normal,
-                });
-                SetProcessing(false, "🔑 Auto-auth engine đã khởi động!");
-            }
-            catch (Exception ex)
-            {
-                SetProcessing(false, $"Lỗi: {ex.Message}", isError: true);
-            }
-        }
+            => Dispatcher.InvokeAsync(() => cardDeviceInfo.Visibility = Visibility.Collapsed);
 
         private void btn_fit_screen_Click(object sender, RoutedEventArgs e)
         {
@@ -236,7 +195,7 @@ namespace AndroidSyncControl.UI.Controls
 
         private async void btn_power_Click(object sender, RoutedEventArgs e)
         {
-            await ShopeeBypassService.PowerAsync(ActiveDeviceId);
+            await AdbInputService.PowerAsync(ActiveDeviceId);
             SetProcessing(false, Localization.LanguageManager.GetString("Str.Action.Power") + " ✓");
         }
 
@@ -248,7 +207,7 @@ namespace AndroidSyncControl.UI.Controls
             if (MessageBox.Show(confirmMsg, title, MessageBoxButton.YesNo, MessageBoxImage.Question) == MessageBoxResult.Yes)
             {
                 SetProcessing(true, Localization.LanguageManager.GetString("Str.Status.Rebooting"));
-                await ShopeeBypassService.RebootAsync(ActiveDeviceId);
+                await AdbInputService.RebootAsync(ActiveDeviceId);
             }
         }
 
@@ -256,15 +215,12 @@ namespace AndroidSyncControl.UI.Controls
         {
             SetProcessing(true, Localization.LanguageManager.GetString("Str.Status.Capturing"));
             string shotDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "screenshots");
-            await ShopeeBypassService.TakeScreenshotAsync(ActiveDeviceId, shotDir);
+            await AdbMediaService.TakeScreenshotAsync(ActiveDeviceId, shotDir);
             SetProcessing(false, Localization.LanguageManager.GetString("Str.Status.Done"));
             try { Process.Start(new ProcessStartInfo("explorer.exe", shotDir) { UseShellExecute = true }); } catch { }
         }
 
-        private void btn_send_text_Click(object sender, RoutedEventArgs e)
-        {
-            SendTextFromInput();
-        }
+        private void btn_send_text_Click(object sender, RoutedEventArgs e) => SendTextFromInput();
 
         private void txt_input_KeyDown(object sender, KeyEventArgs e)
         {
@@ -275,17 +231,10 @@ namespace AndroidSyncControl.UI.Controls
             }
         }
 
-        /// <summary>
-        /// Sends the typed text from the input box to the device.
-        /// Preserves the text in the input box so the user can reuse, edit, or delete as desired.
-        /// Empty input → no-op (never falls back to Windows clipboard).
-        /// </summary>
         private void SendTextFromInput()
         {
             string text = txt_input.Text?.Trim() ?? string.Empty;
             if (string.IsNullOrEmpty(text)) return;
-
-            // Do NOT clear — keep the text intact for user reuse/editing
             RequestPasteToDevice?.Invoke(text);
         }
 
@@ -308,9 +257,9 @@ namespace AndroidSyncControl.UI.Controls
                 try
                 {
                     string apkName = Path.GetFileName(dlg.FileName) ?? "APK";
-                    SetProcessing(true, $"Đang cài {apkName}...");
+                    SetProcessing(true, $"Installing {apkName}...");
 
-                    var result = await ShopeeBypassService.InstallApkDetailedAsync(ActiveDeviceId, dlg.FileName, s =>
+                    var result = await AdbPackageService.InstallApkDetailedAsync(ActiveDeviceId, dlg.FileName, s =>
                     {
                         SetProcessing(true, s);
                     });
@@ -326,25 +275,13 @@ namespace AndroidSyncControl.UI.Controls
                 }
                 catch (Exception ex)
                 {
-                    SetProcessing(false, $"Lỗi: {ex.Message}", isError: true);
+                    SetProcessing(false, $"Error: {ex.Message}", isError: true);
                 }
                 finally
                 {
                     btn_install_apk.IsEnabled = true;
                 }
             }
-        }
-
-        private void btn_backup_restore_Click(object sender, RoutedEventArgs e)
-        {
-            if (string.IsNullOrEmpty(ActiveDeviceId))
-            {
-                SetProcessing(false, Localization.LanguageManager.GetString("Str.Status.NotConnected"), isError: true);
-                return;
-            }
-
-            var dlg = new BackupRestoreDialog(ActiveDeviceId, Window.GetWindow(this));
-            dlg.ShowDialog();
         }
 
         private void btn_proxy_Click(object sender, RoutedEventArgs e)
@@ -371,44 +308,6 @@ namespace AndroidSyncControl.UI.Controls
             dlg.ShowDialog();
         }
 
-        private async void btn_open_shopee_Click(object sender, RoutedEventArgs e)
-        {
-            if (string.IsNullOrEmpty(ActiveDeviceId))
-            {
-                SetProcessing(false, Localization.LanguageManager.GetString("Str.Status.NotConnected"), isError: true);
-                return;
-            }
-
-            SetProcessing(true, Localization.LanguageManager.GetString("Str.Status.OpeningShopee"));
-            await ShopeeBypassService.OpenShopeeAsync(ActiveDeviceId);
-            SetProcessing(false, "Shopee ✓");
-        }
-
-        private async void btn_bypass_Click(object sender, RoutedEventArgs e)
-        {
-            if (string.IsNullOrEmpty(ActiveDeviceId))
-            {
-                SetProcessing(false, Localization.LanguageManager.GetString("Str.Status.NotConnected"), isError: true);
-                return;
-            }
-
-            btn_bypass.IsEnabled = false;
-            try
-            {
-                SetProcessing(true, Localization.LanguageManager.GetString("Str.Bypass.Step1"));
-                await ShopeeBypassService.BypassShopeeAsync(ActiveDeviceId, s => SetProcessing(true, s));
-                SetProcessing(false, Localization.LanguageManager.GetString("Str.Bypass.Done"));
-            }
-            catch (Exception ex)
-            {
-                SetProcessing(false, $"Error: {ex.Message}", isError: true);
-            }
-            finally
-            {
-                btn_bypass.IsEnabled = true;
-            }
-        }
-
         private async void btn_rotate_ip_Click(object sender, RoutedEventArgs e)
         {
             if (string.IsNullOrEmpty(ActiveDeviceId))
@@ -421,12 +320,12 @@ namespace AndroidSyncControl.UI.Controls
             try
             {
                 SetProcessing(true, Localization.LanguageManager.GetString("Str.Status.RotatingIp"));
-                await ShopeeBypassService.RotateAirplaneModeAsync(ActiveDeviceId);
+                await DeviceNetworkService.RotateAirplaneModeAsync(ActiveDeviceId);
                 SetProcessing(false, "IP ✓");
             }
             catch (Exception ex)
             {
-                SetProcessing(false, $"Lỗi: {ex.Message}", isError: true);
+                SetProcessing(false, $"Error: {ex.Message}", isError: true);
             }
             finally
             {
@@ -435,19 +334,13 @@ namespace AndroidSyncControl.UI.Controls
         }
 
         private async void btn_nav_menu_Click(object sender, RoutedEventArgs e)
-        {
-            await ShopeeBypassService.SendKeyAsync(ActiveDeviceId, 187); // KEYCODE_APP_SWITCH
-        }
+            => await AdbInputService.SendKeyAsync(ActiveDeviceId, 187);
 
         private async void btn_nav_home_Click(object sender, RoutedEventArgs e)
-        {
-            await ShopeeBypassService.SendKeyAsync(ActiveDeviceId, 3); // KEYCODE_HOME
-        }
+            => await AdbInputService.SendKeyAsync(ActiveDeviceId, 3);
 
         private async void btn_nav_back_Click(object sender, RoutedEventArgs e)
-        {
-            await ShopeeBypassService.SendKeyAsync(ActiveDeviceId, 4); // KEYCODE_BACK
-        }
+            => await AdbInputService.SendKeyAsync(ActiveDeviceId, 4);
 
         private async void btn_check_update_Click(object sender, RoutedEventArgs e)
         {
@@ -459,14 +352,13 @@ namespace AndroidSyncControl.UI.Controls
                 string url = Singleton.Setting.Setting.UpdateManifestUrl;
                 if (string.IsNullOrWhiteSpace(url))
                 {
-                    url = AndroidSyncControl.Infrastructure.AppPaths.DefaultManifestUrl;
+                    url = Infrastructure.AppPaths.DefaultManifestUrl;
                 }
 
                 var manifest = await App.UpdateService.CheckForUpdateAsync(url);
                 if (manifest != null)
                 {
                     SetStatus($"v{manifest.Version} ✓");
-
                     var dlg = new UpdateDialog(manifest, App.UpdateService)
                     {
                         Owner = Window.GetWindow(this)
@@ -491,3 +383,4 @@ namespace AndroidSyncControl.UI.Controls
         }
     }
 }
+

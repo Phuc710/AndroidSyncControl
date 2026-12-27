@@ -237,7 +237,7 @@ $manifest = [PSCustomObject]@{
             "Production packaging pipeline release v$Version",
             "Independent rollback-capable update engine (AndroidSyncControl.Updater)",
             "3-tier persistent data isolation (App vs LocalAppData vs Agent-Data)",
-            "Universal Android mirroring and automated bypass engine"
+            "Universal Android screen mirroring and ADB device control suite"
         )
     }
     minimumSupportedVersion = "1.0.0"

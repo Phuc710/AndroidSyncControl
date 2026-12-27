@@ -9,16 +9,14 @@ Tài liệu này mô tả chi tiết kiến trúc kỹ thuật của giải phá
 Dự án được tổ chức theo tiêu chuẩn **1 Product Chính — Runtime Tập Trung — Zero Duplicate**:
 
 ```
-AndroidSyncControl (ROOT_Shopee)/
+AndroidSyncControl/
 │
 ├── src/
 │   ├── AndroidSyncControl/             # Ứng dụng Desktop chính (WPF .NET 8)
 │   └── AndroidSyncControl.Updater/     # Tiến trình Updater độc lập (Out-of-process)
 │
 ├── tests/
-│   ├── AndroidSyncControl.Tests/       # Unit & Integration Tests (AppPaths, Manifest, Isolation)
-│   ├── AndroidSyncControl.Agent.Tests/ # (Planned) Tests kiểm thử Agent Engine
-│   └── AndroidSyncControl.IntegrationTests/ # (Planned) Tests tích hợp Runtime
+│   └── AndroidSyncControl.Tests/       # Unit & Integration Tests (AppPaths, Manifest, Localization)
 │
 ├── installer/
 │   └── setup.nsi                       # Kịch bản đóng gói NSIS Installer 1-click
@@ -36,10 +34,8 @@ AndroidSyncControl (ROOT_Shopee)/
 ├── docs/                               # Bộ tài liệu hướng dẫn kỹ thuật
 │   ├── 01-user-guide.md
 │   ├── 02-architecture.md
-│   ├── 03-bypass-mechanism.md
 │   ├── 04-troubleshooting.md
-│   ├── 05-agent-learning-system.md
-│   └── 06-packaging-and-update.md      # Đặc tả quy trình Release & Update
+│   └── 08-packaging-and-update.md      # Đặc tả quy trình Release & Update
 │
 ├── VERSION                             # File SemVer phiên bản (1.0.0)
 ├── config/                             # File cấu hình mẫu

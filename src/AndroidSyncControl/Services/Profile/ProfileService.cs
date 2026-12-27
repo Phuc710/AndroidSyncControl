@@ -34,9 +34,9 @@ namespace AndroidSyncControl.Services.Profile
 
             if (Profiles.Count == 0)
             {
-                Profiles.Add(new DeviceProfile { Name = "Mặc định", Description = "Profile cơ bản" });
-                Profiles.Add(new DeviceProfile { Name = "Shopee VN 4G", Description = "Profile chuyên chạy tài khoản Shopee qua 4G" });
-                Profiles.Add(new DeviceProfile { Name = "Shopee Proxy US/SG", Description = "Profile chạy qua Proxy dân cư sạch" });
+                Profiles.Add(new DeviceProfile { Name = "Mặc định", Description = "Cấu hình chuẩn kết nối trực tiếp" });
+                Profiles.Add(new DeviceProfile { Name = "4G Cellular", Description = "Cấu hình kết nối qua mạng di động 4G" });
+                Profiles.Add(new DeviceProfile { Name = "Proxy Gateway", Description = "Cấu hình kết nối qua Local Proxy Gateway" });
                 SaveProfiles();
             }
         }

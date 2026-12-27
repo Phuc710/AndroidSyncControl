@@ -191,7 +191,7 @@
             </Grid>
         </Grid>
 
-        <!-- Clean Right Sidebar matching reference design -->
-        <ctrl:ShopeeSidebar x:Name="shopeeSidebar" Grid.Column="1"/>
+        <!-- Clean Right Sidebar -->
+        <ctrl:DeviceControlSidebar x:Name="deviceSidebar" Grid.Column="1"/>
     </Grid>
 </Window>

@@ -92,5 +92,25 @@ namespace AndroidSyncControl.UI.Helpers
 
             return "scrcpy.exe";
         }
+
+        /// <summary>
+        /// Launches scrcpy in OTG mode to allow mouse/keyboard authorization on devices with broken screens.
+        /// </summary>
+        public static void LaunchOtgAuthorizeAssistant(string deviceId)
+        {
+            if (string.IsNullOrEmpty(deviceId)) return;
+            try
+            {
+                var psi = new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = ScrcpyPath,
+                    Arguments = $"--otg -s {deviceId} --window-title \"OTG_AUTHORIZE_{deviceId}\"",
+                    UseShellExecute = true
+                };
+                psi.EnvironmentVariables["ADB"] = AdbPath;
+                System.Diagnostics.Process.Start(psi);
+            }
+            catch { }
+        }
     }
 }

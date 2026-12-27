@@ -229,7 +229,7 @@ namespace AndroidSyncControl.UI.Helpers
                     if (string.IsNullOrEmpty(detectedDevice))
                     {
                         // Fallback probe in case track-devices is still starting or missed an event
-                        detectedDevice = await ShopeeBypassService.GetActiveDeviceAsync();
+                        detectedDevice = await DeviceTelemetryService.GetActiveDeviceAsync();
                         if (!string.IsNullOrEmpty(detectedDevice))
                         {
                             lock (_deviceLock)
@@ -271,7 +271,7 @@ namespace AndroidSyncControl.UI.Helpers
                         {
                             try
                             {
-                                var model = await ShopeeBypassService.GetDeviceModelAsync(detectedDevice);
+                                var model = await DeviceTelemetryService.GetDeviceModelAsync(detectedDevice);
                                 if (!string.IsNullOrEmpty(model) && detectedDevice.Equals(ActiveDeviceId, StringComparison.OrdinalIgnoreCase))
                                 {
                                     ActiveDeviceModel = model;

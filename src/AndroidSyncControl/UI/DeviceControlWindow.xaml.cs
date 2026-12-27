@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Input;
 using System.Windows.Media;
+using AndroidSyncControl.Services.Adb;
 using AndroidSyncControl.Services.Device;
 using AndroidSyncControl.UI.Helpers;
 using TqkLibrary.AdbDotNet;
@@ -67,13 +68,13 @@ namespace AndroidSyncControl.UI
             // Enforce canonical ADB path (KR-01) so TqkLibrary.Scrcpy never spawns a mismatched ADB daemon
             Adb.AdbPath = AndroidToolchain.AdbPath;
 
-            this.Title = $"AndroidSyncControl {Controls.ShopeeSidebar.GetDisplayVersion()}";
+            this.Title = $"AndroidSyncControl {Controls.DeviceControlSidebar.GetDisplayVersion()}";
 
-            shopeeSidebar.GetCurrentDeviceId = () => _activeDeviceId;
-            shopeeSidebar.RequestAutoFit = AutoFitWindowToDevice;
-            shopeeSidebar.RequestFocusScrcpy = FocusScrcpy;
-            shopeeSidebar.RequestPasteScrcpy = TriggerScrcpyPaste;
-            shopeeSidebar.RequestPasteToDevice = (txt) => PasteClipboardToDevice(txt);
+            deviceSidebar.GetCurrentDeviceId = () => _activeDeviceId;
+            deviceSidebar.RequestAutoFit = AutoFitWindowToDevice;
+            deviceSidebar.RequestFocusScrcpy = FocusScrcpy;
+            deviceSidebar.RequestPasteScrcpy = TriggerScrcpyPaste;
+            deviceSidebar.RequestPasteToDevice = (txt) => PasteClipboardToDevice(txt);
 
             this.PreviewKeyDown += Window_PreviewKeyDown;
             Localization.LanguageManager.LanguageChanged += OnLanguageChanged;
@@ -102,7 +103,7 @@ namespace AndroidSyncControl.UI
         {
             if (!string.IsNullOrEmpty(_activeDeviceId) && _scrcpy?.IsConnected == true)
             {
-                shopeeSidebar.UpdateConnectionStatus(
+                deviceSidebar.UpdateConnectionStatus(
                     string.IsNullOrEmpty(_activeDeviceModel) ? _activeDeviceId : _activeDeviceModel,
                     Localization.LanguageManager.GetString("Str.Connect.Connected"),
                     "#10B981",
@@ -189,7 +190,7 @@ namespace AndroidSyncControl.UI
                 txtStatusTitle.Text = Localization.LanguageManager.GetString("Str.Connect.Title");
                 txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Connecting");
                 ShowSpinnerOverlay(Localization.LanguageManager.GetString("Str.Connect.Connecting"), Color.FromRgb(0x25, 0x63, 0xEB));
-                shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Connecting"), "#2563EB", false);
+                deviceSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Connecting"), "#2563EB", false);
             });
 
             try
@@ -214,7 +215,7 @@ namespace AndroidSyncControl.UI
                         txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Detail");
                         overlayPanel.Visibility = Visibility.Visible;
                         ShowConnectButtonOverlay("Str.Connect.BtnConnect", "\uE839");
-                        shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Searching"), "#2563EB", false);
+                        deviceSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Searching"), "#2563EB", false);
                     });
                     return false;
                 }
@@ -224,7 +225,7 @@ namespace AndroidSyncControl.UI
                 // Fetch device model in parallel with scrcpy connect
                 var modelTask = Task.Run(async () =>
                 {
-                    try { return await ShopeeBypassService.GetDeviceModelAsync(targetSerial); }
+                    try { return await DeviceTelemetryService.GetDeviceModelAsync(targetSerial); }
                     catch { return string.Empty; }
                 }, token);
 
@@ -319,7 +320,7 @@ namespace AndroidSyncControl.UI
                         txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Detail");
                         overlayPanel.Visibility = Visibility.Visible;
                         ShowConnectButtonOverlay("Str.Connect.BtnRetry", "\uE72C");
-                        shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Disconnected"), "#EF4444", false);
+                        deviceSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Disconnected"), "#EF4444", false);
                     });
                     return false;
                 }
@@ -352,8 +353,8 @@ namespace AndroidSyncControl.UI
                     scrcpyHostContainer.Visibility = Visibility.Visible;
 
                     this.Title = $"AndroidSyncControl - {model} ({targetSerial})";
-                    shopeeSidebar.GetCurrentDeviceId = () => _activeDeviceId;
-                    shopeeSidebar.UpdateConnectionStatus(
+                    deviceSidebar.GetCurrentDeviceId = () => _activeDeviceId;
+                    deviceSidebar.UpdateConnectionStatus(
                         model,
                         Localization.LanguageManager.GetString("Str.Connect.Connected"),
                         "#10B981",
@@ -368,7 +369,7 @@ namespace AndroidSyncControl.UI
                     try
                     {
                         var snap = await DeviceTelemetryService.GetDeviceSnapshotAsync(targetSerial);
-                        shopeeSidebar.UpdateDeviceInfoCard(snap);
+                        deviceSidebar.UpdateDeviceInfoCard(snap);
                     }
                     catch { }
                 }, token);
@@ -389,7 +390,7 @@ namespace AndroidSyncControl.UI
                     txtStatusDetail.Text = ex.Message;
                     overlayPanel.Visibility = Visibility.Visible;
                     ShowConnectButtonOverlay("Str.Connect.BtnRetry", "\uE72C");
-                    shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Disconnected"), "#EF4444", false);
+                    deviceSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Disconnected"), "#EF4444", false);
                 });
                 return false;
             }
@@ -410,7 +411,7 @@ namespace AndroidSyncControl.UI
                 txtStatusDetail.Text = Localization.LanguageManager.GetString("Str.Connect.Detail");
                 overlayPanel.Visibility = Visibility.Visible;
                 ShowConnectButtonOverlay("Str.Connect.BtnRetry", "\uE72C");
-                shopeeSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Disconnected"), "#94A3B8", false);
+                deviceSidebar.UpdateConnectionStatus(null, Localization.LanguageManager.GetString("Str.Connect.Disconnected"), "#94A3B8", false);
             });
 
             // Auto-reconnect once device returns online
@@ -448,7 +449,7 @@ namespace AndroidSyncControl.UI
             Dispatcher.BeginInvoke(new Action(() =>
             {
                 try { Clipboard.SetText(data); } catch { }
-                shopeeSidebar.SetInputText(data);
+                deviceSidebar.SetInputText(data);
             }));
         }
 
@@ -546,20 +547,20 @@ namespace AndroidSyncControl.UI
 
                 if (string.IsNullOrEmpty(text))
                 {
-                    shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.EmptyClipboard"));
+                    deviceSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.EmptyClipboard"));
                     return;
                 }
 
                 if (string.IsNullOrEmpty(_activeDeviceId))
                 {
-                    shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
+                    deviceSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
                     return;
                 }
 
                 if (!fromInputBox)
-                    shopeeSidebar.SetInputText(text);
+                    deviceSidebar.SetInputText(text);
 
-                shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.Pasting"));
+                deviceSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.Pasting"));
 
                 // Match upstream TqkLibrary.Scrcpy.Wpf (ScrcpyControl.xaml.cs):
                 // Control.SetClipboard(text, paste: true) sets Android clipboard and injects PASTE directly over scrcpy control socket.
@@ -572,15 +573,15 @@ namespace AndroidSyncControl.UI
 
                 if (!pasted)
                 {
-                    await ShopeeBypassService.DirectClipboardPasteAsync(_activeDeviceId, text);
+                    await AdbInputService.DirectClipboardPasteAsync(_activeDeviceId, text);
                 }
 
-                shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.Done"));
+                deviceSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.Done"));
                 FocusScrcpy();
             }
             catch (Exception ex)
             {
-                shopeeSidebar.SetStatus($"Error: {ex.Message}");
+                deviceSidebar.SetStatus($"Error: {ex.Message}");
                 Log($"PasteClipboardToDevice error: {ex.Message}");
             }
         }
@@ -589,7 +590,7 @@ namespace AndroidSyncControl.UI
         {
             if (string.IsNullOrEmpty(_activeDeviceId))
             {
-                shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
+                deviceSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
                 return;
             }
 
@@ -603,18 +604,18 @@ namespace AndroidSyncControl.UI
             {
                 _ = Task.Run(async () =>
                 {
-                    try { await ShopeeBypassService.RunAdbAsync(_activeDeviceId, "shell input keyevent 29 --meta 4096", 1500); }
+                    try { await AdbExecutor.RunAdbAsync(_activeDeviceId, "shell input keyevent 29 --meta 4096", 1500); }
                     catch { }
                 });
             }
-            shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.SelectAll"));
+            deviceSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.SelectAll"));
         }
 
         public async void CopyFromDevice()
         {
             if (string.IsNullOrEmpty(_activeDeviceId))
             {
-                shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
+                deviceSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.NotConnected"));
                 return;
             }
 
@@ -629,7 +630,7 @@ namespace AndroidSyncControl.UI
                 }
                 else
                 {
-                    await ShopeeBypassService.RunAdbAsync(_activeDeviceId, "shell input keyevent 31 --meta 4096", 1500);
+                    await AdbExecutor.RunAdbAsync(_activeDeviceId, "shell input keyevent 31 --meta 4096", 1500);
                     await Task.Delay(120);
                     text = SafeGetClipboardText();
                 }
@@ -637,9 +638,9 @@ namespace AndroidSyncControl.UI
                 if (!string.IsNullOrEmpty(text))
                 {
                     SafeSetClipboardText(text);
-                    shopeeSidebar.SetInputText(text);
+                    deviceSidebar.SetInputText(text);
                 }
-                shopeeSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.Copied"));
+                deviceSidebar.SetStatus(Localization.LanguageManager.GetString("Str.Status.Copied"));
             }
             catch (Exception ex)
             {
@@ -662,7 +663,7 @@ namespace AndroidSyncControl.UI
                 }
                 else
                 {
-                    await ShopeeBypassService.RunAdbAsync(_activeDeviceId, "shell input keyevent 52 --meta 4096", 1500);
+                    await AdbExecutor.RunAdbAsync(_activeDeviceId, "shell input keyevent 52 --meta 4096", 1500);
                     await Task.Delay(120);
                     text = SafeGetClipboardText();
                 }
@@ -670,7 +671,7 @@ namespace AndroidSyncControl.UI
                 if (!string.IsNullOrEmpty(text))
                 {
                     SafeSetClipboardText(text);
-                    shopeeSidebar.SetInputText(text);
+                    deviceSidebar.SetInputText(text);
                 }
             }
             catch (Exception ex)

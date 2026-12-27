@@ -28,7 +28,7 @@ namespace AndroidSyncControl.Services.Device
         public string WlanIp        { get; init; } = string.Empty;
         public string MobileIp      { get; init; } = string.Empty;
         public string VpnIp         { get; init; } = string.Empty;
-        // Derived helpers: prefer real Public IP (what Shopee actually sees) over local/CGNAT IP
+        // Derived helpers: prefer real Public IP over local/CGNAT IP
         public string BestIp        => !string.IsNullOrEmpty(PublicIp) ? PublicIp
                                      : !string.IsNullOrEmpty(VpnIp)    ? VpnIp
                                      : !string.IsNullOrEmpty(MobileIp) ? MobileIp
@@ -299,7 +299,7 @@ namespace AndroidSyncControl.Services.Device
             return sb.ToString().TrimEnd();
         }
 
-        /// <summary>Legacy adapter — still used by ShopeeSidebar "Phone Info" button (MessageBox flow).</summary>
+        /// <summary>Adapter used by DeviceControlSidebar "Phone Info" button (MessageBox flow).</summary>
         public static async Task<string> GetPhoneInfoAsync(string deviceId)
         {
             var snap = await GetDeviceSnapshotAsync(deviceId);

@@ -55,7 +55,7 @@ namespace AndroidSyncControl.UI
                 {
                     if (item.Status.Contains("Chưa Ủy Quyền") || item.Status.Contains("Unauthorized"))
                     {
-                        ShopeeBypassService.LaunchOtgAuthorizeAssistant(item.Serial);
+                        AndroidToolchain.LaunchOtgAuthorizeAssistant(item.Serial);
                     }
                     else
                     {
@@ -125,33 +125,11 @@ namespace AndroidSyncControl.UI
                 {
                     OpenControlForDevice(readyDevices[0].Serial);
                 }
-                // If unauthorized device found and no control window → auto-launch zero-click auth
+                // If unauthorized device found and no control window → prompt OTG assistant
                 else if (_deviceList.Any(d => d.Status.Contains("Chưa Ủy Quyền")))
                 {
                     var unauth = _deviceList.First(d => d.Status.Contains("Chưa Ủy Quyền"));
-                    txtFooterSummary.Text = $"🔑 Phát hiện máy chưa ủy quyền {unauth.Serial} — đang chạy auto-auth...";
-                    // Run zero-click auth in background process (auto_auth_engine.py)
-                    _ = Task.Run(() =>
-                    {
-                        try
-                        {
-                            string pyScript = System.IO.Path.Combine(
-                                System.IO.Path.GetDirectoryName(AndroidToolchain.AdbPath) ?? string.Empty,
-                                "..", "..", "auto_auth_engine.py");
-                            if (System.IO.File.Exists(pyScript))
-                            {
-                                var psi = new System.Diagnostics.ProcessStartInfo
-                                {
-                                    FileName = "python",
-                                    Arguments = $"\"{pyScript}\"",
-                                    UseShellExecute = true,
-                                    WindowStyle = System.Diagnostics.ProcessWindowStyle.Minimized,
-                                };
-                                System.Diagnostics.Process.Start(psi);
-                            }
-                        }
-                        catch { }
-                    });
+                    txtFooterSummary.Text = $"Phát hiện thiết bị chưa ủy quyền RSA: {unauth.Serial} (Double-click để mở OTG Assistant)";
                 }
             });
         }
@@ -173,7 +151,6 @@ namespace AndroidSyncControl.UI
 
                 txtPageTitle.Text = "Quản Lý Thiết Bị Android";
                 txtPageSubtitle.Text = "Danh sách thiết bị kết nối, điều khiển đơn lẻ và thực thi tự động hóa hàng loạt";
-                btnHeaderBypassAll.Visibility = Visibility.Visible;
             }
             else if (rbNavProxies.IsChecked == true)
             {
@@ -184,7 +161,6 @@ namespace AndroidSyncControl.UI
 
                 txtPageTitle.Text = "Quản Lý Danh Sách Proxy & Gateway";
                 txtPageSubtitle.Text = "Cấu hình HTTP/SOCKS5, xác thực credentials, Local Gateway (127.0.0.1:9000+) và tự động gán vào thiết bị";
-                btnHeaderBypassAll.Visibility = Visibility.Collapsed;
 
                 _proxyVM.RefreshStats();
                 UpdateProxyEmptyState();
@@ -198,7 +174,6 @@ namespace AndroidSyncControl.UI
 
                 txtPageTitle.Text = "Trung Tâm Điều Khiển Đồng Bộ (Multi-Device Sync)";
                 txtPageSubtitle.Text = "Sao chép toàn bộ thao tác vuốt, chạm, gõ phím từ thiết bị chủ sang toàn bộ thiết bị con";
-                btnHeaderBypassAll.Visibility = Visibility.Collapsed;
 
                 if (cboMasterDevice.SelectedItem == null && _deviceList.Count > 0)
                 {
@@ -214,7 +189,6 @@ namespace AndroidSyncControl.UI
 
                 txtPageTitle.Text = "Cấu Hình Hệ Thống & Cổng";
                 txtPageSubtitle.Text = "Thiết lập đường dẫn ADB, Port Base và chu kỳ kiểm tra tự động";
-                btnHeaderBypassAll.Visibility = Visibility.Collapsed;
 
                 LoadSettingsToUi();
             }
@@ -232,7 +206,7 @@ namespace AndroidSyncControl.UI
             try
             {
                 txtFooterSummary.Text = "Đang quét thiết bị kết nối qua ADB...";
-                var entries = await ShopeeBypassService.GetAllDeviceEntriesAsync();
+                var entries = await DeviceTelemetryService.GetAllDeviceEntriesAsync();
 
                 // Fan-out: query each device in parallel using DeviceSnapshot
                 var tasks = entries.Select(async entry =>
@@ -406,43 +380,13 @@ namespace AndroidSyncControl.UI
         // DEVICE BATCH OPERATIONS
         // ═════════════════════════════════════════════════════════════════════
 
-        private async Task RunSingleDeviceBypassAsync(DeviceItemViewModel dev)
-        {
-            dev.IsBusy = true;
-            dev.Status = "Bắt đầu bypass...";
-            dev.StatusColor = "#F59E0B";
-            dev.Progress = 15;
-
-            bool success = await ShopeeBypassService.BypassShopeeAsync(dev.Serial, step =>
-            {
-                Dispatcher.InvokeAsync(() =>
-                {
-                    dev.Status = step;
-                    if (dev.Progress < 85) dev.Progress += 15;
-                });
-            });
-
-            dev.IsBusy = false;
-            dev.Progress = 100;
-            if (success)
-            {
-                dev.Status = "Bypass thành công";
-                dev.StatusColor = "#10B981";
-            }
-            else
-            {
-                dev.Status = "Bypass thất bại";
-                dev.StatusColor = "#EF4444";
-            }
-        }
-
         private async Task RotateSingleDeviceIpAsync(DeviceItemViewModel dev)
         {
             dev.IsBusy = true;
             dev.Status = "Đang gạt Airplane mode...";
             dev.StatusColor = "#F59E0B";
 
-            await ShopeeBypassService.RotateAirplaneModeAsync(dev.Serial);
+            await DeviceNetworkService.RotateAirplaneModeAsync(dev.Serial);
 
             string newIp = await DeviceNetworkService.GetCurrentMobileIpAsync(dev.Serial);
             dev.IsBusy = false;
@@ -458,29 +402,6 @@ namespace AndroidSyncControl.UI
                 dev.Status = "Đã gạt Airplane";
                 dev.StatusColor = "#2563EB";
             }
-        }
-
-        private async void btnHeaderTakeover_Click(object sender, RoutedEventArgs e)
-        {
-            txtFooterSummary.Text = "Đang kiểm tra kết nối thiết bị...";
-            var entries = await ShopeeBypassService.GetAllDeviceEntriesAsync();
-            if (entries.Count == 0)
-            {
-                MessageBox.Show("Chưa phát hiện thiết bị cắm vào cổng USB.\nVui lòng cắm cáp kết nối điện thoại với máy tính!",
-                    "Thông Báo", MessageBoxButton.OK, MessageBoxImage.Warning);
-                return;
-            }
-
-            var first = entries[0];
-            if (first.State.Equals("unauthorized", StringComparison.OrdinalIgnoreCase))
-            {
-                txtFooterSummary.Text = $"Thiết bị {first.Serial} chưa ủy quyền RSA. Đang mở trợ lý OTG duyệt màn hỏng...";
-                ShopeeBypassService.LaunchOtgAuthorizeAssistant(first.Serial);
-                return;
-            }
-
-            txtFooterSummary.Text = $"Đang chiếm quyền kiểm soát thiết bị {first.Serial}...";
-            OpenControlForDevice(first.Serial);
         }
 
         private async void btnRefresh_Click(object sender, RoutedEventArgs e)
@@ -506,35 +427,6 @@ namespace AndroidSyncControl.UI
             if (!IsLoaded || _deviceList == null) return;
             foreach (var item in _deviceList) item.IsSelected = false;
             UpdateSelectedBadge();
-        }
-
-        private async void btnBatchBypass_Click(object sender, RoutedEventArgs e)
-        {
-            if (_isBatchOperating) return;
-            var selected = _deviceList.Where(d => d.IsSelected).ToList();
-            if (selected.Count == 0)
-            {
-                MessageBox.Show("Vui lòng tick chọn ít nhất 1 thiết bị trong danh sách.", "Thông Báo", MessageBoxButton.OK, MessageBoxImage.Information);
-                return;
-            }
-
-            _isBatchOperating = true;
-            txtFooterSummary.Text = $"Đang thực hiện Bypass Shopee trên {selected.Count} thiết bị đồng thời...";
-
-            try
-            {
-                var tasks = selected.Select(dev => RunSingleDeviceBypassAsync(dev)).ToList();
-                await Task.WhenAll(tasks);
-                txtFooterSummary.Text = $"Hoàn tất Bypass cho {selected.Count} thiết bị.";
-            }
-            catch (Exception ex)
-            {
-                txtFooterSummary.Text = $"Lỗi khi Bypass: {ex.Message}";
-            }
-            finally
-            {
-                _isBatchOperating = false;
-            }
         }
 
         private async void btnBatchRotateIp_Click(object sender, RoutedEventArgs e)
@@ -566,51 +458,6 @@ namespace AndroidSyncControl.UI
             }
         }
 
-        private async void btnBatchOpenShopee_Click(object sender, RoutedEventArgs e)
-        {
-            var selected = _deviceList.Where(d => d.IsSelected).ToList();
-            if (selected.Count == 0)
-            {
-                MessageBox.Show("Vui lòng tick chọn ít nhất 1 thiết bị.", "Thông Báo", MessageBoxButton.OK, MessageBoxImage.Information);
-                return;
-            }
-
-            txtFooterSummary.Text = $"Đang mở Shopee trên {selected.Count} thiết bị...";
-            var tasks = selected.Select(async dev =>
-            {
-                await ShopeeBypassService.OpenShopeeAsync(dev.Serial);
-                dev.Status = "Đã mở Shopee";
-                dev.StatusColor = "#10B981";
-            }).ToList();
-
-            await Task.WhenAll(tasks);
-            txtFooterSummary.Text = $"Đã mở Shopee trên {selected.Count} thiết bị.";
-        }
-
-        private async void btnBatchClearShopee_Click(object sender, RoutedEventArgs e)
-        {
-            var selected = _deviceList.Where(d => d.IsSelected).ToList();
-            if (selected.Count == 0)
-            {
-                MessageBox.Show("Vui lòng tick chọn ít nhất 1 thiết bị.", "Thông Báo", MessageBoxButton.OK, MessageBoxImage.Information);
-                return;
-            }
-
-            txtFooterSummary.Text = $"Đang dọn sạch cache Shopee trên {selected.Count} thiết bị...";
-            var tasks = selected.Select(async dev =>
-            {
-                dev.Status = "Đang dọn cache...";
-                dev.StatusColor = "#F59E0B";
-                await AdbPackageService.ForceStopAsync(dev.Serial, "com.shopee.vn");
-                await AdbPackageService.ClearDataAsync(dev.Serial, "com.shopee.vn");
-                dev.Status = "Đã dọn sạch Shopee";
-                dev.StatusColor = "#10B981";
-            }).ToList();
-
-            await Task.WhenAll(tasks);
-            txtFooterSummary.Text = $"Đã dọn sạch cache Shopee trên {selected.Count} thiết bị.";
-        }
-
         private async void btnBatchInstallApk_Click(object sender, RoutedEventArgs e)
         {
             var selected = _deviceList.Where(d => d.IsSelected).ToList();
@@ -635,7 +482,7 @@ namespace AndroidSyncControl.UI
                 {
                     dev.Status = "Đang cài đặt APK...";
                     dev.StatusColor = "#F59E0B";
-                    var (ok, _) = await ShopeeBypassService.InstallApkDetailedAsync(dev.Serial, apkPath);
+                    var (ok, _) = await AdbPackageService.InstallApkDetailedAsync(dev.Serial, apkPath);
                     dev.Status = ok ? "Cài APK thành công" : "Cài APK thất bại";
                     dev.StatusColor = ok ? "#10B981" : "#EF4444";
                 }).ToList();
@@ -713,7 +560,7 @@ namespace AndroidSyncControl.UI
             {
                 dev.Status = "Đang khởi động lại...";
                 dev.StatusColor = "#EF4444";
-                await ShopeeBypassService.RebootAsync(dev.Serial);
+                await AdbInputService.RebootAsync(dev.Serial);
             }).ToList();
 
             await Task.WhenAll(tasks);
@@ -729,15 +576,6 @@ namespace AndroidSyncControl.UI
             if (sender is FrameworkElement elem && elem.Tag is string serial && !string.IsNullOrEmpty(serial))
             {
                 OpenControlForDevice(serial);
-            }
-        }
-
-        private async void btnRowQuickBypass_Click(object sender, RoutedEventArgs e)
-        {
-            if (sender is FrameworkElement elem && elem.Tag is string serial && !string.IsNullOrEmpty(serial))
-            {
-                var dev = _deviceList.FirstOrDefault(d => d.Serial.Equals(serial, StringComparison.OrdinalIgnoreCase));
-                if (dev != null) await RunSingleDeviceBypassAsync(dev);
             }
         }
 
@@ -757,39 +595,10 @@ namespace AndroidSyncControl.UI
             }
         }
 
-        private async void mnuRowQuickBypass_Click(object sender, RoutedEventArgs e)
-        {
-            if (dgDevices.SelectedItem is DeviceItemViewModel item)
-                await RunSingleDeviceBypassAsync(item);
-        }
-
         private async void mnuRowRotateIp_Click(object sender, RoutedEventArgs e)
         {
             if (dgDevices.SelectedItem is DeviceItemViewModel item)
                 await RotateSingleDeviceIpAsync(item);
-        }
-
-        private async void mnuRowOpenShopee_Click(object sender, RoutedEventArgs e)
-        {
-            if (dgDevices.SelectedItem is DeviceItemViewModel item)
-            {
-                await ShopeeBypassService.OpenShopeeAsync(item.Serial);
-                item.Status = "Đã mở Shopee";
-                item.StatusColor = "#10B981";
-            }
-        }
-
-        private async void mnuRowClearCache_Click(object sender, RoutedEventArgs e)
-        {
-            if (dgDevices.SelectedItem is DeviceItemViewModel item)
-            {
-                item.Status = "Đang dọn cache...";
-                item.StatusColor = "#F59E0B";
-                await AdbPackageService.ForceStopAsync(item.Serial, "com.shopee.vn");
-                await AdbPackageService.ClearDataAsync(item.Serial, "com.shopee.vn");
-                item.Status = "Đã dọn sạch Shopee";
-                item.StatusColor = "#10B981";
-            }
         }
 
         private async void mnuRowAssignBestProxy_Click(object sender, RoutedEventArgs e)
@@ -867,7 +676,7 @@ namespace AndroidSyncControl.UI
                 {
                     item.Status = "Đang cài APK...";
                     item.StatusColor = "#F59E0B";
-                    var (ok, _) = await ShopeeBypassService.InstallApkDetailedAsync(item.Serial, dlg.FileName);
+                    var (ok, _) = await AdbPackageService.InstallApkDetailedAsync(item.Serial, dlg.FileName);
                     item.Status = ok ? "Cài APK thành công" : "Cài APK thất bại";
                     item.StatusColor = ok ? "#10B981" : "#EF4444";
                 }
@@ -885,7 +694,7 @@ namespace AndroidSyncControl.UI
                 {
                     item.Status = "Đang khởi động lại...";
                     item.StatusColor = "#EF4444";
-                    await ShopeeBypassService.RebootAsync(item.Serial);
+                    await AdbInputService.RebootAsync(item.Serial);
                 }
             }
         }

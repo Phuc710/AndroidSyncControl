@@ -40,7 +40,7 @@ Khi thành công, màn hình sẽ hiển thị thông báo: *"Bạn đã là nh�
 
 ## 2. Khởi Chạy Ứng Dụng
 
-Tại thư mục gốc của dự án `ROOT_Shopee`, bạn có thể khởi động theo 2 cách:
+Tại thư mục gốc của dự án `AndroidSyncControl`, bạn có thể khởi động theo 2 cách:
 
 ### Cách 1: Khởi động nhanh (Khuyên dùng)
 - Click đúp vào file:
@@ -80,10 +80,6 @@ Giao diện ứng dụng chia làm 2 khu vực chính:
 │                                              │ • [Fake Proxy] [ADB Shell] │
 │                                              │ • [Đổi IP 4G]              │
 │                                              ├────────────────────────────┤
-│                                              │ QUẢN LÝ SHOPEE:            │
-│                                              │ • [Mở Shopee]              │
-│                                              │ • [Bypass Shopee] (Hot)    │
-│                                              ├────────────────────────────┤
 │                                              │ ◀ Back   ⌂ Home   ≡ Menu   │
 └──────────────────────────────────────────────┴────────────────────────────┘
 ```
@@ -114,17 +110,7 @@ Giao diện ứng dụng chia làm 2 khu vực chính:
 - **Fake Proxy**: Hộp thoại cấu hình HTTP Proxy (`host:port`). Để trống và bấm Áp dụng nếu muốn gỡ bỏ proxy.
 - **ADB Shell**: Mở ngay cửa sổ `cmd.exe` kết nối trực tiếp vào ADB shell của thiết bị hiện tại để chạy các lệnh quản trị cấp thấp.
 
-### 4. Nhóm Quản Lý Shopee & Bypass (Shopee Control)
-- **Mở Shopee**: Khởi chạy ứng dụng `com.shopee.vn`.
-- **Bypass Shopee (Quy trình 6 bước tự động)**:
-  1. Đóng ứng dụng và xóa toàn bộ dữ liệu session token cũ (`pm clear com.shopee.vn`, dọn thư mục cache ngoài).
-  2. Tạo ngẫu nhiên chuỗi Hex 16 ký tự và nạp Android ID (SSAID) mới vào `settings secure`.
-  3. Xóa dữ liệu Google Play Services (`com.google.android.gms`) để làm mới GAID.
-  4. Kích hoạt Chế độ máy bay để ngắt kết nối mạng.
-  5. Tắt Chế độ máy bay để nhận IP mới từ trạm phát sóng.
-  6. Tự động mở Shopee sạch sẽ như một thiết bị mới hoàn toàn.
-
-### 5. Thanh Phím Điều Hướng Ảo (Navigation)
+### 4. Thanh Phím Điều Hướng Ảo (Navigation)
 Nằm ở góc dưới cùng thanh bên phải, hỗ trợ điều hướng nhanh mà không cần với tay bấm phím vật lý trên điện thoại:
 - **Phím Menu (`≡`)**: Mở trình quản lý đa nhiệm (Recent Apps).
 - **Phím Home (`⌂`)**: Về màn hình chính.
