@@ -14,7 +14,9 @@
 
 ## Preview
 
-![AndroidSyncControl Main Dashboard](docs/assets/Main.png)
+| Main Dashboard | Device Connection & Sidebar | Auto-Updater |
+| :---: | :---: | :---: |
+| ![Main Dashboard](docs/assets/Main.png) | ![Device Connection](docs/assets/reconnect.png) | ![Auto-Updater](docs/assets/update.png) |
 
 ---
 
