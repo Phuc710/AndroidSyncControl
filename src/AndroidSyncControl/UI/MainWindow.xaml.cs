@@ -404,6 +404,29 @@ namespace AndroidSyncControl.UI
             }
         }
 
+        private async void btnHeaderConnect_Click(object sender, RoutedEventArgs e)
+        {
+            txtFooterSummary.Text = "Đang kiểm tra kết nối thiết bị...";
+            var entries = await DeviceTelemetryService.GetAllDeviceEntriesAsync();
+            if (entries.Count == 0)
+            {
+                MessageBox.Show("Chưa phát hiện thiết bị cắm vào cổng USB.\nVui lòng cắm cáp kết nối điện thoại và bật USB Debugging!",
+                    "Thông Báo", MessageBoxButton.OK, MessageBoxImage.Warning);
+                return;
+            }
+
+            var first = entries[0];
+            if (first.State.Equals("unauthorized", StringComparison.OrdinalIgnoreCase))
+            {
+                txtFooterSummary.Text = $"Thiết bị {first.Serial} chưa ủy quyền RSA. Đang mở trợ lý OTG...";
+                AndroidToolchain.LaunchOtgAuthorizeAssistant(first.Serial);
+                return;
+            }
+
+            txtFooterSummary.Text = $"Đang mở điều khiển màn hình thiết bị {first.Serial}...";
+            OpenControlForDevice(first.Serial);
+        }
+
         private async void btnRefresh_Click(object sender, RoutedEventArgs e)
         {
             await RefreshDeviceListAsync();

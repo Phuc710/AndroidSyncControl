@@ -12,6 +12,12 @@
 
 ---
 
+## Preview
+
+![AndroidSyncControl Main Dashboard](docs/assets/Main.png)
+
+---
+
 ## Core Engineering Highlights
 
 ### 1. Native Win32 HWND Embedding (`ScrcpyHwndHost`)

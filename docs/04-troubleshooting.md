@@ -36,7 +36,7 @@ Tài liệu này tổng hợp toàn bộ các tình huống lỗi thường gặ
 - **Hiện tượng**: Cửa sổ kết nối hiện lên rồi văng ngay lập tức, log ghi nhận lỗi `MediaCodec$CodecException`.
 - **Nguyên nhân**: Bộ giải mã phần cứng (Hardware Encoder) trên một số dòng máy đời cũ hoặc ROM tùy biến bị quá tải, lỗi driver hoặc không hỗ trợ profile mã hóa mặc định của scrcpy.
 - **Cách khắc phục**:
-  - Hệ thống [`ScrcpyProfile`](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/UI/Helpers/ScrcpyProfile.cs) đã tích hợp sẵn cơ chế **Auto-Fallback**: Khi phát hiện scrcpy văng trong vòng 4 giây đầu, hệ thống sẽ tự động ghi nhớ Serial thiết bị và chuyển sang bộ mã hóa phần mềm an toàn chuẩn Google (`OMX.google.h264.encoder`).
+  - Hệ thống [`DeviceControlWindow`](../src/AndroidSyncControl/UI/DeviceControlWindow.xaml.cs) đã tích hợp sẵn cơ chế **Auto-Fallback** (`TqkLibrary.Scrcpy.Wpf`): Khi phát hiện lỗi khởi tạo encoder phần cứng, hệ thống tự động chuyển sang bộ mã hóa phần mềm an toàn chuẩn Google (`OMX.google.h264.encoder`).
   - Hệ thống tự động phục hồi kết nối lại trong ~1.5 giây, hoặc bạn có thể bấm nút **"Retry"** trên giao diện để kết nối lại ngay lập tức.
   - Ngoài ra, kiểm tra file `setting.json` đảm bảo:
     ```json
@@ -65,7 +65,7 @@ Tài liệu này tổng hợp toàn bộ các tình huống lỗi thường gặ
 - **Hiện tượng**: Click chuột vào hàng phím thứ 3 trên bàn phím ảo (ví dụ chữ `G`) nhưng hệ thống lại nhận thành chữ `T` (hàng phím thứ 2 nằm ngay phía trên).
 - **Nguyên nhân**: Cửa sổ `scrcpy.exe` (chạy SDL2) mặc định được Windows tạo kèm thanh tiêu đề (Title Bar) cao khoảng 30–35px. Khi app dùng Win32 `SetParent` và `SetWindowLong` lột thanh tiêu đề để nhúng vào giao diện, SDL2 bên trong không cập nhật lại Non-Client metrics, khiến toàn bộ toạ độ click chuột bị dịch lệch lên trên đúng 1 hàng phím (~32px).
 - **Cách khắc phục**:
-  - Hệ thống đã tự động kích hoạt cờ `--window-borderless` trong [`ScrcpyProfile.cs`](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/UI/Helpers/ScrcpyProfile.cs) để cửa sổ khởi tạo không viền ngay từ đầu.
+  - Hệ thống đã tự động kích hoạt cờ `--window-borderless` trong [`DeviceControlWindow.xaml`](../src/AndroidSyncControl/UI/DeviceControlWindow.xaml) đã cấu hình cửa sổ hiển thị tối ưu ngay từ đầu.
   - Gọi Win32 `SetWindowPos` kèm cờ `SWP_FRAMECHANGED` để đồng bộ toạ độ chuột chuẩn xác từng pixel.
 
 ---

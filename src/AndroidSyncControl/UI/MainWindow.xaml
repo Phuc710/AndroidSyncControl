@@ -349,6 +349,13 @@
 
                     <!-- Header Quick Actions -->
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                        <Button x:Name="btnHeaderConnect" Style="{StaticResource BtnPrimary}" Click="btnHeaderConnect_Click" Margin="0,0,8,0" Padding="14,0" Height="32" ToolTip="Kết nối &amp; mở màn hình điều khiển thiết bị đầu tiên">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#FFFFFF"/>
+                                <TextBlock Text="Điều Khiển (1-Click)" FontWeight="Bold"/>
+                            </StackPanel>
+                        </Button>
+
                         <Button x:Name="btnHeaderRefresh" Style="{StaticResource BtnOutline}" Click="btnRefresh_Click" Padding="12,0" Height="32">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#2563EB"/>

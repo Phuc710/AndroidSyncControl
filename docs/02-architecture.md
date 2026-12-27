@@ -49,7 +49,7 @@ AndroidSyncControl/
 
 ## 2. Cơ Chế AndroidToolchain (Single Canonical Resolver)
 
-Thay vì hardcode các đường dẫn tương đối như `"../../platform-tools/adb.exe"` hay `"tools/scrcpy/adb.exe"` (dễ gây lỗi khi di chuyển hoặc chạy từ thư mục build `bin/`), lớp [`AndroidToolchain`](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/UI/Helpers/AndroidToolchain.cs) hoạt động theo nguyên tắc:
+Thay vì hardcode các đường dẫn tương đối như `"../../platform-tools/adb.exe"` hay `"tools/scrcpy/adb.exe"` (dễ gây lỗi khi di chuyển hoặc chạy từ thư mục build `bin/`), lớp [`AndroidToolchain`](../src/AndroidSyncControl/UI/Helpers/AndroidToolchain.cs) hoạt động theo nguyên tắc:
 
 1. **Quét ngược cây thư mục (Directory Traversal)**:
    - Lấy thư mục chạy hiện tại (`AppDomain.CurrentDomain.BaseDirectory`).
@@ -67,7 +67,7 @@ Thay vì hardcode các đường dẫn tương đối như `"../../platform-tool
 
 ## 3. Máy Trạng Thái Kết Nối (DeviceConnectionSupervisor)
 
-[`DeviceConnectionSupervisor`](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/UI/Helpers/DeviceConnectionSupervisor.cs) chịu trách nhiệm quản lý vòng đời kết nối với thiết bị Android theo mô hình hướng sự kiện:
+[`DeviceConnectionSupervisor`](../src/AndroidSyncControl/UI/Helpers/DeviceConnectionSupervisor.cs) chịu trách nhiệm quản lý vòng đời kết nối với thiết bị Android theo mô hình hướng sự kiện:
 
 ### Sơ đồ chuyển đổi trạng thái
 
@@ -135,7 +135,7 @@ Scrcpy là ứng dụng SDL2 độc lập. Để đưa được cửa sổ này 
 
 Toàn bộ hệ thống tuân thủ nghiêm ngặt nguyên tắc **Zero Hardcoding**: Không cố định bất kỳ model hay tên hãng nào trong mã nguồn. Mọi thiết bị Android (Samsung, Xiaomi, Oppo, Vivo, Realme, Google Pixel, Asus, OnePlus...) đều được quản lý đồng nhất thông qua cơ chế kiểm thử và tự phục hồi động:
 
-[`ScrcpyProfile`](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/UI/Helpers/ScrcpyProfile.cs) áp dụng chiến lược 3 tầng:
+[`DeviceControlWindow`](../src/AndroidSyncControl/UI/DeviceControlWindow.xaml.cs) (`TqkLibrary.Scrcpy.Wpf`) áp dụng chiến lược 3 tầng:
 1. **Khởi tạo tối ưu phần cứng (Auto Hardware)**:
    - Ban đầu, scrcpy chạy với encoder phần cứng gốc của SoC (Qualcomm Snapdragon, MediaTek, Exynos, Tensor...) nhằm đạt hiệu năng render 60 FPS và độ trễ thấp nhất.
 2. **Tự động bắt lỗi văng sớm (Crash Fallback Detection)**:
@@ -150,7 +150,7 @@ Toàn bộ hệ thống tuân thủ nghiêm ngặt nguyên tắc **Zero Hardcodi
 
 ## 6. Kiến Trúc Đóng Gói (Release) & Tự Động Cập Nhật (Update)
 
-Chi tiết toàn diện về luồng phát hành và cập nhật được quy định tại [`docs/06-packaging-and-update.md`](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/docs/06-packaging-and-update.md), vận hành dựa trên các nguyên tắc cốt lõi:
+Chi tiết toàn diện về luồng phát hành và cập nhật được quy định tại [`docs/08-packaging-and-update.md`](08-packaging-and-update.md), vận hành dựa trên các nguyên tắc cốt lõi:
 
 1. **Bảo Tồn Dữ Liệu 3 Tầng (3-Tier Isolation Invariant)**:
    - `Program Files`: Binary tĩnh chỉ đọc (`.exe`, `.dll`, `Runtime/adb`, `Runtime/scrcpy`).

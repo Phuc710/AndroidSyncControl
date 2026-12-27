@@ -6,7 +6,7 @@ Tài liệu này đặc tả toàn bộ kiến trúc chuẩn hóa cho luồng **
 
 ## 1. 3 Vùng Dữ Liệu Tách Biệt (3-Tier Data Isolation)
 
-Hệ thống tuân thủ nghiêm ngặt nguyên tắc **3-Tier Data Isolation** được định nghĩa tại [AppPaths.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/Infrastructure/AppPaths.cs). Dữ liệu được chia thành 3 vùng độc lập về vòng đời và quyền hạn:
+Hệ thống tuân thủ nghiêm ngặt nguyên tắc **3-Tier Data Isolation** được định nghĩa tại [AppPaths.cs](../src/AndroidSyncControl/Infrastructure/AppPaths.cs). Dữ liệu được chia thành 3 vùng độc lập về vòng đời và quyền hạn:
 
 ```text
 PROGRAM FILES (Read-Only Binaries)
@@ -38,11 +38,11 @@ AGENT KNOWLEDGE (Persistent Historical Intelligence)
 ```
 
 > [!IMPORTANT]
-> **INVARIANT BẤT BIẾN:** Installer ([setup.nsi](installer/setup.nsi)) và Update Engine ([AndroidSyncControl.Updater](src/AndroidSyncControl.Updater/UpdateEngine.cs)) **TUYỆT ĐỐI KHÔNG ĐƯỢC PHÉP XOÁ HOẶC GHI ĐÈ** thư mục dữ liệu người dùng tại `%LOCALAPPDATA%\AndroidSyncControl\`.
+> **INVARIANT BẤT BIẾN:** Installer ([setup.nsi](../installer/setup.nsi)) và Update Engine ([AndroidSyncControl.Updater](../src/AndroidSyncControl.Updater/UpdateEngine.cs)) **TUYỆT ĐỐI KHÔNG ĐƯỢC PHÉP XOÁ HOẶC GHI ĐÈ** thư mục dữ liệu người dùng tại `%LOCALAPPDATA%\AndroidSyncControl\`.
 
 ---
 
-## 2. Release Pipeline ([release.ps1](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/scripts/build/release.ps1))
+## 2. Release Pipeline ([release.ps1](../scripts/build/release.ps1))
 
 Entrypoint duy nhất cho toàn bộ quá trình đóng gói và phát hành:
 
@@ -78,9 +78,9 @@ Loại bỏ toàn bộ kỹ thuật Anti-Tamper rườm rà (IAT scanning, memor
 
 Thay vào đó, hệ thống tập trung vào **4 Trụ Cột Toàn Vẹn Thực Tế**:
 1. **Authenticode Code Signing Hook:** Ký số toàn bộ `.exe` và `.dll` bằng chứng chỉ hợp lệ (`$env:SIGNING_CERT_PATH`).
-2. **Update Checksum Verification:** [UpdateService.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/Update/UpdateService.cs) đối chiếu chuỗi mã băm SHA-256 của file `.zip` tải về với hash trong `update-manifest.json` trước khi khởi chạy Updater.
-3. **Installation Metadata Validation:** [App.xaml.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/App.xaml.cs) kiểm tra tệp `install.json` và quyền ghi trên thư mục `%LOCALAPPDATA%` ngay khi khởi động.
-4. **Manifest Schema Integrity:** [ManifestTests.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/tests/AndroidSyncControl.Tests/ManifestTests.cs) bảo đảm cấu trúc JSON manifest tương thích ngược và nhất quán giữa client và server.
+2. **Update Checksum Verification:** [UpdateService.cs](../src/AndroidSyncControl/Update/UpdateService.cs) đối chiếu chuỗi mã băm SHA-256 của file `.zip` tải về với hash trong `update-manifest.json` trước khi khởi chạy Updater.
+3. **Installation Metadata Validation:** [App.xaml.cs](../src/AndroidSyncControl/App.xaml.cs) kiểm tra tệp `install.json` và quyền ghi trên thư mục `%LOCALAPPDATA%` ngay khi khởi động.
+4. **Manifest Schema Integrity:** [ManifestTests.cs](../tests/AndroidSyncControl.Tests/ManifestTests.cs) bảo đảm cấu trúc JSON manifest tương thích ngược và nhất quán giữa client và server.
 
 ```text
 Application Startup
@@ -133,7 +133,7 @@ Manifest phục vụ cơ chế update qua CDN hoặc GitHub Releases:
 
 ## 5. Kiến Trúc Updater Độc Lập & Cơ Chế Rollback
 
-Cơ chế cập nhật được vận hành bởi tiến trình độc lập [AndroidSyncControl.Updater.exe](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl.Updater/Program.cs) nhằm tránh xung đột khóa file (file-locking) trên Windows:
+Cơ chế cập nhật được vận hành bởi tiến trình độc lập [AndroidSyncControl.Updater.exe](../src/AndroidSyncControl.Updater/Program.cs) nhằm tránh xung đột khóa file (file-locking) trên Windows:
 
 ```mermaid
 sequenceDiagram
@@ -162,7 +162,7 @@ sequenceDiagram
     end
 ```
 
-### Xử Lý Chi Tiết Tại [UpdateEngine.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl.Updater/UpdateEngine.cs)
+### Xử Lý Chi Tiết Tại [UpdateEngine.cs](../src/AndroidSyncControl.Updater/UpdateEngine.cs)
 1. **WaitForParentExit:** Chờ tiến trình chính thoát hẳn (timeout 15s, buộc force kill nếu kẹt).
 2. **CreateBackup:** Sao lưu toàn bộ binary hiện tại vào thư mục `.backup-<timestamp>` trong target dir.
 3. **ApplyUpdate:** Giải nén tệp zip đè lên target dir.
@@ -173,7 +173,7 @@ sequenceDiagram
 
 ## 6. Khởi Động Ứng Dụng Không Block UI (Non-Blocking Startup)
 
-Trong [App.xaml.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/App.xaml.cs), quy trình khởi động tách biệt hoàn toàn giữa việc nạp giao diện và kiểm tra update:
+Trong [App.xaml.cs](../src/AndroidSyncControl/App.xaml.cs), quy trình khởi động tách biệt hoàn toàn giữa việc nạp giao diện và kiểm tra update:
 
 ```text
 Application Startup
@@ -186,20 +186,20 @@ Application Startup
         └── Task.Run(CheckForUpdates)     (Chạy ngầm sau 3s delay, không block UI)
 ```
 
-Kiểm tra cập nhật ([UpdateService.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/Update/UpdateService.cs)) chạy ngầm hoàn toàn. Lỗi kết nối mạng, rớt CDN hay DNS không bao giờ làm gián đoạn việc mở ứng dụng.
+Kiểm tra cập nhật ([UpdateService.cs](../src/AndroidSyncControl/Update/UpdateService.cs)) chạy ngầm hoàn toàn. Lỗi kết nối mạng, rớt CDN hay DNS không bao giờ làm gián đoạn việc mở ứng dụng.
 
 ---
 
 ## 7. NSIS Installer & Metadata `install.json`
 
-### Layout Cài Đặt ([setup.nsi](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/installer/setup.nsi))
+### Layout Cài Đặt ([setup.nsi](../installer/setup.nsi))
 - **Target:** `$PROGRAMFILES64\AndroidSyncControl` (yêu cầu quyền UAC Admin).
 - Ghi đè binary, đăng ký Uninstaller trong Windows `Add/Remove Programs`.
 - Tạo Start Menu và Desktop Shortcut.
 - **Bảo toàn dữ liệu tuyệt đối:** Khi gỡ cài đặt (`uninstall.exe`), chỉ xoá thư mục `$INSTDIR` trong Program Files, **giữ nguyên 100% data người dùng và agent data tại `%LOCALAPPDATA%`**.
 
 ### Metadata File: `install.json`
-Được sinh tại thư mục gốc của app sau khi build/stage ([InstallationMetadata.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/Infrastructure/InstallationMetadata.cs)):
+Được sinh tại thư mục gốc của app sau khi build/stage ([InstallationMetadata.cs](../src/AndroidSyncControl/Infrastructure/InstallationMetadata.cs)):
 ```json
 {
   "product": "AndroidSyncControl",
@@ -220,7 +220,7 @@ Mỗi đợt phát hành tại thư mục `release/` sẽ bao gồm 4 artifact c
 3. `AndroidSyncControl-X.Y.Z-win-x64.sha256` (Mã băm SHA-256 đối soát)
 4. `update-manifest.json` (Manifest cấp phát update)
 
-### Workflow Tự Động Hóa ([release.yml](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/.github/workflows/release.yml))
+### Workflow Tự Động Hóa ([release.yml](../.github/workflows/release.yml))
 ```mermaid
 graph LR
     A[Push Git Tag v1.0.0] --> B[GitHub Actions Runner]
@@ -235,7 +235,7 @@ graph LR
 
 | Mức Độ | Trạng Thái | Thành Phần Kỹ Thuật Đã Triển Khai | Minh Chứng Triển Khai |
 | :--- | :--- | :--- | :--- |
-| **P0 (Packaging Core)** | ✅ **Đã hoàn thành 100%** | `VERSION`, csproj hardening, publish profiles, `AppPaths.cs`, `release.ps1`, unit tests, staging, SHA-256, NSIS installer. | [VERSION](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/VERSION), [release.ps1](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/scripts/build/release.ps1), [setup.nsi](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/installer/setup.nsi) |
-| **P1 (Update & Rollback)** | ✅ **Đã hoàn thành 100%** | `AndroidSyncControl.Updater`, manifest schema, update client, auto-backup, rollback, health check, 3-tier data isolation. | [UpdateEngine.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl.Updater/UpdateEngine.cs), [UpdateService.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/Update/UpdateService.cs), [UpdateDialog.xaml](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/src/AndroidSyncControl/UI/UpdateDialog.xaml) |
-| **P2 (Integrity & CI/CD)** | ✅ **Đã hoàn thành 100%** | Code signing hook, package SHA-256 verification, `install.json` metadata validation, smoke test `--health-check`, GitHub Actions CI/CD. | [.github/workflows/release.yml](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/.github/workflows/release.yml), [InstallationMetadataTests.cs](file:///c:/Users/Phucx/Desktop/ROOT_Shopee/tests/AndroidSyncControl.Tests/InstallationMetadataTests.cs) |
+| **P0 (Packaging Core)** | ✅ **Đã hoàn thành 100%** | `VERSION`, csproj hardening, publish profiles, `AppPaths.cs`, `release.ps1`, unit tests, staging, SHA-256, NSIS installer. | [VERSION](../VERSION), [release.ps1](../scripts/build/release.ps1), [setup.nsi](../installer/setup.nsi) |
+| **P1 (Update & Rollback)** | ✅ **Đã hoàn thành 100%** | `AndroidSyncControl.Updater`, manifest schema, update client, auto-backup, rollback, health check, 3-tier data isolation. | [UpdateEngine.cs](../src/AndroidSyncControl.Updater/UpdateEngine.cs), [UpdateService.cs](../src/AndroidSyncControl/Update/UpdateService.cs), [UpdateDialog.xaml](../src/AndroidSyncControl/UI/UpdateDialog.xaml) |
+| **P2 (Integrity & CI/CD)** | ✅ **Đã hoàn thành 100%** | Code signing hook, package SHA-256 verification, `install.json` metadata validation, smoke test `--health-check`, GitHub Actions CI/CD. | [.github/workflows/release.yml](../.github/workflows/release.yml), [InstallationMetadataTests.cs](../tests/AndroidSyncControl.Tests/InstallationMetadataTests.cs) |
 | **P3 (Future Optimization)** | ⏸️ Hoãn lại sau | Delta update (binary diffing), advanced background watchdog process, advanced telemetry. | Xem xét tại các phiên bản sau khi hệ thống đạt quy mô lớn. |
