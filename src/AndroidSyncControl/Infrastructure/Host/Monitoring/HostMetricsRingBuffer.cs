@@ -1,4 +1,5 @@
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.Text.Json;
 
@@ -9,6 +10,57 @@ namespace AndroidSyncControl.Infrastructure.Host.Monitoring
         Unknown = 0,
         Unavailable = 1,
         Available = 2,
+    }
+
+    public enum TelemetryScope
+    {
+        Host = 0,
+        VirtualizationEngine = 1,
+        AndroidGuest = 2,
+        AndroidApplication = 3,
+    }
+
+    public enum MemoryMetricUnit
+    {
+        Bytes = 0,
+        Megabytes = 1,
+        Percent = 2,
+    }
+
+    /// <summary>
+    /// Self-describing memory metric carrying explicit Source, Unit, Timestamp, Availability, and Measurement Scope.
+    /// Prevents semantic mixing of Host physical RAM, Guest configured limits, and live Guest/App heaps.
+    /// </summary>
+    public sealed record ScopedMemoryMetric(
+        string Name,
+        long? Value,
+        MemoryMetricUnit Unit,
+        TelemetryScope Scope,
+        MetricAvailability Availability,
+        string Source,
+        DateTimeOffset TimestampUtc,
+        string? Note = null)
+    {
+        public bool TryGetBytes(out long bytes)
+        {
+            if (Availability != MetricAvailability.Available || !Value.HasValue || Value.Value < 0)
+            {
+                bytes = 0;
+                return false;
+            }
+            if (Unit == MemoryMetricUnit.Bytes)
+            {
+                bytes = Value.Value;
+                return true;
+            }
+            if (Unit == MemoryMetricUnit.Megabytes)
+            {
+                bytes = checked(Value.Value * 1024L * 1024L);
+                return true;
+            }
+            bytes = 0;
+            return false;
+        }
     }
 
     public enum DiagnosticSeverity
@@ -109,7 +161,8 @@ namespace AndroidSyncControl.Infrastructure.Host.Monitoring
         long RamAvailableMb,
         double? FrameTimeMs,
         int CrashCount,
-        long? GpuVramUsedMb = null);
+        long? GpuVramUsedMb = null,
+        long? HostCommittedMb = null);
 
     public sealed record HostMetricsSummary(
         int SampleCount,
@@ -158,6 +211,15 @@ namespace AndroidSyncControl.Infrastructure.Host.Monitoring
         private int _head;
         private int _count;
         private long _cumulativeCrashCount;
+        private long _runningRamAvailSum;
+        private double _runningCpuSum;
+        private int _runningValidCpuCount;
+        private int _runningValidFrameCount;
+        private int _runningWindowCrashes;
+        private long _version;
+        private long _cachedSummaryVersion = -1;
+        private int _cachedSummaryMinPct = -1;
+        private HostMetricsSummary? _cachedSummary;
 
         public int Capacity => _buffer.Length;
 
@@ -185,10 +247,37 @@ namespace AndroidSyncControl.Infrastructure.Host.Monitoring
             int deltaCrash = Math.Max(0, sample.CrashCount);
             lock (_lock)
             {
+                // O(1) incremental eviction of overwritten slot when ring buffer is full
+                if (_count == _buffer.Length)
+                {
+                    var evicted = _buffer[_head];
+                    _runningRamAvailSum -= evicted.RamAvailableMb;
+                    if (evicted.CpuPercent is double ec && !double.IsNaN(ec))
+                    {
+                        _runningCpuSum -= ec;
+                        _runningValidCpuCount--;
+                    }
+                    if (evicted.FrameTimeMs is double eft && !double.IsNaN(eft))
+                        _runningValidFrameCount--;
+                    _runningWindowCrashes -= Math.Max(0, evicted.CrashCount);
+                }
+
                 _buffer[_head] = sample;
                 _head = (_head + 1) % _buffer.Length;
                 if (_count < _buffer.Length) _count++;
+
+                // O(1) incremental addition of new slot
+                _runningRamAvailSum += sample.RamAvailableMb;
+                if (sample.CpuPercent is double nc && !double.IsNaN(nc))
+                {
+                    _runningCpuSum += nc;
+                    _runningValidCpuCount++;
+                }
+                if (sample.FrameTimeMs is double nft && !double.IsNaN(nft))
+                    _runningValidFrameCount++;
+                _runningWindowCrashes += deltaCrash;
                 _cumulativeCrashCount += deltaCrash;
+                _version++;
             }
         }
 
@@ -200,6 +289,14 @@ namespace AndroidSyncControl.Infrastructure.Host.Monitoring
                 _head = 0;
                 _count = 0;
                 _cumulativeCrashCount = 0;
+                _runningRamAvailSum = 0;
+                _runningCpuSum = 0;
+                _runningValidCpuCount = 0;
+                _runningValidFrameCount = 0;
+                _runningWindowCrashes = 0;
+                _version++;
+                _cachedSummary = null;
+                _cachedSummaryVersion = -1;
             }
         }
 
@@ -224,14 +321,15 @@ namespace AndroidSyncControl.Infrastructure.Host.Monitoring
             int minForPct = minSamplesForPercentiles ?? _defaultMinSamplesForPercentiles;
             if (minForPct < 1) throw new ArgumentOutOfRangeException(nameof(minSamplesForPercentiles));
 
-            HostMetricSample[] items;
-            long cumulativeCrashes;
             lock (_lock)
             {
-                cumulativeCrashes = _cumulativeCrashCount;
+                if (_cachedSummary is not null && _cachedSummaryVersion == _version && _cachedSummaryMinPct == minForPct)
+                    return _cachedSummary;
+
+                long cumulativeCrashes = _cumulativeCrashCount;
                 if (_count == 0)
                 {
-                    return new HostMetricsSummary(
+                    var empty = new HostMetricsSummary(
                         SampleCount: 0,
                         AvgCpuPercent: null,
                         P95FrameTimeMs: null,
@@ -241,98 +339,125 @@ namespace AndroidSyncControl.Infrastructure.Host.Monitoring
                         FrameTimeAvailability: MetricAvailability.Unavailable,
                         CumulativeCrashCount: cumulativeCrashes,
                         MeasurementTimestampUtc: DateTimeOffset.UtcNow);
+                    _cachedSummary = empty;
+                    _cachedSummaryVersion = _version;
+                    _cachedSummaryMinPct = minForPct;
+                    return empty;
                 }
 
-                items = new HostMetricSample[_count];
+                // Single-pass in-place aggregation directly over ring buffer — zero HostMetricSample[] clone allocation
                 int start = (_count == _buffer.Length) ? _head : 0;
+                int bufLen = _buffer.Length;
+
+                double cpuSum = 0;
+                double cpuMin = double.MaxValue;
+                double cpuMax = double.MinValue;
+                int validCpu = 0;
+
+                long ramMin = long.MaxValue;
+                long ramMax = long.MinValue;
+                long ramSum = 0;
+
+                int validFrames = 0;
+                int windowCrashes = 0;
+                DateTimeOffset latestTs = _buffer[start].TimestampUtc;
+
                 for (int i = 0; i < _count; i++)
-                    items[i] = _buffer[(start + i) % _buffer.Length];
-            }
-
-            double cpuSum = 0;
-            double cpuMin = double.MaxValue;
-            double cpuMax = double.MinValue;
-            int validCpu = 0;
-
-            long ramMin = long.MaxValue;
-            long ramMax = long.MinValue;
-            long ramSum = 0;
-
-            int validFrames = 0;
-            int windowCrashes = 0;
-            DateTimeOffset latestTs = items[0].TimestampUtc;
-
-            for (int i = 0; i < items.Length; i++)
-            {
-                var s = items[i];
-                if (s.TimestampUtc > latestTs) latestTs = s.TimestampUtc;
-
-                if (s.CpuPercent.HasValue && !double.IsNaN(s.CpuPercent.Value))
                 {
-                    double c = s.CpuPercent.Value;
-                    cpuSum += c;
-                    if (c < cpuMin) cpuMin = c;
-                    if (c > cpuMax) cpuMax = c;
-                    validCpu++;
+                    var s = _buffer[(start + i) % bufLen];
+                    if (s.TimestampUtc > latestTs) latestTs = s.TimestampUtc;
+
+                    if (s.CpuPercent is double c && !double.IsNaN(c))
+                    {
+                        cpuSum += c;
+                        if (c < cpuMin) cpuMin = c;
+                        if (c > cpuMax) cpuMax = c;
+                        validCpu++;
+                    }
+
+                    if (s.RamAvailableMb < ramMin) ramMin = s.RamAvailableMb;
+                    if (s.RamAvailableMb > ramMax) ramMax = s.RamAvailableMb;
+                    ramSum += s.RamAvailableMb;
+
+                    if (s.FrameTimeMs is double ft && !double.IsNaN(ft))
+                        validFrames++;
+
+                    windowCrashes += Math.Max(0, s.CrashCount);
                 }
 
-                if (s.RamAvailableMb < ramMin) ramMin = s.RamAvailableMb;
-                if (s.RamAvailableMb > ramMax) ramMax = s.RamAvailableMb;
-                ramSum += s.RamAvailableMb;
-
-                if (s.FrameTimeMs.HasValue && !double.IsNaN(s.FrameTimeMs.Value))
-                    validFrames++;
-
-                windowCrashes += Math.Max(0, s.CrashCount);
-            }
-
-            double? p50 = null, p95 = null, p99 = null, minFrame = null, maxFrame = null;
-            if (validFrames > 0)
-            {
-                var frames = new double[validFrames];
-                int idx = 0;
-                for (int i = 0; i < items.Length; i++)
+                double? p50 = null, p95 = null, p99 = null, minFrame = null, maxFrame = null;
+                if (validFrames > 0)
                 {
-                    if (items[i].FrameTimeMs is double ft && !double.IsNaN(ft))
-                        frames[idx++] = ft;
-                }
-                Array.Sort(frames);
-                minFrame = frames[0];
-                maxFrame = frames[frames.Length - 1];
+                    double[] rented = ArrayPool<double>.Shared.Rent(validFrames);
+                    try
+                    {
+                        int idx = 0;
+                        for (int i = 0; i < _count; i++)
+                        {
+                            if (_buffer[(start + i) % bufLen].FrameTimeMs is double ft && !double.IsNaN(ft))
+                                rented[idx++] = ft;
+                        }
+                        Array.Sort(rented, 0, validFrames);
+                        minFrame = rented[0];
+                        maxFrame = rented[validFrames - 1];
 
-                if (validFrames >= minForPct)
-                {
-                    p50 = PercentileSorted(frames, 0.50);
-                    p95 = PercentileSorted(frames, 0.95);
-                    p99 = PercentileSorted(frames, 0.99);
+                        if (validFrames >= minForPct)
+                        {
+                            p50 = PercentileSorted(rented, validFrames, 0.50);
+                            p95 = PercentileSorted(rented, validFrames, 0.95);
+                            p99 = PercentileSorted(rented, validFrames, 0.99);
+                        }
+                    }
+                    finally
+                    {
+                        ArrayPool<double>.Shared.Return(rented);
+                    }
                 }
+
+                var summary = new HostMetricsSummary(
+                    SampleCount: _count,
+                    AvgCpuPercent: validCpu > 0 ? Math.Round(cpuSum / validCpu, 2) : null,
+                    P95FrameTimeMs: p95,
+                    MinRamAvailableMb: ramMin,
+                    TotalCrashes: windowCrashes,
+                    CpuAvailability: validCpu > 0 ? MetricAvailability.Available : MetricAvailability.Unavailable,
+                    FrameTimeAvailability: validFrames > 0 ? MetricAvailability.Available : MetricAvailability.Unavailable,
+                    ValidCpuSampleCount: validCpu,
+                    MinCpuPercent: validCpu > 0 ? Math.Round(cpuMin, 2) : null,
+                    MaxCpuPercent: validCpu > 0 ? Math.Round(cpuMax, 2) : null,
+                    ValidFrameSampleCount: validFrames,
+                    P50FrameTimeMs: p50,
+                    P99FrameTimeMs: p99,
+                    MinFrameTimeMs: minFrame,
+                    MaxFrameTimeMs: maxFrame,
+                    MaxRamAvailableMb: ramMax,
+                    AvgRamAvailableMb: ramSum / _count,
+                    CumulativeCrashCount: cumulativeCrashes,
+                    MeasurementTimestampUtc: latestTs);
+
+                _cachedSummary = summary;
+                _cachedSummaryVersion = _version;
+                _cachedSummaryMinPct = minForPct;
+                return summary;
             }
-
-            return new HostMetricsSummary(
-                SampleCount: items.Length,
-                AvgCpuPercent: validCpu > 0 ? Math.Round(cpuSum / validCpu, 2) : null,
-                P95FrameTimeMs: p95,
-                MinRamAvailableMb: ramMin,
-                TotalCrashes: windowCrashes,
-                CpuAvailability: validCpu > 0 ? MetricAvailability.Available : MetricAvailability.Unavailable,
-                FrameTimeAvailability: validFrames > 0 ? MetricAvailability.Available : MetricAvailability.Unavailable,
-                ValidCpuSampleCount: validCpu,
-                MinCpuPercent: validCpu > 0 ? Math.Round(cpuMin, 2) : null,
-                MaxCpuPercent: validCpu > 0 ? Math.Round(cpuMax, 2) : null,
-                ValidFrameSampleCount: validFrames,
-                P50FrameTimeMs: p50,
-                P99FrameTimeMs: p99,
-                MinFrameTimeMs: minFrame,
-                MaxFrameTimeMs: maxFrame,
-                MaxRamAvailableMb: ramMax,
-                AvgRamAvailableMb: ramSum / items.Length,
-                CumulativeCrashCount: cumulativeCrashes,
-                MeasurementTimestampUtc: latestTs);
         }
 
-        private static double PercentileSorted(double[] sorted, double percentile)
+        /// <summary>
+        /// O(1) incremental snapshot of running averages/counts without scanning the ring buffer.
+        /// </summary>
+        public (int Count, long AvgRamAvailableMb, double? AvgCpuPercent, int WindowCrashes) GetIncrementalAveragesO1()
         {
-            int idx = Math.Clamp((int)Math.Ceiling(sorted.Length * percentile) - 1, 0, sorted.Length - 1);
+            lock (_lock)
+            {
+                if (_count == 0) return (0, 0, null, 0);
+                double? avgCpu = _runningValidCpuCount > 0 ? Math.Round(_runningCpuSum / _runningValidCpuCount, 2) : null;
+                return (_count, _runningRamAvailSum / _count, avgCpu, _runningWindowCrashes);
+            }
+        }
+
+        private static double PercentileSorted(double[] sorted, int length, double percentile)
+        {
+            int idx = Math.Clamp((int)Math.Ceiling(length * percentile) - 1, 0, length - 1);
             return sorted[idx];
         }
     }

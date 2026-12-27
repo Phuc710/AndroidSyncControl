@@ -92,5 +92,26 @@ namespace AndroidSyncControl.UI.Helpers
 
             return "scrcpy.exe";
         }
+
+        /// <summary>
+        /// Launches scrcpy in OTG HID mode to allow mouse/keyboard USB debugging authorization
+        /// on development devices with unresponsive touchscreens.
+        /// </summary>
+        public static void LaunchOtgAuthorizeAssistant(string deviceId)
+        {
+            if (string.IsNullOrWhiteSpace(deviceId)) return;
+            try
+            {
+                var psi = new System.Diagnostics.ProcessStartInfo
+                {
+                    FileName = ScrcpyPath,
+                    Arguments = $"--otg -s {deviceId} --window-title \"ASC_OTG_AUTH_{deviceId}\"",
+                    UseShellExecute = false
+                };
+                psi.EnvironmentVariables["ADB"] = AdbPath;
+                System.Diagnostics.Process.Start(psi);
+            }
+            catch { }
+        }
     }
 }

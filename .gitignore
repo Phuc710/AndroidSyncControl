@@ -28,12 +28,12 @@ Desktop.ini
 .DS_Store
 
 # Generated / runtime data (large, reproducible)
-emulator/runtime/
-emulator/runtime/
+research/antidetect_emulator/runtime/
 **/gadget_patch/
 **/target/
 *.apk
-*.log
+*.xapk
+*.apks
 scrcpy_otg_*
 
 # Secrets / account dumps

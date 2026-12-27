@@ -60,6 +60,7 @@ namespace AndroidSyncControl.Infrastructure.Host.Configuration
         public string ConfigPath { get; }
         public string ChecksumPath => ConfigPath + ".sha256";
         public string BackupPath => ConfigPath + ".bak";
+        public long CurrentGeneration { get { lock (_sync) return _generation; } }
 
         public AtomicConfigStore(string configPath, int expectedSchemaVersion = 1)
         {

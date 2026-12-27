@@ -78,6 +78,13 @@ namespace AndroidSyncControl.Infrastructure
         public static string CacheDir => Path.Combine(DataDir, "cache");
         public static string UpdatesDir => Path.Combine(DataDir, "updates");
 
+        // ── Canonical Configuration & Artifact Paths (SSOT) ─────────────────
+        public static string AppSettingsFile => Path.Combine(ConfigDir, "setting.json");
+        public static string HostInfrastructureConfigFile => Path.Combine(ConfigDir, "host-infrastructure.json");
+        public static string ProxiesConfigFile => Path.Combine(ConfigDir, "proxies.json");
+        public static string ScreenshotsDir => Path.Combine(
+            Environment.GetFolderPath(Environment.SpecialFolder.MyPictures), AppName, "Screenshots");
+
         // ── Agent Persistent Knowledge (%LOCALAPPDATA%\AndroidSyncControl\agent-data\) ──
         public static string AgentDataDir => Path.Combine(DataDir, "agent-data");
         public static string AgentPlaybooksDir => Path.Combine(AgentDataDir, "playbooks");

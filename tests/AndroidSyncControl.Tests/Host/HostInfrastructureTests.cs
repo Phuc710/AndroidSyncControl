@@ -701,13 +701,17 @@ namespace AndroidSyncControl.Tests.Host
                 }
 
                 var mgr = new SnapshotIntegrityManager(new StoragePolicyConfig { StreamingBufferBytes = 64 * 1024 });
+                // Measure exact same-thread allocation (avoiding cross-thread await drift on GC.GetAllocatedBytesForCurrentThread)
                 long allocBefore = GC.GetAllocatedBytesForCurrentThread();
-                var sw = Stopwatch.StartNew();
-                string sha = await mgr.ComputeFileSha256Async(largeFile);
-                sw.Stop();
+                string shaSync = SnapshotIntegrityManager.ComputeFileSha256(largeFile, 64 * 1024);
                 long allocDelta = GC.GetAllocatedBytesForCurrentThread() - allocBefore;
 
-                Assert.Equal(64, sha.Length);
+                var sw = Stopwatch.StartNew();
+                string shaAsync = await mgr.ComputeFileSha256Async(largeFile);
+                sw.Stop();
+
+                Assert.Equal(64, shaAsync.Length);
+                Assert.Equal(shaSync, shaAsync);
                 Assert.True(allocDelta < 1024 * 1024, $"Expected bounded streaming allocation (<1 MB), got {allocDelta} bytes");
                 Assert.True(sw.ElapsedMilliseconds < 5000, $"32 MB SHA-256 took too long: {sw.ElapsedMilliseconds}ms");
             }

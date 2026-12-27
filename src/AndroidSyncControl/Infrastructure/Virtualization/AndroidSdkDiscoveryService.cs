@@ -32,10 +32,12 @@ namespace AndroidSyncControl.Infrastructure.Virtualization
         public TimeSpan ProbeCommandTimeout { get; init; } = TimeSpan.FromSeconds(5);
         public TimeSpan DiscoveryCacheTtl { get; init; } = TimeSpan.FromMinutes(2);
         public TimeSpan AccelerationCacheTtl { get; init; } = TimeSpan.FromMinutes(2);
+        public TimeSpan GraphicsCacheTtl { get; init; } = TimeSpan.FromMinutes(2);
         public HypervisorBackend PreferredAcceleratorBackend { get; init; } = HypervisorBackend.Whpx;
         public bool RequireWhpxOverLegacyAehd { get; init; } = false;
         public bool RequireHardwareAcceleration { get; init; } = true;
         public bool AllowSoftwareCpuFallback { get; init; } = false;
+        public bool AllowSoftwareGraphicsFallback { get; init; } = false;
         public bool WarnOnLegacyAehdBackend { get; init; } = true;
 
         public void Validate()
@@ -49,6 +51,8 @@ namespace AndroidSyncControl.Infrastructure.Virtualization
                 throw new ArgumentOutOfRangeException(nameof(DiscoveryCacheTtl), "DiscoveryCacheTtl must be between 0 and 60 minutes.");
             if (AccelerationCacheTtl < TimeSpan.Zero || AccelerationCacheTtl > TimeSpan.FromHours(1))
                 throw new ArgumentOutOfRangeException(nameof(AccelerationCacheTtl), "AccelerationCacheTtl must be between 0 and 60 minutes.");
+            if (GraphicsCacheTtl < TimeSpan.Zero || GraphicsCacheTtl > TimeSpan.FromHours(1))
+                throw new ArgumentOutOfRangeException(nameof(GraphicsCacheTtl), "GraphicsCacheTtl must be between 0 and 60 minutes.");
             if (!Enum.IsDefined(typeof(HypervisorBackend), PreferredAcceleratorBackend))
                 throw new ArgumentOutOfRangeException(nameof(PreferredAcceleratorBackend), "Invalid PreferredAcceleratorBackend.");
             if (RequireHardwareAcceleration && AllowSoftwareCpuFallback)
@@ -106,7 +110,8 @@ namespace AndroidSyncControl.Infrastructure.Virtualization
         HostAdmissionResult? HostAdmission,
         IReadOnlyList<string> Diagnostics,
         DateTimeOffset CapturedAtUtc,
-        long DiscoveryDurationMs)
+        long DiscoveryDurationMs,
+        CapabilityState PlatformsState = CapabilityState.Unknown)
     {
         public bool IsEngineReady =>
             SdkState == CapabilityState.Available &&
@@ -382,6 +387,14 @@ namespace AndroidSyncControl.Infrastructure.Virtualization
                 }
             }
 
+            CapabilityState platformsState = CapabilityState.Unavailable;
+            if (sdkState == CapabilityState.Available && sdkRoot is not null)
+            {
+                string platRoot = Path.Combine(sdkRoot, "platforms");
+                if (Directory.Exists(platRoot) && Directory.EnumerateDirectories(platRoot, "android-*").Any())
+                    platformsState = CapabilityState.Available;
+            }
+
             sw.Stop();
             return new VirtualizationEngineCapabilities(
                 SdkState: sdkState,
@@ -409,7 +422,8 @@ namespace AndroidSyncControl.Infrastructure.Virtualization
                 HostAdmission: hostAdmission,
                 Diagnostics: diagnostics.AsReadOnly(),
                 CapturedAtUtc: DateTimeOffset.UtcNow,
-                DiscoveryDurationMs: sw.ElapsedMilliseconds);
+                DiscoveryDurationMs: sw.ElapsedMilliseconds,
+                PlatformsState: platformsState);
         }
 
         private async Task<ProcessExecutionResult?> RunOptionalProbeAsync(

@@ -9,6 +9,7 @@ using System.Net.Http;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using AndroidSyncControl.Infrastructure;
 using AndroidSyncControl.Services.Device;
 
 namespace AndroidSyncControl.Services.Proxy
@@ -17,6 +18,15 @@ namespace AndroidSyncControl.Services.Proxy
     {
         private static readonly Lazy<ProxyPoolService> _instance = new(() => new ProxyPoolService());
         public static ProxyPoolService Instance => _instance.Value;
+        public static bool IsInitialized => _instance.IsValueCreated;
+
+        public static void ShutdownIfInitialized()
+        {
+            if (_instance.IsValueCreated)
+            {
+                _instance.Value.Dispose();
+            }
+        }
 
         private readonly string _storagePath;
         private readonly Timer _healthCheckTimer;
@@ -36,15 +46,43 @@ namespace AndroidSyncControl.Services.Proxy
 
         public ProxyPoolService()
         {
-            string appData = Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData);
-            string dir = Path.Combine(appData, "AndroidSyncControl");
-            Directory.CreateDirectory(dir);
-            _storagePath = Path.Combine(dir, "proxies.json");
+            Directory.CreateDirectory(AppPaths.ConfigDir);
+            _storagePath = AppPaths.ProxiesConfigFile;
 
+            // One-time migration from legacy Roaming %APPDATA%\AndroidSyncControl\proxies.json if present
+            if (!File.Exists(_storagePath))
+            {
+                string legacyPath = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
+                    AppPaths.AppName,
+                    "proxies.json");
+                if (File.Exists(legacyPath))
+                {
+                    try { File.Copy(legacyPath, _storagePath, overwrite: false); } catch { }
+                }
+            }
+
+            int basePort = 9000;
+            int checkMinutes = 5;
+            try
+            {
+                var setting = Singleton.Setting.Setting;
+                if (setting != null)
+                {
+                    if (setting.GatewayBasePort > 1024) basePort = setting.GatewayBasePort;
+                    if (setting.ProxyCheckIntervalMinutes > 0) checkMinutes = setting.ProxyCheckIntervalMinutes;
+                }
+            }
+            catch { }
+
+            GatewayService.BasePort = basePort;
             LoadProxies();
 
-            // Periodic Health Check: Every 5 minutes
-            _healthCheckTimer = new Timer(async _ => await RunPeriodicHealthCheckAsync(), null, TimeSpan.FromMinutes(1), TimeSpan.FromMinutes(5));
+            _healthCheckTimer = new Timer(
+                async _ => await RunPeriodicHealthCheckAsync(),
+                null,
+                TimeSpan.FromMinutes(1),
+                TimeSpan.FromMinutes(checkMinutes));
 
             GatewayService.OnLog += msg => Log(msg);
         }

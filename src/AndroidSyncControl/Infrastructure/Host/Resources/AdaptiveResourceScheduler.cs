@@ -100,7 +100,9 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
         long HostReserveMb = 0,
         long EstimatedOverheadMb = 0,
         string DecisionReason = "",
-        IReadOnlyList<string>? DiagnosticWarnings = null)
+        IReadOnlyList<string>? DiagnosticWarnings = null,
+        int RequiredGuestRamMb = 0,
+        long TotalRequiredRamMb = 0)
     {
         public IReadOnlyList<string> Warnings => DiagnosticWarnings ?? Array.Empty<string>();
     }
@@ -118,6 +120,7 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
         private MemoryPressureLevel _lastPressure = MemoryPressureLevel.Normal;
 
         public ResourcePolicyConfig Policy => _policy;
+        public MemoryPressureLevel CurrentPressure { get { lock (_pressureLock) return _lastPressure; } }
 
         public AdaptiveResourceScheduler(ResourcePolicyConfig? policy = null)
         {
@@ -136,20 +139,37 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
 
             var warnings = new List<string>();
 
-            // 1. Validate request inputs
-            if (request.ActiveInstances < 1)
-                return Reject(host, request, MemoryPressureLevel.Unknown, "Invalid request: ActiveInstances must be >= 1.", warnings);
+            // 1. Validate request inputs (including negative/overflow checks)
+            if (request.ActiveInstances < 1 || request.ActiveInstances > 64)
+                return Reject(host, request, MemoryPressureLevel.Unknown, "Invalid request: ActiveInstances must be within [1..64].", warnings);
             if (request.RequestedRamMb.HasValue && request.RequestedRamMb.Value <= 0)
                 return Reject(host, request, MemoryPressureLevel.Unknown, "Invalid request: RequestedRamMb must be > 0.", warnings);
             if (request.RequestedVcpuCores.HasValue && request.RequestedVcpuCores.Value <= 0)
                 return Reject(host, request, MemoryPressureLevel.Unknown, "Invalid request: RequestedVcpuCores must be > 0.", warnings);
+
+            int baselineReqGuest = request.RequestedRamMb.HasValue
+                ? Math.Clamp(request.RequestedRamMb.Value, _policy.MinGuestRamMb, _policy.MaxGuestRamMb)
+                : _policy.MinGuestRamMb;
+            long baselineOverhead = EstimateOverheadMb(baselineReqGuest);
+            int totalReqGuestAll;
+            long totalOverheadAll;
+            try
+            {
+                totalReqGuestAll = checked(baselineReqGuest * request.ActiveInstances);
+                totalOverheadAll = checked(baselineOverhead * request.ActiveInstances);
+            }
+            catch (OverflowException)
+            {
+                return Reject(host, request, MemoryPressureLevel.Unknown, "Invalid request: memory budget integer overflow.", warnings);
+            }
 
             // 2. Validate host memory capability (never fabricate RAM on discovery failure)
             var memInfo = host.MemoryInfo;
             if (!memInfo.IsAvailable || memInfo.TotalPhysicalBytes <= 0 || memInfo.AvailablePhysicalBytes < 0)
             {
                 warnings.Add(memInfo.DiagnosticError ?? "Host memory discovery unavailable.");
-                return Reject(host, request, MemoryPressureLevel.Unknown, "Memory admission rejected: host memory capability is unavailable.", warnings);
+                return Reject(host, request, MemoryPressureLevel.Unknown, "Memory admission rejected: host memory capability is unavailable.", warnings,
+                    reqGuestMb: totalReqGuestAll, overheadMb: totalOverheadAll);
             }
 
             long totalMb = memInfo.TotalPhysicalBytes / (1024L * 1024L);
@@ -164,19 +184,14 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
             long maxFromAvail = availMb - _policy.MinHostAvailableBufferMb;
             long allocatableTotalPoolMb = Math.Min(maxFromTotal, maxFromAvail);
 
-            int minRequiredRam = request.RequestedRamMb.HasValue
-                ? Math.Clamp(request.RequestedRamMb.Value, _policy.MinGuestRamMb, _policy.MaxGuestRamMb)
-                : _policy.MinGuestRamMb;
-
-            long minOverhead = EstimateOverheadMb(minRequiredRam);
-            long minTotalNeeded = (minRequiredRam + minOverhead) * request.ActiveInstances;
+            long minTotalNeeded = checked((long)totalReqGuestAll + totalOverheadAll);
 
             if (maxFromTotal < minTotalNeeded)
             {
                 warnings.Add($"Host total RAM ({totalMb} MB) minus reserve ({_policy.MinHostReserveMb} MB) = {maxFromTotal} MB < required {minTotalNeeded} MB.");
                 return Reject(host, request, pressure,
-                    $"Memory admission rejected: insufficient host reserve (need {minTotalNeeded} MB including {minOverhead} MB overhead, total budget {Math.Max(0, maxFromTotal)} MB).",
-                    warnings, totalMb, availMb, minOverhead);
+                    $"Memory admission rejected: insufficient host reserve (need {minTotalNeeded} MB including {totalOverheadAll} MB overhead, total budget {Math.Max(0, maxFromTotal)} MB).",
+                    warnings, totalMb, availMb, totalOverheadAll, totalReqGuestAll, _policy.MinHostReserveMb);
             }
 
             if (maxFromAvail < minTotalNeeded)
@@ -184,7 +199,7 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
                 warnings.Add($"Host available RAM ({availMb} MB) minus buffer ({_policy.MinHostAvailableBufferMb} MB) = {maxFromAvail} MB < required {minTotalNeeded} MB.");
                 return Reject(host, request, pressure,
                     $"Memory admission rejected: insufficient available RAM ({availMb} MB free; need {minTotalNeeded} MB + {_policy.MinHostAvailableBufferMb} MB host buffer).",
-                    warnings, totalMb, availMb, minOverhead);
+                    warnings, totalMb, availMb, totalOverheadAll, totalReqGuestAll, _policy.MinHostAvailableBufferMb);
             }
 
             // Compute safe guest RAM budget per instance (accounting for virtualization overhead)
@@ -266,6 +281,8 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
                 $"{totalMb} MB RAM ({availMb} MB avail, {pressure}) -> " +
                 $"{guestVcpu} vCPU, {alignedGuestRam} MB RAM (+{actualOverhead} MB overhead), gpu={gpuBackend}.";
 
+            long approvedHostReserve = _policy.MinHostAvailableBufferMb;
+            long approvedTotalRequired = checked((long)alignedGuestRam + actualOverhead + approvedHostReserve);
             return new ResourceAllocationPlan(
                 GuestVcpuCores: guestVcpu,
                 GuestRamMb: alignedGuestRam,
@@ -277,17 +294,22 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
                 TotalPhysicalMemoryMb: totalMb,
                 AvailablePhysicalMemoryMb: availMb,
                 RequestedGuestRamMb: request.RequestedRamMb,
-                HostReserveMb: _policy.MinHostReserveMb,
+                HostReserveMb: approvedHostReserve,
                 EstimatedOverheadMb: actualOverhead,
                 DecisionReason: reason,
-                DiagnosticWarnings: warnings.ToArray());
+                DiagnosticWarnings: warnings.Count == 0 ? Array.Empty<string>() : warnings.ToArray(),
+                RequiredGuestRamMb: alignedGuestRam,
+                TotalRequiredRamMb: approvedTotalRequired);
         }
 
         private long EstimateOverheadMb(int guestRamMb)
             => _policy.VirtualizationBaseOverheadMb + (long)Math.Ceiling(guestRamMb * _policy.VirtualizationOverheadRatio);
 
-        private MemoryPressureLevel ClassifyPressureWithHysteresis(double usedPercent)
+        public MemoryPressureLevel ClassifyPressureWithHysteresis(double usedPercent)
         {
+            if (double.IsNaN(usedPercent) || double.IsInfinity(usedPercent) || usedPercent < 0.0)
+                return CurrentPressure;
+
             lock (_pressureLock)
             {
                 double h = _policy.PressureHysteresisPercent;
@@ -325,7 +347,17 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
                 return _policy.SoftwareFallbackGpuBackend;
             }
 
-            var discrete = adapters.FirstOrDefault(a => a.Classification == GpuClass.Discrete || a.IsDiscrete);
+            HostGpuAdapter? discrete = null;
+            HostGpuAdapter? integrated = null;
+            for (int i = 0; i < adapters.Count; i++)
+            {
+                var a = adapters[i];
+                if (discrete is null && (a.Classification == GpuClass.Discrete || a.IsDiscrete))
+                    discrete = a;
+                else if (integrated is null && a.Classification == GpuClass.Integrated)
+                    integrated = a;
+            }
+
             if (discrete is not null)
             {
                 if (discrete.IsVramAccurate64Bit)
@@ -341,7 +373,6 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
                 return _policy.PreferredDiscreteGpuBackend;
             }
 
-            var integrated = adapters.FirstOrDefault(a => a.Classification == GpuClass.Integrated);
             if (integrated is not null)
                 return _policy.IntegratedGpuBackend;
 
@@ -359,12 +390,17 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
             List<string> warnings,
             long totalMb = 0,
             long availMb = 0,
-            long overheadMb = 0)
+            long overheadMb = 0,
+            int reqGuestMb = 0,
+            long? hostReserveOverrideMb = null)
         {
             // Evaluate GPU backend independently of memory admission so hardware graphics capability is never masked by RAM rejection
             bool gpuDegraded = false;
             var gpuWarnings = new List<string>();
             string independentGpuBackend = SelectGraphicsBackend(host.GpuAdapters, gpuWarnings, ref gpuDegraded);
+
+            long requiredReserve = hostReserveOverrideMb ?? _policy.MinHostAvailableBufferMb;
+            long totalRequired = checked((long)reqGuestMb + overheadMb + requiredReserve);
 
             return new ResourceAllocationPlan(
                 GuestVcpuCores: 0,
@@ -377,10 +413,12 @@ namespace AndroidSyncControl.Infrastructure.Host.Resources
                 TotalPhysicalMemoryMb: totalMb,
                 AvailablePhysicalMemoryMb: availMb,
                 RequestedGuestRamMb: request.RequestedRamMb,
-                HostReserveMb: _policy.MinHostReserveMb,
+                HostReserveMb: requiredReserve,
                 EstimatedOverheadMb: overheadMb,
                 DecisionReason: reason,
-                DiagnosticWarnings: warnings.ToArray());
+                DiagnosticWarnings: warnings.Count == 0 ? Array.Empty<string>() : warnings.ToArray(),
+                RequiredGuestRamMb: reqGuestMb,
+                TotalRequiredRamMb: totalRequired);
         }
     }
 }

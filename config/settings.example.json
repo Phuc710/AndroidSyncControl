@@ -1,10 +1,15 @@
 {
-  "ViewPercent": 25.0,
+  "ViewPercent": 30.0,
   "MaxFps": 30,
   "MaxSize": 0,
-  "Timeout": 8000,
-  "UseGpu": false,
+  "Timeout": 5000,
+  "UseGpu": true,
   "IsAudio": false,
-  "Theme": "Dark",
-  "Language": "vi"
+  "Theme": "System",
+  "Language": "",
+  "AutoCheckUpdate": true,
+  "UpdateManifestUrl": "https://raw.githubusercontent.com/Phuc710/AndroidSyncControl/main/release/update-manifest.json",
+  "GatewayBasePort": 9000,
+  "DevicePollIntervalMs": 3000,
+  "ProxyCheckIntervalMinutes": 5
 }

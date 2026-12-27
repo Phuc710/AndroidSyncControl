@@ -13,7 +13,21 @@ using AndroidSyncControl.Infrastructure.Host.Processes;
 using AndroidSyncControl.Infrastructure.Host.Resources;
 using AndroidSyncControl.Infrastructure.Host.Storage;
 using AndroidSyncControl.Infrastructure.Host.Virtualization;
+using AndroidSyncControl.Infrastructure.AndroidOs;
+using AndroidSyncControl.Infrastructure.AndroidOs.Boot;
+using AndroidSyncControl.Infrastructure.AndroidOs.Configuration;
+using AndroidSyncControl.Infrastructure.AndroidOs.Diagnostics;
+using AndroidSyncControl.Infrastructure.AndroidOs.Packages;
+using AndroidSyncControl.Infrastructure.AndroidOs.Performance;
+using AndroidSyncControl.Infrastructure.AndroidOs.SystemImage;
+using AndroidSyncControl.Infrastructure.AndroidOs.SystemServices;
+using AndroidSyncControl.Infrastructure.Kernel;
+using AndroidSyncControl.Infrastructure.NativeRuntime;
+using AndroidSyncControl.Infrastructure.NativeRuntime.Art;
+using AndroidSyncControl.Infrastructure.NativeRuntime.Hal;
+using AndroidSyncControl.Infrastructure.NativeRuntime.Jni;
 using AndroidSyncControl.Infrastructure.Virtualization;
+using AndroidSyncControl.Infrastructure.Virtualization.SetupWizard;
 
 namespace AndroidSyncControl.Infrastructure.Host
 {
@@ -80,7 +94,9 @@ namespace AndroidSyncControl.Infrastructure.Host
         string? LastAdmissionReason,
         string SummaryText,
         HostHealthState HealthState = HostHealthState.Initializing,
-        SamplingMode SamplingMode = SamplingMode.Idle);
+        SamplingMode SamplingMode = SamplingMode.Idle,
+        long ConfigGeneration = 0,
+        DateTimeOffset CapturedAtUtc = default);
 
     public sealed record ManagedInstanceHandle(
         string InstanceId,
@@ -106,16 +122,18 @@ namespace AndroidSyncControl.Infrastructure.Host
         private readonly ConcurrentDictionary<string, ManagedInstanceHandle> _activeInstances = new(StringComparer.OrdinalIgnoreCase);
 
         private HostInfrastructureConfig _config = new();
+        private long _configGeneration;
         private HostMetricsRingBuffer _metrics;
         private HostDiagnosticLogBuffer _diagnostics;
+        private readonly KernelObservabilityAnalyzer _observabilityAnalyzer = new();
         private AdaptiveResourceScheduler _scheduler;
         private SnapshotIntegrityManager _storageManager;
         private InstanceLifecycleStateMachine _lifecycleFsm;
         private WindowsJobObjectSupervisor _processSupervisor;
         private PortAllocationService _portAllocator;
-        private AndroidSdkDiscoveryService _sdkDiscovery;
-        private AvdConfigurationService _avdConfiguration;
-        private HardwareAccelerationVerifier _accelerationVerifier;
+
+        // Demand-driven (lazy) L2–L4 service registry — zero startup footprint until accessed
+        private readonly ServiceCompositionRegistry _services;
 
         private CancellationTokenSource? _monitorCts;
         private Task? _monitorTask;
@@ -139,15 +157,90 @@ namespace AndroidSyncControl.Infrastructure.Host
         public event Action<HostInfrastructureStatusSnapshot>? StatusChanged;
 
         public HostInfrastructureConfig Config => _config;
+
+        public bool TryUpdateAndroidSdkPath(string? sdkPath, out string? error)
+        {
+            ThrowIfDisposed();
+            error = null;
+            string? normalized = string.IsNullOrWhiteSpace(sdkPath) ? null : Path.GetFullPath(sdkPath.Trim());
+            if (normalized is not null)
+            {
+                if (!Directory.Exists(normalized))
+                {
+                    error = $"Thư mục Android SDK không tồn tại: '{normalized}'.";
+                    return false;
+                }
+
+                bool hasTools = Directory.Exists(Path.Combine(normalized, "platform-tools")) ||
+                                Directory.Exists(Path.Combine(normalized, "emulator")) ||
+                                Directory.Exists(Path.Combine(normalized, "platforms")) ||
+                                Directory.Exists(Path.Combine(normalized, "system-images"));
+                if (!hasTools)
+                {
+                    error = "Thư mục đã chọn không chứa platform-tools, emulator, platforms hoặc system-images.";
+                    return false;
+                }
+            }
+
+            try
+            {
+                var nextPolicy = _config.VirtualizationPolicy with { ConfiguredSdkPath = normalized };
+                nextPolicy.Validate();
+                var nextConfig = _config with { VirtualizationPolicy = nextPolicy };
+                _configStore.Save(nextConfig);
+                _config = nextConfig;
+                Interlocked.Increment(ref _configGeneration);
+                if (_services.IsAnyServiceInitialized)
+                {
+                    _services.SdkDiscovery.InvalidateCache();
+                    _services.AvdConfiguration.InvalidateCache();
+                    _services.DiagnosticsEngine.InvalidateCache();
+                }
+                NotifyStatus(GetStatusSnapshot(), isCritical: true);
+                return true;
+            }
+            catch (Exception ex)
+            {
+                error = ex.Message;
+                return false;
+            }
+        }
         public InstanceLifecycleStateMachine LifecycleFsm => _lifecycleFsm;
         public HostMetricsRingBuffer Metrics => _metrics;
         public HostDiagnosticLogBuffer Diagnostics => _diagnostics;
+        public KernelObservabilityAnalyzer ObservabilityAnalyzer => _observabilityAnalyzer;
         public PortAllocationService PortAllocator => _portAllocator;
         public SnapshotIntegrityManager StorageManager => _storageManager;
         public WindowsJobObjectSupervisor ProcessSupervisor => _processSupervisor;
-        public AndroidSdkDiscoveryService SdkDiscovery => _sdkDiscovery;
-        public AvdConfigurationService AvdConfiguration => _avdConfiguration;
-        public HardwareAccelerationVerifier AccelerationVerifier => _accelerationVerifier;
+        public AdaptiveResourceScheduler ResourceScheduler => _scheduler;
+        public AndroidSdkDiscoveryService SdkDiscovery => _services.SdkDiscovery;
+        public AvdConfigurationService AvdConfiguration => _services.AvdConfiguration;
+        public HardwareAccelerationVerifier AccelerationVerifier => _services.AccelerationVerifier;
+        public VirtualStorageService VirtualStorage => _services.VirtualStorage;
+        public AdaptiveGraphicsService GraphicsService => _services.GraphicsService;
+        public RuntimeDiagnosticService DiagnosticsEngine => _services.DiagnosticsEngine;
+        public KernelImageVerificationService KernelVerifier => _services.KernelVerifier;
+        public DeviceDriverCompatibilityService DriverCompatibility => _services.DriverCompatibility;
+        public BinderIpcValidationService BinderValidator => _services.BinderValidator;
+        public GuestMemoryValidationService GuestMemoryValidator => _services.GuestMemoryValidator;
+        public GuestFilesystemCompatibilityService FilesystemValidator => _services.FilesystemValidator;
+        public KernelSecurityVerificationEngine SecurityEngine => _services.SecurityEngine;
+        public AndroidBuildToolchainService BuildToolchain => _services.BuildToolchain;
+        public SystemImageCompatibilityService SystemImageValidator => _services.SystemImageValidator;
+        public AndroidBootVerificationService BootVerifier => _services.BootVerifier;
+        public ApkInventoryService ApkInventory => _services.ApkInventory;
+        public DevelopmentToolDiscovery DevelopmentTools => _services.DevelopmentTools;
+        public SystemConfigurationService SystemConfiguration => _services.SystemConfiguration;
+        public AndroidSystemServicesService SystemServices => _services.SystemServices;
+        public FrameworkPerformanceService FrameworkPerformance => _services.FrameworkPerformance;
+        public NativeToolchainDiscoveryService NativeToolchainDiscovery => _services.NativeToolchainDiscovery;
+        public NativeBuildVerificationService NativeBuildVerifier => _services.NativeBuildVerifier;
+        public ArtRuntimeVerificationService ArtRuntimeVerifier => _services.ArtRuntimeVerifier;
+        public JniVerificationService JniVerifier => _services.JniVerifier;
+        public HalVerificationService HalVerifier => _services.HalVerifier;
+        public EmulatorSetupWizardService SetupWizard => _services.SetupWizard;
+        public bool IsVirtualizationLayerInitialized => _services.IsAnyServiceInitialized;
+        internal void ThrowIfDisposed() => ObjectDisposedException.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
         public string DefaultStorageDirectory => _defaultStorageDir;
         public HostInitializationState InitializationState => _initState;
         public HostHealthState HealthState => EvaluateHealthState();
@@ -185,9 +278,7 @@ namespace AndroidSyncControl.Infrastructure.Host
             _lifecycleFsm = new InstanceLifecycleStateMachine(_config.ProcessPolicy.MaxRecoveryRetries);
             _processSupervisor = new WindowsJobObjectSupervisor(_config.ProcessPolicy);
             _portAllocator = new PortAllocationService(_config.PortPolicy);
-            _sdkDiscovery = new AndroidSdkDiscoveryService(_config.VirtualizationPolicy, _hypervisorService, this);
-            _avdConfiguration = new AvdConfigurationService(_sdkDiscovery, this);
-            _accelerationVerifier = new HardwareAccelerationVerifier(_config.VirtualizationPolicy, _hypervisorService, _sdkDiscovery, _avdConfiguration);
+            _services = new ServiceCompositionRegistry(this, _hypervisorService, _configStore);
         }
 
         public async Task<HostInfrastructureStatusSnapshot> InitializeAsync(CancellationToken ct = default)
@@ -283,13 +374,19 @@ namespace AndroidSyncControl.Infrastructure.Host
                 // 4. Record baseline host telemetry into bounded ring buffer (explicit null for unavailable sensors)
                 long totalMb = _lastHardware.MemoryInfo.TotalPhysicalBytes / (1024L * 1024L);
                 long availMb = _lastHardware.MemoryInfo.AvailablePhysicalBytes / (1024L * 1024L);
+                long? committedMb = _lastHardware.MemoryInfo.CommittedBytes.HasValue
+                    ? _lastHardware.MemoryInfo.CommittedBytes.Value / (1024L * 1024L)
+                    : null;
+                var baselineTs = DateTimeOffset.UtcNow;
                 _metrics.Record(new HostMetricSample(
-                    DateTimeOffset.UtcNow,
+                    baselineTs,
                     CpuPercent: null,
                     RamUsedMb: Math.Max(0, totalMb - availMb),
                     RamAvailableMb: availMb,
                     FrameTimeMs: null,
-                    CrashCount: 0));
+                    CrashCount: 0,
+                    HostCommittedMb: committedMb));
+                _observabilityAnalyzer.IngestHostTelemetrySample(totalMb, availMb, committedMb, baselineTs);
 
                 sw.Stop();
                 _initLatencyMs = sw.ElapsedMilliseconds;
@@ -326,7 +423,8 @@ namespace AndroidSyncControl.Infrastructure.Host
             bool requireHypervisor = true,
             long? overrideFreeDiskBytesForTesting = null,
             long? overrideTotalDiskBytesForTesting = null,
-            CancellationToken ct = default)
+            CancellationToken ct = default,
+            bool requireFreshMemory = false)
         {
             ObjectDisposedException.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
             ct.ThrowIfCancellationRequested();
@@ -334,9 +432,13 @@ namespace AndroidSyncControl.Infrastructure.Host
             if (_initState == HostInitializationState.Failed || !string.IsNullOrEmpty(_configError))
                 return new HostAdmissionResult(false, _configError ?? "Host configuration is invalid.", null, null, _lastHypervisor);
 
+            // Launch-time admission ALWAYS reads fresh live physical RAM via DiscoverDynamicOnlyAsync
+            // (never relies on stale cached RAM or cached diagnostic reports, and never re-probes DXGI!)
             var hw = _hardwareProbeOverride is not null
                 ? await _hardwareProbeOverride(ct).ConfigureAwait(false)
-                : await _hardwareDiscovery.DiscoverAsync(forceRefresh: false, ct).ConfigureAwait(false);
+                : (requireFreshMemory
+                    ? await _hardwareDiscovery.DiscoverDynamicOnlyAsync(ct).ConfigureAwait(false)
+                    : await _hardwareDiscovery.DiscoverAsync(forceRefresh: false, ct).ConfigureAwait(false));
             var hv = _lastHypervisor ?? (_hypervisorProbeOverride is not null
                 ? await _hypervisorProbeOverride(ct).ConfigureAwait(false)
                 : await _hypervisorService.ProbeAsync(ct).ConfigureAwait(false));
@@ -364,7 +466,7 @@ namespace AndroidSyncControl.Infrastructure.Host
                 _lastAdmissionReason = reason;
                 _diagnostics.TryRecord(DiagnosticSeverity.Warning, "HostController", "EvaluateAdmission",
                     reason, errorCode: "L1_HV_UNAVAILABLE", errorCategory: "Virtualization");
-                NotifyStatus(GetStatusSnapshot(), isCritical: true);
+                NotifyStatusIfSubscribed(isCritical: true);
                 return new HostAdmissionResult(false, reason, resPlan, storageRep, hv);
             }
 
@@ -373,7 +475,7 @@ namespace AndroidSyncControl.Infrastructure.Host
                 _lastAdmissionReason = resPlan.DecisionReason;
                 _diagnostics.TryRecord(DiagnosticSeverity.Warning, "HostController", "EvaluateAdmission",
                     resPlan.DecisionReason, errorCode: "L1_RES_REJECTED", errorCategory: "Resources");
-                NotifyStatus(GetStatusSnapshot(), isCritical: true);
+                NotifyStatusIfSubscribed(isCritical: true);
                 return new HostAdmissionResult(false, resPlan.DecisionReason, resPlan, storageRep, hv);
             }
 
@@ -382,12 +484,12 @@ namespace AndroidSyncControl.Infrastructure.Host
                 _lastAdmissionReason = storageRep.Reason;
                 _diagnostics.TryRecord(DiagnosticSeverity.Warning, "HostController", "EvaluateAdmission",
                     storageRep.Reason, errorCode: "L1_STORAGE_REJECTED", errorCategory: "Storage");
-                NotifyStatus(GetStatusSnapshot(), isCritical: true);
+                NotifyStatusIfSubscribed(isCritical: true);
                 return new HostAdmissionResult(false, storageRep.Reason, resPlan, storageRep, hv);
             }
 
             _lastAdmissionReason = "Admission approved.";
-            NotifyStatus(GetStatusSnapshot(), isCritical: false);
+            NotifyStatusIfSubscribed(isCritical: false);
             return new HostAdmissionResult(true, "Admission approved.", resPlan, storageRep, hv);
         }
 
@@ -415,8 +517,9 @@ namespace AndroidSyncControl.Infrastructure.Host
                     return (null, dup);
                 }
 
+                // Launch-time admission MUST evaluate fresh live host memory (never stale cache)
                 var admission = await EvaluateAdmissionAsync(
-                    instanceStorageDir, request, additionalStorageBytes, requireHypervisor, ct: ct).ConfigureAwait(false);
+                    instanceStorageDir, request, additionalStorageBytes, requireHypervisor, ct: ct, requireFreshMemory: true).ConfigureAwait(false);
                 if (!admission.Allowed)
                 {
                     RecordFailureMetric();
@@ -566,33 +669,48 @@ namespace AndroidSyncControl.Infrastructure.Host
 
             long totalMb = hw.MemoryInfo.IsAvailable ? hw.MemoryInfo.TotalPhysicalBytes / (1024L * 1024L) : 0;
             long availMb = hw.MemoryInfo.IsAvailable ? hw.MemoryInfo.AvailablePhysicalBytes / (1024L * 1024L) : 0;
+            long? committedMb = hw.MemoryInfo.IsAvailable && hw.MemoryInfo.CommittedBytes.HasValue
+                ? hw.MemoryInfo.CommittedBytes.Value / (1024L * 1024L)
+                : null;
 
+            var tickTs = DateTimeOffset.UtcNow;
             var sample = new HostMetricSample(
-                TimestampUtc: DateTimeOffset.UtcNow,
+                TimestampUtc: tickTs,
                 CpuPercent: null, // No real per-tick host CPU sensor bound yet -> explicit Unavailable
                 RamUsedMb: Math.Max(0, totalMb - availMb),
                 RamAvailableMb: availMb,
                 FrameTimeMs: null, // No active Guest compositor frame source -> explicit Unavailable
-                CrashCount: 0);
+                CrashCount: 0,
+                HostCommittedMb: committedMb);
 
             _metrics.Record(sample);
+            _observabilityAnalyzer.IngestHostTelemetrySample(totalMb, availMb, committedMb, tickTs);
 
             var newHealth = EvaluateHealthState();
             var prevHealth = _lastHealthState;
             if (newHealth != prevHealth)
             {
                 _lastHealthState = newHealth;
+                string healthMsg = $"Host health transitioned {prevHealth} -> {newHealth} (MemPressure={resPlan.MemoryPressure}).";
+                var sev = newHealth is HostHealthState.Critical or HostHealthState.Unavailable ? DiagnosticSeverity.Error : DiagnosticSeverity.Warning;
                 _diagnostics.TryRecord(
-                    newHealth is HostHealthState.Critical or HostHealthState.Unavailable ? DiagnosticSeverity.Error : DiagnosticSeverity.Warning,
+                    sev,
                     "HostController",
                     "HealthTransition",
-                    $"Host health transitioned {prevHealth} -> {newHealth} (MemPressure={resPlan.MemoryPressure}).",
+                    healthMsg,
                     errorCategory: "Health");
-                NotifyStatus(GetStatusSnapshot(), isCritical: newHealth is HostHealthState.Critical or HostHealthState.Unavailable);
+                _observabilityAnalyzer.EventCorrelator.TryRecordEvent(
+                    KernelObservabilityAnalyzer.GetMonotonicTimestampMs(),
+                    sev,
+                    "HostController",
+                    "HealthTransition",
+                    TelemetryScope.Host,
+                    healthMsg);
+                NotifyStatusIfSubscribed(isCritical: newHealth is HostHealthState.Critical or HostHealthState.Unavailable);
             }
             else
             {
-                NotifyStatus(GetStatusSnapshot(), isCritical: false);
+                NotifyStatusIfSubscribed(isCritical: false);
             }
 
             return sample;
@@ -601,6 +719,11 @@ namespace AndroidSyncControl.Infrastructure.Host
         public SamplingMode ResolveCurrentSamplingMode()
         {
             var fsm = _lifecycleFsm.GetSnapshot();
+            return ResolveCurrentSamplingModeCore(fsm, EvaluateHealthStateCore(fsm));
+        }
+
+        private SamplingMode ResolveCurrentSamplingModeCore(LifecycleStateSnapshot fsm, HostHealthState health)
+        {
             if (_initState == HostInitializationState.Initializing
                 || fsm.State is InstanceState.Initializing or InstanceState.Booting or InstanceState.Stopping or InstanceState.Recovering)
             {
@@ -609,7 +732,7 @@ namespace AndroidSyncControl.Infrastructure.Host
 
             if (_lastResourcePlan?.MemoryPressure is MemoryPressureLevel.High or MemoryPressureLevel.Critical
                 || _lastStorageReport?.Pressure is DiskPressureLevel.High or DiskPressureLevel.Critical
-                || EvaluateHealthState() == HostHealthState.Critical)
+                || health == HostHealthState.Critical)
             {
                 return SamplingMode.Pressure;
             }
@@ -621,6 +744,9 @@ namespace AndroidSyncControl.Infrastructure.Host
         }
 
         public HostHealthState EvaluateHealthState()
+            => EvaluateHealthStateCore(_lifecycleFsm.GetSnapshot());
+
+        private HostHealthState EvaluateHealthStateCore(LifecycleStateSnapshot fsm)
         {
             if (Volatile.Read(ref _disposed) != 0)
                 return HostHealthState.Unavailable;
@@ -631,7 +757,6 @@ namespace AndroidSyncControl.Infrastructure.Host
             if (_lastHardware is not null && !_lastHardware.MemoryInfo.IsAvailable)
                 return HostHealthState.Unavailable;
 
-            var fsm = _lifecycleFsm.GetSnapshot();
             if (fsm.IsCircuitOpen
                 || _lastResourcePlan?.MemoryPressure == MemoryPressureLevel.Critical
                 || _lastStorageReport?.Pressure == DiskPressureLevel.Critical)
@@ -653,10 +778,11 @@ namespace AndroidSyncControl.Infrastructure.Host
 
         public HostInfrastructureStatusSnapshot GetStatusSnapshot()
         {
+            // Single FSM snapshot + cached RingBuffer summary (eliminates 3 redundant FSM locks & array clones)
             var fsmSnap = _lifecycleFsm.GetSnapshot();
             var metricsSnap = _metrics.Summarize(_config.ObservabilityPolicy.MinSamplesForPercentiles);
-            var health = EvaluateHealthState();
-            var mode = ResolveCurrentSamplingMode();
+            var health = EvaluateHealthStateCore(fsmSnap);
+            var mode = ResolveCurrentSamplingModeCore(fsmSnap, health);
             string summary = FormatUiSummary(_initState, health, _configStatus, _configError, _lastHypervisor, _lastResourcePlan, _lastStorageReport, fsmSnap);
 
             return new HostInfrastructureStatusSnapshot(
@@ -673,7 +799,9 @@ namespace AndroidSyncControl.Infrastructure.Host
                 LastAdmissionReason: _lastAdmissionReason,
                 SummaryText: summary,
                 HealthState: health,
-                SamplingMode: mode);
+                SamplingMode: mode,
+                ConfigGeneration: Interlocked.Read(ref _configGeneration),
+                CapturedAtUtc: DateTimeOffset.UtcNow);
         }
 
         public void Dispose()
@@ -708,8 +836,7 @@ namespace AndroidSyncControl.Infrastructure.Host
             _activeInstances.Clear();
 
             _processSupervisor.Dispose();
-            _accelerationVerifier.Dispose();
-            _sdkDiscovery.Dispose();
+            _services.Dispose();
             _hardwareDiscovery.Dispose();
             _opGate.Dispose();
         }
@@ -761,13 +888,7 @@ namespace AndroidSyncControl.Infrastructure.Host
             var oldSup = _processSupervisor;
             _processSupervisor = new WindowsJobObjectSupervisor(cfg.ProcessPolicy);
             oldSup.Dispose();
-            var oldSdk = _sdkDiscovery;
-            var oldAccel = _accelerationVerifier;
-            _sdkDiscovery = new AndroidSdkDiscoveryService(cfg.VirtualizationPolicy, _hypervisorService, this);
-            _avdConfiguration = new AvdConfigurationService(_sdkDiscovery, this);
-            _accelerationVerifier = new HardwareAccelerationVerifier(cfg.VirtualizationPolicy, _hypervisorService, _sdkDiscovery, _avdConfiguration);
-            oldAccel.Dispose();
-            oldSdk.Dispose();
+            _services.ResetAndDisposeAll();
         }
 
         private void RecordFailureMetric()
@@ -816,6 +937,13 @@ namespace AndroidSyncControl.Infrastructure.Host
             string recText = cfgStatus == ConfigRecoveryStatus.RecoveredFromBackup ? " | Config Recovered(.bak)" : string.Empty;
 
             return $"[L1 Host: {init}/{health}] HV={hvText} | {ramText} | State={fsm.State}{recText}{extra}";
+        }
+
+        private void NotifyStatusIfSubscribed(bool isCritical)
+        {
+            // Avoid allocating a full HostInfrastructureStatusSnapshot when no UI subscriber is attached
+            if (StatusChanged is null) return;
+            NotifyStatus(GetStatusSnapshot(), isCritical);
         }
 
         private void NotifyStatus(HostInfrastructureStatusSnapshot snap, bool isCritical = false)

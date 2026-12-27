@@ -1,0 +1,24 @@
+{
+  "name": "PERFORMANCE",
+  "tier": "PERFORMANCE",
+  "purpose": "High-throughput application performance testing",
+  "device_profile": "pixel_7",
+  "api_level": 34,
+  "tag": "google_apis",
+  "abi": "auto",
+  "ram_mb": 4096,
+  "vcpu": 4,
+  "vm_heap_mb": 512,
+  "data_partition_mb": 8192,
+  "display_width": 1080,
+  "display_height": 2400,
+  "display_density": 420,
+  "gpu_mode": "host",
+  "audio": false,
+  "keyboard": true,
+  "snapshot": true,
+  "camera": false,
+  "network": "standard",
+  "play_store": false
+}
+

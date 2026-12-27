@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+logs/*.log
+logs/*.jsonl
+cache/*
+!cache/.gitkeep
+reports/runtime-*.json
+reports/runtime-*.md
+.venv/
+

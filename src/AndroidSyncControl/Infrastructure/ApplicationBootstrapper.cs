@@ -43,12 +43,14 @@ namespace AndroidSyncControl.Infrastructure
         public static void InitializeHostInfrastructure()
         {
             if (HostController is not null) return;
-            string configPath = Path.Combine(AppPaths.ConfigDir, "host-infrastructure.json");
-            HostController = new HostInfrastructureController(configPath, AppPaths.DataDir);
+            HostController = new HostInfrastructureController(AppPaths.HostInfrastructureConfigFile, AppPaths.DataDir);
         }
 
         public static void Shutdown()
         {
+            try { UI.Helpers.DeviceConnectionSupervisor.ShutdownIfInitialized(); } catch { }
+            try { Services.Proxy.ProxyPoolService.ShutdownIfInitialized(); } catch { }
+
             var ctrl = HostController;
             HostController = null;
             ctrl?.Dispose();

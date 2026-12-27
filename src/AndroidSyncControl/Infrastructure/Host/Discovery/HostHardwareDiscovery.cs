@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -21,7 +22,9 @@ namespace AndroidSyncControl.Infrastructure.Host.Discovery
         long TotalPhysicalBytes,
         long AvailablePhysicalBytes,
         uint MemoryLoadPercent,
-        string? DiagnosticError = null);
+        string? DiagnosticError = null,
+        long? CommitLimitBytes = null,
+        long? CommittedBytes = null);
 
     public sealed record HostCpuInfo(
         string Architecture,
@@ -35,7 +38,12 @@ namespace AndroidSyncControl.Infrastructure.Host.Discovery
         long AdapterRamBytes,
         bool IsDiscrete,
         GpuClass Classification = GpuClass.Unknown,
-        bool IsVramAccurate64Bit = false);
+        bool IsVramAccurate64Bit = false,
+        long SharedSystemMemoryBytes = 0,
+        uint VendorId = 0,
+        uint DeviceId = 0,
+        bool IsSoftwareAdapter = false,
+        bool IsDxgiVerified = false);
 
     public sealed record HostDiskInfo(
         string RootPath,
@@ -118,11 +126,11 @@ namespace AndroidSyncControl.Infrastructure.Host.Discovery
 
                 ct.ThrowIfCancellationRequested();
 
-                // Static capabilities: CPU topology & GPU adapters (cached longer to avoid repeated registry scans)
+                // Static capabilities: CPU topology & DXGI/Registry GPU adapters (cached longer to avoid repeated probes)
                 if (forceRefresh || _cachedCpu is null || _cachedGpus is null || (now - _staticCapturedAt) >= _staticCacheTtl)
                 {
                     _cachedCpu = QueryCpuInfo();
-                    _cachedGpus = QueryGpuAdaptersFromRegistry();
+                    _cachedGpus = QueryGpuAdapters();
                     _staticCapturedAt = now;
                 }
 
@@ -152,6 +160,42 @@ namespace AndroidSyncControl.Infrastructure.Host.Discovery
             {
                 _gate.Release();
             }
+        }
+
+        /// <summary>
+        /// Refreshes ONLY dynamic host resources (live physical RAM via GlobalMemoryStatusEx + disk free space)
+        /// while reusing cached static CPU/GPU topology — guarantees fresh launch-time memory admission in &lt;0.1 ms
+        /// without triggering DXGI or Registry re-probing.
+        /// </summary>
+        public async Task<HostHardwareSnapshot> DiscoverDynamicOnlyAsync(CancellationToken ct = default)
+        {
+            ObjectDisposedException.ThrowIf(Volatile.Read(ref _disposed) != 0, this);
+            ct.ThrowIfCancellationRequested();
+
+            // If static capabilities aren't cached yet, perform full discovery once
+            if (_cachedCpu is null || _cachedGpus is null)
+                return await DiscoverAsync(forceRefresh: false, ct).ConfigureAwait(false);
+
+            var now = DateTimeOffset.UtcNow;
+            var mem = QueryMemoryInfo();
+            var drive = QueryDriveInfo(AppContext.BaseDirectory);
+
+            var snapshot = new HostHardwareSnapshot(
+                OsVersion: Environment.OSVersion.VersionString,
+                CpuArchitecture: _cachedCpu.Architecture,
+                LogicalCores: _cachedCpu.LogicalCores,
+                TotalMemoryBytes: mem.IsAvailable ? mem.TotalPhysicalBytes : 0,
+                AvailableMemoryBytes: mem.IsAvailable ? mem.AvailablePhysicalBytes : 0,
+                GpuAdapters: _cachedGpus,
+                SystemDrive: drive,
+                CapturedAt: now,
+                Memory: mem,
+                Cpu: _cachedCpu);
+
+            if (mem.IsAvailable)
+                _lastSnapshot = snapshot;
+
+            return snapshot;
         }
 
         public void Dispose()
@@ -199,12 +243,18 @@ namespace AndroidSyncControl.Infrastructure.Host.Discovery
             var mem = new MEMORYSTATUSEX { dwLength = (uint)Marshal.SizeOf<MEMORYSTATUSEX>() };
             if (GlobalMemoryStatusEx(ref mem) && mem.ullTotalPhys > 0)
             {
+                long? commitLimit = mem.ullTotalPageFile > 0 ? (long)mem.ullTotalPageFile : null;
+                long? committed = mem.ullTotalPageFile >= mem.ullAvailPageFile && mem.ullTotalPageFile > 0
+                    ? (long)(mem.ullTotalPageFile - mem.ullAvailPageFile)
+                    : null;
                 return new HostMemoryInfo(
                     IsAvailable: true,
                     TotalPhysicalBytes: (long)mem.ullTotalPhys,
                     AvailablePhysicalBytes: (long)mem.ullAvailPhys,
                     MemoryLoadPercent: mem.dwMemoryLoad,
-                    DiagnosticError: null);
+                    DiagnosticError: null,
+                    CommitLimitBytes: commitLimit,
+                    CommittedBytes: committed);
             }
 
             int err = Marshal.GetLastWin32Error();
@@ -283,6 +333,173 @@ namespace AndroidSyncControl.Infrastructure.Host.Discovery
             catch (IOException) { }
             catch (UnauthorizedAccessException) { }
             return new HostDiskInfo("C:\\", 0, 0, IsAvailable: false);
+        }
+
+        // ── Native DXGI Adapter Enumeration (dxgi.dll) + Registry Enrichment ──
+
+        private const uint DxgiAdapterFlagSoftware = 0x2;
+        private const int DxgiErrorNotFound = unchecked((int)0x887A0002);
+
+        [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
+        private struct DxgiAdapterDesc1
+        {
+            [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 128)]
+            public string Description;
+            public uint VendorId;
+            public uint DeviceId;
+            public uint SubSysId;
+            public uint Revision;
+            public nuint DedicatedVideoMemory;
+            public nuint DedicatedSystemMemory;
+            public nuint SharedSystemMemory;
+            public long AdapterLuid;
+            public uint Flags;
+        }
+
+        [ComImport]
+        [Guid("770aae78-f26f-4dba-a829-253c83d1b387")]
+        [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IDxgiFactory1
+        {
+            int SetPrivateData(ref Guid name, uint dataSize, IntPtr data);
+            int SetPrivateDataInterface(ref Guid name, IntPtr unknown);
+            int GetPrivateData(ref Guid name, ref uint dataSize, IntPtr data);
+            int GetParent(ref Guid riid, out IntPtr parent);
+            int EnumAdapters(uint adapter, out IntPtr ppAdapter);
+            int MakeWindowAssociation(IntPtr windowHandle, uint flags);
+            int GetWindowAssociation(out IntPtr windowHandle);
+            int CreateSwapChain(IntPtr device, IntPtr desc, out IntPtr swapChain);
+            int CreateSoftwareAdapter(IntPtr module, out IntPtr adapter);
+            [PreserveSig]
+            int EnumAdapters1(uint adapter, [MarshalAs(UnmanagedType.Interface)] out IDxgiAdapter1? ppAdapter);
+            [PreserveSig]
+            [return: MarshalAs(UnmanagedType.Bool)]
+            bool IsCurrent();
+        }
+
+        [ComImport]
+        [Guid("29038f61-3839-4626-91fd-086879011a05")]
+        [InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+        private interface IDxgiAdapter1
+        {
+            int SetPrivateData(ref Guid name, uint dataSize, IntPtr data);
+            int SetPrivateDataInterface(ref Guid name, IntPtr unknown);
+            int GetPrivateData(ref Guid name, ref uint dataSize, IntPtr data);
+            int GetParent(ref Guid riid, out IntPtr parent);
+            int EnumOutputs(uint output, out IntPtr ppOutput);
+            int GetDesc(IntPtr pDesc);
+            int CheckInterfaceSupport(ref Guid interfaceName, out long umdVersion);
+            [PreserveSig]
+            int GetDesc1(out DxgiAdapterDesc1 pDesc);
+        }
+
+        [DllImport("dxgi.dll", ExactSpelling = true)]
+        private static extern int CreateDXGIFactory1(ref Guid riid, [MarshalAs(UnmanagedType.Interface)] out IDxgiFactory1? ppFactory);
+
+        /// <summary>
+        /// Canonical GPU adapter discovery: prioritizes Windows DXGI (IDXGIFactory1::EnumAdapters1) for
+        /// accurate 64-bit Dedicated VRAM, Shared System Memory, Vendor/Device IDs, and Software flag,
+        /// enriched with WDDM DriverVersion from Display Class Registry. Falls back to Registry if DXGI fails.
+        /// </summary>
+        public static IReadOnlyList<HostGpuAdapter> QueryGpuAdapters()
+        {
+            var regAdapters = QueryGpuAdaptersFromRegistry();
+            var dxgiAdapters = QueryGpuAdaptersFromDxgi(regAdapters);
+            return dxgiAdapters.Count > 0 ? dxgiAdapters : regAdapters;
+        }
+
+        public static IReadOnlyList<HostGpuAdapter> QueryGpuAdaptersFromDxgi(IReadOnlyList<HostGpuAdapter>? registryEnrichment = null)
+        {
+            var result = new List<HostGpuAdapter>();
+            if (!OperatingSystem.IsWindows()) return result;
+
+            IDxgiFactory1? factory = null;
+            try
+            {
+                Guid iid = typeof(IDxgiFactory1).GUID;
+                int hr = CreateDXGIFactory1(ref iid, out factory);
+                if (hr < 0 || factory is null) return result;
+
+                uint idx = 0;
+                var seenLuids = new HashSet<long>();
+                while (idx < 32)
+                {
+                    IDxgiAdapter1? adapter = null;
+                    try
+                    {
+                        int enumHr = factory.EnumAdapters1(idx, out adapter);
+                        if (enumHr == DxgiErrorNotFound || enumHr < 0 || adapter is null)
+                            break;
+
+                        if (adapter.GetDesc1(out var desc) >= 0)
+                        {
+                            if (!seenLuids.Add(desc.AdapterLuid))
+                                continue;
+
+                            string name = (desc.Description ?? string.Empty).Trim();
+                            long dedicatedVram = (long)desc.DedicatedVideoMemory;
+                            long sharedMem = (long)desc.SharedSystemMemory;
+                            bool isSoftware = (desc.Flags & DxgiAdapterFlagSoftware) != 0;
+
+                            string drvVer = string.Empty;
+                            if (registryEnrichment is not null)
+                            {
+                                var regMatch = registryEnrichment.FirstOrDefault(r =>
+                                    string.Equals(r.Name, name, StringComparison.OrdinalIgnoreCase));
+                                if (regMatch is not null)
+                                    drvVer = regMatch.DriverVersion;
+                            }
+
+                            GpuClass gpuClass = ClassifyDxgiAdapter(name, desc.VendorId, dedicatedVram, isSoftware);
+                            result.Add(new HostGpuAdapter(
+                                Name: name,
+                                DriverVersion: drvVer,
+                                AdapterRamBytes: dedicatedVram,
+                                IsDiscrete: gpuClass == GpuClass.Discrete,
+                                Classification: gpuClass,
+                                IsVramAccurate64Bit: true,
+                                SharedSystemMemoryBytes: sharedMem,
+                                VendorId: desc.VendorId,
+                                DeviceId: desc.DeviceId,
+                                IsSoftwareAdapter: isSoftware,
+                                IsDxgiVerified: true));
+                        }
+                    }
+                    finally
+                    {
+                        if (adapter is not null) Marshal.ReleaseComObject(adapter);
+                    }
+                    idx++;
+                }
+            }
+            catch (DllNotFoundException) { }
+            catch (EntryPointNotFoundException) { }
+            catch (COMException) { }
+            finally
+            {
+                if (factory is not null) Marshal.ReleaseComObject(factory);
+            }
+
+            return result;
+        }
+
+        public static GpuClass ClassifyDxgiAdapter(string name, uint vendorId, long dedicatedVramBytes, bool isSoftwareFlag)
+        {
+            if (isSoftwareFlag || vendorId == 0x1414) // 0x1414 = Microsoft Basic Render Driver
+                return GpuClass.VirtualOrSoftware;
+
+            string low = (name ?? string.Empty).ToLowerInvariant();
+            if (low.Contains("virtual") || low.Contains("basic display") || low.Contains("indirect"))
+                return GpuClass.VirtualOrSoftware;
+
+            // Vendor + Dedicated VRAM classification (never relies on hardcoded model names)
+            if (vendorId == 0x10DE) // NVIDIA
+                return GpuClass.Discrete;
+
+            if (vendorId == 0x1002 || vendorId == 0x8086) // AMD or Intel
+                return dedicatedVramBytes >= 2L * 1024 * 1024 * 1024 ? GpuClass.Discrete : GpuClass.Integrated;
+
+            return dedicatedVramBytes >= 2L * 1024 * 1024 * 1024 ? GpuClass.Discrete : GpuClass.Unknown;
         }
 
         // ── GPU Discovery via Display Class Registry (True 64-bit VRAM) ───────

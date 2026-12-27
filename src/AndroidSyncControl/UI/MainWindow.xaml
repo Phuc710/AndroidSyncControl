@@ -3,6 +3,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:controls="clr-namespace:AndroidSyncControl.UI.Controls"
         mc:Ignorable="d"
         Title="AndroidSyncControl - Bảng Quản Trị &amp; Điều Khiển Đa Thiết Bị" 
         Icon="pack://application:,,,/AndroidSyncControl;component/Resources/appicon.ico"
@@ -49,34 +50,6 @@
                             </Trigger>
                             <Trigger Property="IsPressed" Value="True">
                                 <Setter TargetName="bdr" Property="Background" Value="#1E40AF"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="bdr" Property="Opacity" Value="0.45"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
-        <!-- Orange Action Button (Shopee Bypass) -->
-        <Style x:Key="BtnOrange" TargetType="Button" BasedOn="{StaticResource BtnPrimary}">
-            <Setter Property="Background" Value="#EE4D2D"/>
-            <Setter Property="BorderBrush" Value="#EE4D2D"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="bdr" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" 
-                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="6" Padding="{TemplateBinding Padding}">
-                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="bdr" Property="Background" Value="#D73211"/>
-                                <Setter TargetName="bdr" Property="BorderBrush" Value="#D73211"/>
-                            </Trigger>
-                            <Trigger Property="IsPressed" Value="True">
-                                <Setter TargetName="bdr" Property="Background" Value="#B8280B"/>
                             </Trigger>
                             <Trigger Property="IsEnabled" Value="False">
                                 <Setter TargetName="bdr" Property="Opacity" Value="0.45"/>
@@ -269,6 +242,17 @@
                             </StackPanel>
                         </RadioButton>
 
+                        <!-- Item 1B: Máy ảo -->
+                        <RadioButton x:Name="rbNavAvd" Style="{StaticResource SidebarNavBtn}" Checked="NavTab_Changed">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE7F4;" FontFamily="Segoe MDL2 Assets" FontSize="15" Margin="0,0,12,0" VerticalAlignment="Center"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock Text="Máy ảo" FontSize="13" FontWeight="SemiBold"/>
+                                    <TextBlock Text="Quản lý máy ảo" FontSize="10.5" Foreground="#94A3B8"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </RadioButton>
+
                         <!-- Item 2: Quản Lý Proxy (CORE) -->
                         <RadioButton x:Name="rbNavProxies" Style="{StaticResource SidebarNavBtn}" Checked="NavTab_Changed">
                             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -316,7 +300,7 @@
                                 <TextBlock x:Name="txtAdbStatus" Text="ADB: Sẵn sàng (5037)" FontSize="11" FontWeight="Medium" Foreground="#334155"/>
                             </StackPanel>
                         </Border>
-                        <TextBlock Text="v1.2.0 Universal Pro" FontSize="10.5" Foreground="#94A3B8" HorizontalAlignment="Center"/>
+                        <TextBlock x:Name="txtSidebarVersion" Text="v1.0.0" FontSize="10.5" Foreground="#94A3B8" HorizontalAlignment="Center"/>
                     </StackPanel>
                 </Border>
             </Grid>
@@ -349,24 +333,17 @@
 
                     <!-- Header Quick Actions -->
                     <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
-                        <Button x:Name="btnHeaderTakeover" Style="{StaticResource BtnPrimary}" Click="btnHeaderTakeover_Click" Margin="0,0,8,0" Padding="14,0" Height="32" ToolTip="1-Click Chiếm Quyền &amp; Mở Màn Hình Điều Khiển">
+                        <Button x:Name="btnHeaderTakeover" Style="{StaticResource BtnPrimary}" Click="btnHeaderTakeover_Click" Margin="0,0,8,0" Padding="14,0" Height="32" ToolTip="1-Click Kết Nối &amp; Mở Cửa Sổ Điều Khiển Thiết Bị">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="⚡" FontSize="13" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#FFFFFF"/>
-                                <TextBlock Text="Chiếm Quyền (1-Click)" FontWeight="Bold"/>
+                                <TextBlock Text="Điều Khiển (1-Click)" FontWeight="Bold"/>
                             </StackPanel>
                         </Button>
 
-                        <Button x:Name="btnHeaderRefresh" Style="{StaticResource BtnOutline}" Click="btnRefresh_Click" Margin="0,0,8,0" Padding="12,0" Height="32">
+                        <Button x:Name="btnHeaderRefresh" Style="{StaticResource BtnOutline}" Click="btnRefresh_Click" Padding="12,0" Height="32">
                             <StackPanel Orientation="Horizontal">
                                 <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#2563EB"/>
                                 <TextBlock Text="Làm Mới"/>
-                            </StackPanel>
-                        </Button>
-
-                        <Button x:Name="btnHeaderBypassAll" Style="{StaticResource BtnOrange}" Click="btnBatchBypass_Click" Padding="12,0" Height="32" ToolTip="Chạy quy trình Bypass Shopee trên toàn bộ máy đã chọn">
-                            <StackPanel Orientation="Horizontal">
-                                <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,6,0" VerticalAlignment="Center" Foreground="#FFFFFF"/>
-                                <TextBlock Text="Bypass Tất Cả"/>
                             </StackPanel>
                         </Button>
                     </StackPanel>
@@ -374,7 +351,7 @@
             </Border>
 
             <!-- 1. Metric Stats Cards Ribbon (5 Cards) -->
-            <Border Grid.Row="1" Background="#F8FAFC" Padding="20,12,20,6">
+            <Border x:Name="deviceStatsRibbon" Grid.Row="1" Background="#F8FAFC" Padding="20,12,20,6">
                 <UniformGrid Columns="5">
                     <!-- Card 1: Total Devices -->
                     <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="0,0,6,0">
@@ -447,7 +424,7 @@
                         </Grid>
                     </Border>
 
-                    <!-- Card 5: Bypass Engine -->
+                    <!-- Card 5: Host & Virtualization Infrastructure Health -->
                     <Border Background="#FFFFFF" BorderBrush="#E2E8F0" BorderThickness="1" CornerRadius="8" Padding="14,10" Margin="6,0,0,0">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -455,11 +432,11 @@
                                 <ColumnDefinition Width="Auto"/>
                             </Grid.ColumnDefinitions>
                             <StackPanel Grid.Column="0">
-                                <TextBlock Text="CƠ CHẾ BYPASS" FontSize="10" FontWeight="Bold" Foreground="#64748B"/>
-                                <TextBlock Text="Universal No-Root" FontSize="14.5" FontWeight="Bold" Foreground="#EE4D2D" Margin="0,3,0,0"/>
+                                <TextBlock Text="HẠ TẦNG HOST (L1–L4)" FontSize="10" FontWeight="Bold" Foreground="#64748B"/>
+                                <TextBlock x:Name="txtStatHostHealth" Text="Đang khởi tạo..." FontSize="14.5" FontWeight="Bold" Foreground="#2563EB" Margin="0,3,0,0" TextTrimming="CharacterEllipsis"/>
                             </StackPanel>
-                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="16" Background="#FFF7ED" VerticalAlignment="Center">
-                                <TextBlock Text="&#xEA18;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#EE4D2D" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                            <Border Grid.Column="1" Width="32" Height="32" CornerRadius="16" Background="#EFF6FF" VerticalAlignment="Center">
+                                <TextBlock Text="&#xE950;" FontFamily="Segoe MDL2 Assets" FontSize="14" Foreground="#2563EB" HorizontalAlignment="Center" VerticalAlignment="Center"/>
                             </Border>
                         </Grid>
                     </Border>
@@ -499,35 +476,11 @@
 
                                 <Border Width="1" Background="#E2E8F0" Margin="0,3,10,3"/>
 
-                                <!-- Batch Bypass -->
-                                <Button x:Name="btnBatchBypass" Style="{StaticResource BtnOrange}" Click="btnBatchBypass_Click" Margin="0,0,6,0" Padding="11,0" Height="32">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xE945;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#FFFFFF" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Bypass Đã Chọn" FontWeight="SemiBold"/>
-                                    </StackPanel>
-                                </Button>
-
                                 <!-- Rotate IP 4G -->
                                 <Button x:Name="btnBatchRotateIp" Style="{StaticResource BtnOutline}" Click="btnBatchRotateIp_Click" Margin="0,0,6,0" Padding="10,0" Height="32">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE709;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#2563EB" VerticalAlignment="Center"/>
                                         <TextBlock Text="Xoay IP 4G"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <!-- Open Shopee -->
-                                <Button x:Name="btnBatchOpenShopee" Style="{StaticResource BtnOutline}" Click="btnBatchOpenShopee_Click" Margin="0,0,6,0" Padding="10,0" Height="32">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xE7BF;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#EE4D2D" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Mở Shopee"/>
-                                    </StackPanel>
-                                </Button>
-
-                                <!-- Clear Cache -->
-                                <Button x:Name="btnBatchClearShopee" Style="{StaticResource BtnOutline}" Click="btnBatchClearShopee_Click" Margin="0,0,6,0" Padding="10,0" Height="32">
-                                    <StackPanel Orientation="Horizontal">
-                                        <TextBlock Text="&#xE74D;" FontFamily="Segoe MDL2 Assets" FontSize="12" Margin="0,0,5,0" Foreground="#E11D48" VerticalAlignment="Center"/>
-                                        <TextBlock Text="Xóa Cache"/>
                                     </StackPanel>
                                 </Button>
 
@@ -607,12 +560,9 @@
                                 <DataGrid.ContextMenu>
                                     <ContextMenu>
                                         <MenuItem Header="Mở Điều Khiển Màn Hình" Click="mnuRowOpenControl_Click" FontWeight="Bold"/>
-                                        <MenuItem Header="Chạy Shopee Bypass" Click="mnuRowQuickBypass_Click"/>
                                         <MenuItem Header="Xoay IP 4G (Airplane Mode)" Click="mnuRowRotateIp_Click"/>
-                                        <MenuItem Header="Mở Ứng Dụng Shopee" Click="mnuRowOpenShopee_Click"/>
-                                        <MenuItem Header="Xóa Dữ Liệu / Cache Shopee" Click="mnuRowClearCache_Click"/>
                                         <Separator/>
-                                        <MenuItem Header="Gán Proxy Tự Động (Ngon Nhất)" Click="mnuRowAssignBestProxy_Click"/>
+                                        <MenuItem Header="Gán Proxy Tự Động (Tốt Nhất)" Click="mnuRowAssignBestProxy_Click"/>
                                         <MenuItem Header="Chọn Proxy Cụ Thể..." Click="mnuRowSelectProxy_Click"/>
                                         <MenuItem Header="Hủy Gán Proxy" Click="mnuRowUnassignProxy_Click"/>
                                         <Separator/>
@@ -715,7 +665,7 @@
                                     </DataGridTemplateColumn>
 
                                     <!-- 9. Actions -->
-                                    <DataGridTemplateColumn Header="Thao Tác" Width="210">
+                                    <DataGridTemplateColumn Header="Thao Tác" Width="160">
                                         <DataGridTemplateColumn.CellTemplate>
                                             <DataTemplate>
                                                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
@@ -725,11 +675,6 @@
                                                             <TextBlock Text="&#xE8EA;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,4,0" VerticalAlignment="Center"/>
                                                             <TextBlock Text="Màn Hình" FontSize="11" FontWeight="Bold"/>
                                                         </StackPanel>
-                                                    </Button>
-
-                                                    <Button Click="btnRowQuickBypass_Click" Tag="{Binding Serial}" Style="{StaticResource BtnOutline}" 
-                                                            Height="28" Padding="8,0" Margin="0,0,4,0" ToolTip="Chạy nhanh Shopee Bypass">
-                                                        <TextBlock Text="Bypass" FontSize="11" Foreground="#EE4D2D" FontWeight="SemiBold"/>
                                                     </Button>
 
                                                     <Button Click="btnRowQuickAssignProxy_Click" Tag="{Binding Serial}" Style="{StaticResource BtnOutline}" 
@@ -843,10 +788,17 @@
                                     </StackPanel>
                                 </Button>
 
-                                <Button x:Name="btnProxyRestartGateway" Style="{StaticResource BtnOutline}" Click="btnProxyRestartGateway_Click" Padding="10,0" Height="32" ToolTip="Khởi động lại toàn bộ Local Gateway Ports">
+                                <Button x:Name="btnProxyRestartGateway" Style="{StaticResource BtnOutline}" Click="btnProxyRestartGateway_Click" Margin="0,0,6,0" Padding="10,0" Height="32" ToolTip="Khởi động lại toàn bộ Local Gateway Ports">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Text="&#xE777;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,5,0" Foreground="#475569" VerticalAlignment="Center"/>
                                         <TextBlock Text="Khởi Động Gateway"/>
+                                    </StackPanel>
+                                </Button>
+
+                                <Button x:Name="btnLaunchProxyPinTool" Style="{StaticResource BtnOutline}" Click="btnLaunchProxyPinTool_Click" Padding="10,0" Height="32" ToolTip="Mở thủ công ProxyPin phục vụ chẩn đoán mạng cho ứng dụng QA/Dev nội bộ">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Text="&#xE9D9;" FontFamily="Segoe MDL2 Assets" FontSize="11" Margin="0,0,5,0" Foreground="#0284C7" VerticalAlignment="Center"/>
+                                        <TextBlock Text="ProxyPin (Dev QA)"/>
                                     </StackPanel>
                                 </Button>
                             </StackPanel>
@@ -1078,6 +1030,17 @@
                             <TextBlock Text="Đường Dẫn ADB Toolchain (adb.exe):" FontWeight="SemiBold" FontSize="12" Foreground="#334155" Margin="0,0,0,4"/>
                             <TextBox x:Name="txtSettingAdbPath" Height="32" Padding="8,0" VerticalContentAlignment="Center" Background="#F8FAFC" BorderBrush="#CBD5E1" Margin="0,0,0,14"/>
 
+                            <!-- Android SDK Path -->
+                            <TextBlock Text="Đường Dẫn Android SDK:" FontWeight="SemiBold" FontSize="12" Foreground="#334155" Margin="0,0,0,4"/>
+                            <Grid Margin="0,0,0,14">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="*"/>
+                                    <ColumnDefinition Width="Auto"/>
+                                </Grid.ColumnDefinitions>
+                                <TextBox Grid.Column="0" x:Name="txtSettingSdkPath" Height="32" Padding="8,0" VerticalContentAlignment="Center" Background="#F8FAFC" BorderBrush="#CBD5E1" Margin="0,0,8,0"/>
+                                <Button Grid.Column="1" Content="Chọn..." Click="btnBrowseSdkPath_Click" Style="{StaticResource BtnOutline}" Height="32" Padding="12,0"/>
+                            </Grid>
+
                             <!-- Gateway Base Port -->
                             <TextBlock Text="Port Base Của Local Gateway (Mỗi máy 1 port, vd: 9000..9100):" FontWeight="SemiBold" FontSize="12" Foreground="#334155" Margin="0,0,0,4"/>
                             <TextBox x:Name="txtSettingGatewayPort" Text="9000" Height="32" Padding="8,0" VerticalContentAlignment="Center" Background="#F8FAFC" BorderBrush="#CBD5E1" Margin="0,0,0,14"/>
@@ -1102,6 +1065,9 @@
                     </Border>
                 </Grid>
 
+                <!-- VIEW 5: QUẢN LÝ MÁY ẢO (AVD MANAGER) -->
+                <controls:AvdManagerPanel x:Name="panelAvdView" Visibility="Collapsed" Margin="20,10,20,10"/>
+
             </Grid>
 
             <!-- 3. Realtime Mini Log & Footer Bar -->
@@ -1117,7 +1083,7 @@
                         <TextBlock x:Name="txtFooterSummary" Text="Sẵn sàng • Chưa có thiết bị kết nối" FontSize="11.5" Foreground="#64748B" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
                     </StackPanel>
 
-                    <TextBlock x:Name="txtVersion" Grid.Column="1" Text="v1.2.0 • Universal No-Root" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center"/>
+                    <TextBlock x:Name="txtVersion" Grid.Column="1" Text="v1.0.0 • Android Dev &amp; QA" FontSize="11" Foreground="#94A3B8" VerticalAlignment="Center"/>
                 </Grid>
             </Border>
         </Grid>

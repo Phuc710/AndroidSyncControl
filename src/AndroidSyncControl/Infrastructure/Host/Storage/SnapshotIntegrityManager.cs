@@ -1,8 +1,10 @@
 using System;
+using System.Buffers;
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
@@ -43,6 +45,8 @@ namespace AndroidSyncControl.Infrastructure.Host.Storage
         public double DiskModerateFreePercent { get; init; } = 20.0;
         public double DiskHighFreePercent { get; init; } = 10.0;
         public double DiskCriticalFreePercent { get; init; } = 5.0;
+        public int MaxConcurrentStorageValidations { get; init; } = 2;
+        public bool DeferBackgroundStorageOnHighMemoryPressure { get; init; } = true;
 
         public void Validate()
         {
@@ -56,6 +60,8 @@ namespace AndroidSyncControl.Infrastructure.Host.Storage
                 throw new ArgumentOutOfRangeException(nameof(MaxSnapshotRetentionCount), "Must retain at least 1 snapshot.");
             if (!(DiskCriticalFreePercent < DiskHighFreePercent && DiskHighFreePercent < DiskModerateFreePercent && DiskModerateFreePercent <= 100.0))
                 throw new ArgumentOutOfRangeException(nameof(DiskModerateFreePercent), "Free-percent thresholds must satisfy Critical < High < Moderate <= 100.");
+            if (MaxConcurrentStorageValidations is < 1 or > 16)
+                throw new ArgumentOutOfRangeException(nameof(MaxConcurrentStorageValidations), "MaxConcurrentStorageValidations must be between 1 and 16.");
         }
     }
 
@@ -155,36 +161,75 @@ namespace AndroidSyncControl.Infrastructure.Host.Storage
         {
             using var hasher = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             using var fs = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.Read, bufferBytes, FileOptions.SequentialScan);
-            byte[] buffer = new byte[bufferBytes];
-            int read;
-            while ((read = fs.Read(buffer, 0, buffer.Length)) > 0)
+            byte[] buffer = ArrayPool<byte>.Shared.Rent(bufferBytes);
+            try
             {
-                hasher.AppendData(buffer, 0, read);
+                int read;
+                while ((read = fs.Read(buffer, 0, bufferBytes)) > 0)
+                {
+                    hasher.AppendData(buffer, 0, read);
+                }
+                return Convert.ToHexString(hasher.GetHashAndReset()).ToLowerInvariant();
             }
-            return Convert.ToHexString(hasher.GetHashAndReset()).ToLowerInvariant();
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
         }
 
         public async Task<string> ComputeFileSha256Async(string path, CancellationToken ct = default)
         {
             ct.ThrowIfCancellationRequested();
+            int chunkSize = _policy.StreamingBufferBytes;
             using var hasher = IncrementalHash.CreateHash(HashAlgorithmName.SHA256);
             await using var fs = new FileStream(
                 path,
                 FileMode.Open,
                 FileAccess.Read,
                 FileShare.Read,
-                _policy.StreamingBufferBytes,
+                chunkSize,
                 FileOptions.Asynchronous | FileOptions.SequentialScan);
 
-            byte[] buffer = new byte[_policy.StreamingBufferBytes];
-            int read;
-            while ((read = await fs.ReadAsync(buffer.AsMemory(0, buffer.Length), ct).ConfigureAwait(false)) > 0)
+            byte[] buffer = ArrayPool<byte>.Shared.Rent(chunkSize);
+            try
             {
-                ct.ThrowIfCancellationRequested();
-                hasher.AppendData(buffer, 0, read);
+                int read;
+                while ((read = await fs.ReadAsync(buffer.AsMemory(0, chunkSize), ct).ConfigureAwait(false)) > 0)
+                {
+                    ct.ThrowIfCancellationRequested();
+                    hasher.AppendData(buffer, 0, read);
+                }
+                return Convert.ToHexString(hasher.GetHashAndReset()).ToLowerInvariant();
             }
-            return Convert.ToHexString(hasher.GetHashAndReset()).ToLowerInvariant();
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
+            }
         }
+
+        /// <summary>
+        /// Returns actual physical bytes allocated on disk via Win32 GetCompressedFileSizeW
+        /// (accurately reflects NTFS sparse / compressed / QCOW2 thin-provisioned allocations).
+        /// Falls back to logical file length if unavailable.
+        /// </summary>
+        public static long GetPhysicalFileSizeBytes(string filePath)
+        {
+            try
+            {
+                if (OperatingSystem.IsWindows())
+                {
+                    uint low = GetCompressedFileSizeW(filePath, out uint high);
+                    if (low != 0xFFFFFFFFu || Marshal.GetLastWin32Error() == 0)
+                        return ((long)high << 32) | low;
+                }
+                return new FileInfo(filePath).Length;
+            }
+            catch (IOException) { return 0; }
+            catch (UnauthorizedAccessException) { return 0; }
+        }
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true, ExactSpelling = true)]
+        private static extern uint GetCompressedFileSizeW(string lpFileName, out uint lpFileSizeHigh);
 
         public static bool HasSufficientDiskQuota(string directoryPath, long requiredFreeBytes)
         {

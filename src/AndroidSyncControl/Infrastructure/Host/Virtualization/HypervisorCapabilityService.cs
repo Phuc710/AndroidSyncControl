@@ -29,7 +29,8 @@ namespace AndroidSyncControl.Infrastructure.Host.Virtualization
         int? ExitCode,
         string Stdout,
         string Stderr,
-        string? ErrorMessage = null);
+        string? ErrorMessage = null,
+        long? PeakWorkingSetBytes = null);
 
     public sealed record HypervisorCapabilityReport(
         HypervisorBackend PreferredBackend,
@@ -231,6 +232,7 @@ namespace AndroidSyncControl.Infrastructure.Host.Virtualization
                 string stdout = await stdoutTask.ConfigureAwait(false);
                 string stderr = await stderrTask.ConfigureAwait(false);
                 int exitCode = proc.ExitCode;
+                long? peakWs = TryReadPeakWorkingSetBytes(proc);
 
                 if (exitCode != 0)
                 {
@@ -239,10 +241,11 @@ namespace AndroidSyncControl.Infrastructure.Host.Virtualization
                         exitCode,
                         stdout,
                         stderr,
-                        $"Process exited with code {exitCode}.");
+                        $"Process exited with code {exitCode}.",
+                        peakWs);
                 }
 
-                return new ProcessExecutionResult(ProcessExecutionStatus.Success, exitCode, stdout, stderr);
+                return new ProcessExecutionResult(ProcessExecutionStatus.Success, exitCode, stdout, stderr, null, peakWs);
             }
             catch (OperationCanceledException)
             {
@@ -270,6 +273,41 @@ namespace AndroidSyncControl.Infrastructure.Host.Virtualization
             {
                 proc?.Dispose();
             }
+        }
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct PROCESS_MEMORY_COUNTERS
+        {
+            public uint cb;
+            public uint PageFaultCount;
+            public nuint PeakWorkingSetSize;
+            public nuint WorkingSetSize;
+            public nuint QuotaPeakPagedPoolUsage;
+            public nuint QuotaPagedPoolUsage;
+            public nuint QuotaPeakNonPagedPoolUsage;
+            public nuint QuotaNonPagedPoolUsage;
+            public nuint PagefileUsage;
+            public nuint PeakPagefileUsage;
+        }
+
+        [DllImport("kernel32.dll", SetLastError = true)]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        private static extern bool K32GetProcessMemoryInfo(IntPtr hProcess, out PROCESS_MEMORY_COUNTERS ppsmemCounters, uint cb);
+
+        private static long? TryReadPeakWorkingSetBytes(Process proc)
+        {
+            try
+            {
+                if (OperatingSystem.IsWindows())
+                {
+                    var counters = new PROCESS_MEMORY_COUNTERS { cb = (uint)Marshal.SizeOf<PROCESS_MEMORY_COUNTERS>() };
+                    if (K32GetProcessMemoryInfo(proc.Handle, out counters, counters.cb) && counters.PeakWorkingSetSize > 0)
+                        return (long)counters.PeakWorkingSetSize;
+                }
+                return null;
+            }
+            catch (InvalidOperationException) { return null; }
+            catch (System.ComponentModel.Win32Exception) { return null; }
         }
 
         private static void SafeKillProcessTree(Process proc)

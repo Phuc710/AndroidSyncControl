@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.androidsynccontrol.qa.binder">
+
+    <!-- Signature-protected permission restricting Binder access strictly to project-owned QA test clients -->
+    <permission
+        android:name="com.androidsynccontrol.qa.permission.AUTHORIZED_IPC"
+        android:protectionLevel="signature" />
+
+    <uses-permission android:name="com.androidsynccontrol.qa.permission.AUTHORIZED_IPC" />
+
+    <application
+        android:allowBackup="false"
+        android:label="AndroidSyncControl Binder QA Fixture">
+
+        <service
+            android:name=".AuthorizedBinderService"
+            android:exported="false"
+            android:permission="com.androidsynccontrol.qa.permission.AUTHORIZED_IPC" />
+    </application>
+</manifest>
+

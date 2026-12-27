@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.androidsynccontrol.qa.memory">
+
+    <!-- Standard ART heap (largeHeap=false) so bounded QA checks reflect realistic app memory behavior -->
+    <application
+        android:allowBackup="false"
+        android:largeHeap="false"
+        android:label="AndroidSyncControl Memory QA Fixture">
+
+        <activity
+            android:name=".BoundedMemoryProbeActivity"
+            android:exported="false" />
+    </application>
+</manifest>
+
